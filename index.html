@@ -6,7 +6,7 @@
 <link rel="icon" href="./opilio.svg"><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./display.css">
 </head><body>
 <header>
-<div class="brand"><img width="36" height="36" alt="" src="./opilio.svg"><strong>Opilio</strong><span>Locomotion lab &nbsp; / &nbsp; 18</span></div>
+<div class="brand"><img width="36" height="36" alt="" src="./opilio.svg"><strong>Opilio</strong><span>Locomotion lab &nbsp; / &nbsp; 19</span></div>
 <div id="status" role="status">Starting</div>
 <div class="tools">
 <button id="more" data-icon="more" aria-label="More tools" aria-expanded="false" aria-controls="toolsPop" title="More tools"></button>
@@ -144,6 +144,20 @@
  <kbd title="Toggle posture">Space</kbd>
 </div>
 </div>
+<div class="posture wheelieRow">
+<button id="wheelie" type="button" aria-pressed="false" aria-keyshortcuts="F" aria-describedby="wheelieStatus" title="Balance on two legs or return to eight feet (F)">
+<svg viewBox="0 0 52 34" aria-hidden="true">
+ <path d="M2 31h48" opacity=".22"/>
+ <path d="M24 13 19 9 18 5 14 2M28 13 33 9 34 5 38 2M22 15 14 16 9 12 3 13M30 15 38 16 43 12 49 13" opacity=".5"/>
+ <path d="M22 13 14 10 10 4 3 2M30 13 38 10 42 4 49 2"/>
+ <path d="M24 16 17 21 14 26 14 31M28 16 35 21 38 26 38 31"/>
+ <g><circle cx="17" cy="21" r="1.8"/><circle cx="35" cy="21" r="1.8"/>
+ <circle cx="14" cy="31" r="1.6"/><circle cx="38" cy="31" r="1.6"/>
+ <ellipse cx="26" cy="14" rx="5.5" ry="3.6"/><rect x="24" y="8.5" width="4" height="2" rx=".8"/></g>
+</svg><span>Wheelie</span>
+</button>
+<div class="wheelieInfo"><span id="wheelieStatus" role="status">Ready</span><kbd aria-hidden="true">F</kbd></div>
+</div>
 <div class="row controlLine"><label class="check"><input id="auto" type="checkbox" checked>Auto yaw</label><span id="target" class="mono"></span></div>
 <div class="row controlLine"><label class="check" title="Use the sensed map to steer and slow down"><input id="avoid" type="checkbox" checked>Avoid obstacles</label><span id="limit" class="mono"></span></div>
 <div class="row controlLine"><label class="check" title="Match the gait to speed, remaining legs and sensed footholds. Choosing a gait manually turns this off."><input id="adaptive" type="checkbox" checked>Auto gait</label><span id="gaitState" class="mono"></span></div>
@@ -224,6 +238,9 @@
 <p>Catch means the remaining feet are taking the load. Knees and Foot gap flag predicted crowding. Torque, Tilt and Joint indicate reduced control margin. Ramp means the walker is accelerating again. After a corner loss leaves an uneven tripod, Brace brings it to a stop. Choose a new heading, then press Resume to try moving again. These limits apply to the motion command. Momentum can carry the body faster, and a severe loss can still cause a fall.</p>
 <h3>Stand and crouch</h3>
 <p>Press Space to switch between standing and crouching, or choose Stand or Crouch in Drive. The highlighted button shows the requested posture. Watch the hip height as the body moves. The walker adjusts its speed for the current stance. Standing targets 3.10 m and crouching targets 1.60 m. The walker slows for the height change and then accelerates within its limits. On six or eight legs, Auto gait chooses Classic pairs at low speed, a diagonal trot for ordinary crouched travel and Run above 3 m/s on clear stretches. If a climb needs a better view or more clearance, it stands up, checks the path and crouches again after clearing the obstacle.</p>
+<h3>Try a wheelie</h3>
+<p>Start with eight legs on the Test track or a clear, level street. Press F or choose Wheelie in Drive. The walker brakes, pitches back and raises six legs. To balance in place, brake before pressing F. Press W or Resume to start stepping. Use A and D to steer and W and S to adjust speed up to 0.80 m/s. After walking, the walker takes small balance steps when stopped.</p>
+<p>Press F again to return to eight feet. The raised legs fold in near obstacles. If the walker needs more clearance or sees rough ground it lowers itself and hands control back to the usual gait. Keep Avoid obstacles on for routing. During the wheelie, body yaw is automatic and leg release is disabled.</p>
 <h3>Steer in the world frame</h3>
 <p>Hold A to turn left or D to turn right. W raises the requested speed to the permitted maximum. S lowers it to zero. Q turns the body left and E turns it right. Tap any of these keys for a small correction. Press B to brake.</p>
 <p>Choose Heading or Yaw below the dial, then tap the rim or drag. Drag farther from the center for precision. Shift-drag adjusts yaw. Orange marks the travel command and teal shows the measured body angle. A diamond and arc show the yaw still to turn. Zero points along +X. Positive angles turn left. Press the center to brake or resume.</p>

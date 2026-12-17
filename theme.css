@@ -465,7 +465,7 @@ dialog .card b{display:block;margin-top:3px}
 #drivePanel .controlStrip input{display:block;margin:0;height:23px}
 #drivePanel .controlStrip #dir{--teal:var(--orange)}
 #drivePanel .hints{display:flex;align-items:center;color:var(--muted);gap:4px;font-size:.71875rem;line-height:1}
-.hints kbd,.postureInfo kbd{font: .6875rem Mono,monospace;text-align:center;min-width:17px;line-height:15px;background:#f6f8f7;border:1px solid #d1dcd8;border-bottom-width:2px;border-radius:4px;color:#3c5451}
+.hints kbd,.posture kbd{font: .6875rem Mono,monospace;text-align:center;min-width:17px;line-height:15px;background:#f6f8f7;border:1px solid #d1dcd8;border-bottom-width:2px;border-radius:4px;color:#3c5451}
 .hints kbd+kbd{margin-left:6px}
 .hints kbd[data-held=true]{color:white;background:#146d60;border-color:#095748}
 #drivePanel .controlLine .mono{text-align:right}
@@ -481,6 +481,9 @@ dialog .card b{display:block;margin-top:3px}
 .postureInfo .mono{color:var(--ink);font-size:.8125rem}
 #poseStatus{font-weight:600;text-align:center;color:var(--teal)}
 .postureInfo kbd{padding:0 5px}
+#drivePanel .wheelieRow{margin-top:6px}
+.wheelieInfo{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 1px 0 4px;font-size:.8125rem;line-height:1.25;color:var(--muted);overflow-wrap:anywhere}
+#wheelie[aria-pressed=true]+.wheelieInfo{color:var(--teal);font-weight:600}
 @media(max-width:999px),(pointer:coarse){
  #drivePanel .hints{display:none}
  #drivePanel .controlStrip input{height:32px}
@@ -504,5 +507,5 @@ dialog .card b{display:block;margin-top:3px}
 @container (max-width:301px){
  #panelBody .posture button{gap:6px;font-size:.8125rem}
  .posture svg{width:42px}
- .postureInfo{font-size:.75rem;gap:5px}
+ .postureInfo,.wheelieInfo{font-size:.75rem;gap:5px}
 }
