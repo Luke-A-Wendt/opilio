@@ -6,7 +6,7 @@
 <link rel="icon" href="./opilio.svg"><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./display.css">
 </head><body>
 <header>
-<div class="brand"><img width="36" height="36" alt="" src="./opilio.svg"><strong>Opilio</strong><span>Locomotion lab &nbsp; / &nbsp; 17</span></div>
+<div class="brand"><img width="36" height="36" alt="" src="./opilio.svg"><strong>Opilio</strong><span>Locomotion lab &nbsp; / &nbsp; 18</span></div>
 <div id="status" role="status">Starting</div>
 <div class="tools">
 <button id="more" data-icon="more" aria-label="More tools" aria-expanded="false" aria-controls="toolsPop" title="More tools"></button>
@@ -16,7 +16,7 @@
 <button id="reset" data-icon="reset" title="Restore all eight legs" aria-label="Restore all eight legs"><span>Reset</span></button>
 <button id="help" data-icon="help" title="Model and controls" aria-label="Model and controls"><span>Help</span></button>
 </div>
-<button id="brake" class="text" data-icon="brake" title="Brake the walker">Brake</button>
+<button id="brake" class="text" data-icon="brake" title="Brake the walker" aria-keyshortcuts="B">Brake</button>
 <button id="play" class="solid text" aria-label="Pause simulation">Pause</button>
 </div>
 </header>
@@ -117,6 +117,33 @@
 <div class="hints" aria-hidden="true"><kbd id="keyQ">Q</kbd> Left <kbd id="keyE">E</kbd> Right</div>
 </div>
 </div></div>
+<div class="posture" role="group" aria-label="Body posture" aria-keyshortcuts="Space">
+<button id="poseTall" type="button" aria-pressed="true" title="Raise the body for a tall stance">
+<svg viewBox="0 0 52 34" aria-hidden="true">
+ <path d="M2 31h48" opacity=".22"/>
+ <path d="M13 31l1-16 6-9 4 6m15 19-1-16-6-9-4 6" opacity=".48"/>
+ <path d="M5 31l2-18 8-10 8 9m24 19-2-18-8-10-8 9"/>
+ <g><circle cx="15" cy="3" r="1.8"/><circle cx="37" cy="3" r="1.8"/>
+ <circle cx="5" cy="31" r="1.6"/><circle cx="47" cy="31" r="1.6"/>
+ <ellipse cx="26" cy="12" rx="5.5" ry="3.6"/><rect x="24" y="6.5" width="4" height="2" rx=".8"/></g>
+</svg><span>Stand</span>
+</button>
+<button id="poseLow" type="button" aria-pressed="false" title="Lower the body for a crouched stance">
+<svg viewBox="0 0 52 34" aria-hidden="true">
+ <path d="M2 31h48" opacity=".22"/>
+ <path d="M11 31l1-12 7-7 5 11m17 8-1-12-7-7-5 11" opacity=".48"/>
+ <path d="M2 31l2-16 11-7 8 15m27 8-2-16-11-7-8 15"/>
+ <g><circle cx="15" cy="8" r="1.8"/><circle cx="37" cy="8" r="1.8"/>
+ <circle cx="2" cy="31" r="1.6"/><circle cx="50" cy="31" r="1.6"/>
+ <ellipse cx="26" cy="23" rx="5.5" ry="3.6"/><rect x="24" y="17.5" width="4" height="2" rx=".8"/></g>
+</svg><span>Crouch</span>
+</button>
+<div class="postureInfo">
+ <span>Hip <b id="poseHeight" class="mono">—</b></span>
+ <span id="poseStatus" role="status"></span>
+ <kbd title="Toggle posture">Space</kbd>
+</div>
+</div>
 <div class="row controlLine"><label class="check"><input id="auto" type="checkbox" checked>Auto yaw</label><span id="target" class="mono"></span></div>
 <div class="row controlLine"><label class="check" title="Use the sensed map to steer and slow down"><input id="avoid" type="checkbox" checked>Avoid obstacles</label><span id="limit" class="mono"></span></div>
 <div class="row controlLine"><label class="check" title="Match the gait to speed, remaining legs and sensed footholds. Choosing a gait manually turns this off."><input id="adaptive" type="checkbox" checked>Auto gait</label><span id="gaitState" class="mono"></span></div>
@@ -176,7 +203,7 @@
 <div id="results"></div><p class="note">Select a result to start a new run at that heading. Results marked Tracking missed the speed, travel or drift test. A joint stop or a fault also disqualifies a candidate.</p>
 </dialog>
 <dialog id="log" aria-labelledby="logTitle"><div class="row"><h2 id="logTitle">Run log</h2><button data-close data-icon="close" aria-label="Close"></button></div>
-<div id="readout" class="card"></div><h3>Forward speed</h3><svg id="graph" viewBox="0 0 560 135"></svg><p class="note" id="traceLabel"></p><div class="row"><div class="testLinks"><a href="./governor.csv" download>Speed and loss tests · CSV</a><a href="./runs.csv" download>Earlier course tests · CSV</a></div><button id="download" class="solid">Save trace</button></div></dialog>
+<div id="readout" class="card"></div><h3>Forward speed</h3><svg id="graph" viewBox="0 0 560 135"></svg><p class="note" id="traceLabel"></p><div class="row"><div class="testLinks"><a href="./governor.csv" download>Standing speed and loss tests · CSV</a><a href="./crouch.csv" download>Crouched speed and loss tests · CSV</a><a href="./runs.csv" download>Earlier course tests · CSV</a></div><button id="download" class="solid">Save trace</button></div></dialog>
 <dialog id="guide" aria-labelledby="guideTitle"><div class="row"><h2 id="guideTitle">Using Opilio</h2><button data-close data-icon="close" aria-label="Close"></button></div>
 <h3>Choose a starting layout</h3>
 <p>Select 8, 6, 4 or 3 under Starting legs. Each starts a fresh walker with Auto yaw, keeping the course, requested direction and sensor feed. Eight and six legs start with Long stride, four with Diagonal trot and three with Short bound. Choose Tripod stride from Gait for longer steps. Roof crossing starts suitable layouts with Step over. To change gait without restarting, use the Gait menu.</p>
@@ -193,10 +220,12 @@
 <h3>Recover after a fall</h3>
 <p>Self-right braces with the remaining legs, then pushes up. Assisted lift applies a simulated overhead force and leveling torque before lowering the walker. Both require at least three legs. A bad landing, blocked leg or overturned body can prevent recovery. Let settle releases the motors for three seconds. Recovery keeps the map and debris and leaves the walker stopped. Press W or increase speed to resume.</p>
 <h3>Adjust speed</h3>
-<p>Max pace requests the fastest available speed for this layout and gait setting. With Auto gait on, the standard eight and six can shift into Run at up to 4.2 m/s on clear ground. Drag Speed cap down for a slower drive. The walker slows for turns, obstacles and lost supports, then builds speed again. The readout beneath Avoid obstacles shows the active limit and the reason for it. Open the run log to compare requested, governed and measured speed.</p>
+<p>Max pace requests the fastest available speed for this layout and gait setting. With Auto gait on, the standard eight and six can shift into Run at up to 4.2 m/s when tall. Crouched Run is limited to 4.0 m/s on eight legs and 3.6 m/s on six. Drag Speed cap down for a slower drive. The walker slows for turns, obstacles and lost supports, then builds speed again. The readout beneath Avoid obstacles shows the active limit and the reason for it. Open the run log to compare requested, governed and measured speed.</p>
 <p>Catch means the remaining feet are taking the load. Knees and Foot gap flag predicted crowding. Torque, Tilt and Joint indicate reduced control margin. Ramp means the walker is accelerating again. After a corner loss leaves an uneven tripod, Brace brings it to a stop. Choose a new heading, then press Resume to try moving again. These limits apply to the motion command. Momentum can carry the body faster, and a severe loss can still cause a fall.</p>
+<h3>Stand and crouch</h3>
+<p>Press Space to switch between standing and crouching, or choose Stand or Crouch in Drive. The highlighted button shows the requested posture. Watch the hip height as the body moves. The walker adjusts its speed for the current stance. Standing targets 3.10 m and crouching targets 1.60 m. The walker slows for the height change and then accelerates within its limits. On six or eight legs, Auto gait chooses Classic pairs at low speed, a diagonal trot for ordinary crouched travel and Run above 3 m/s on clear stretches. If a climb needs a better view or more clearance, it stands up, checks the path and crouches again after clearing the obstacle.</p>
 <h3>Steer in the world frame</h3>
-<p>Hold A to turn left or D to turn right. W raises the requested speed to the permitted maximum. S lowers it to zero. Q turns the body left and E turns it right. Tap any of these keys for a small correction. Space brakes.</p>
+<p>Hold A to turn left or D to turn right. W raises the requested speed to the permitted maximum. S lowers it to zero. Q turns the body left and E turns it right. Tap any of these keys for a small correction. Press B to brake.</p>
 <p>Choose Heading or Yaw below the dial, then tap the rim or drag. Drag farther from the center for precision. Shift-drag adjusts yaw. Orange marks the travel command and teal shows the measured body angle. A diamond and arc show the yaw still to turn. Zero points along +X. Positive angles turn left. Press the center to brake or resume.</p>
 <p>Adjusting yaw takes over from Auto yaw. Check Auto yaw again to let the walker align its hips for the available support and joint clearance. A body turn takes several steps. Unbalanced layouts can still fall.</p>
 <p>In Orbit or Belly 360°, turn on Camera steering to aim by dragging the view. The walker follows the horizontal direction of the camera. Speed and braking stay independent. Steering by hand releases camera control. Side and Top suspend it.</p>
@@ -205,7 +234,7 @@
 <h3>Slow walking</h3>
 <p>Classic pairs, ripple, wave and crawl use scheduled, overlapping support and compliant joint feedback. Motors still hold the body up. The plan shows a support sequence in these modes. Changing between walking and running first brakes to settle the old gait. The live map and detached legs stay in place. Select a faster gait to use predictive force optimization.</p>
 <h3>Control and inspect</h3>
-<p>Drag the scene to orbit. Pinch or scroll to zoom. Press the active camera again to reset its view. Expand the scene for more room. On smaller screens, open the camera or the current sensor view at the top of the scene to change views and overlays. Use Drive to steer, Setup to choose a course and starting legs, Legs to detach limbs and Data to inspect contacts. Brake slows the walker to a stop. Resume restores the last requested speed. Pause freezes the simulation. Press P to pause and period to step 20 ms. Space brakes. X releases a random leg. Leg buttons release individual limbs and display loads in kN. R restores all eight. Presets restart the walker on the current course. A change of course starts the chosen layout at the origin. Drive for as long as you like. The walker brakes near the edge of a scene. Steer back into the map or choose Turn back to continue.</p>
+<p>Drag the scene to orbit. Pinch or scroll to zoom. Press the active camera again to reset its view. Expand the scene for more room. On smaller screens, open the camera or the current sensor view at the top of the scene to change views and overlays. Use Drive to steer, Setup to choose a course and starting legs, Legs to detach limbs and Data to inspect contacts. Brake slows the walker to a stop. Resume restores the last requested speed. Pause freezes the simulation. Press P to pause and period to step 20 ms. Space switches posture. B brakes. X releases a random leg. Leg buttons release individual limbs and display loads in kN. R restores all eight. Presets restart the walker on the current course. A change of course starts the chosen layout at the origin. Drive for as long as you like. The walker brakes near the edge of a scene. Steer back into the map or choose Turn back to continue.</p>
 <p>With adaptation on, four survivors switch to trot and three try a short bound. Fewer than three brake. The teal line joins two loaded feet. The orange marker is the projected center of mass.</p>
 <h3>What the tests measure</h3>
 <p>The model integrates torque-driven links and loose legs at 500 Hz. Run and Gallop are available on every course. The physical world drives contact and simulated range returns. The controller uses a sensed elevation map for walking. Benchmark replays retain their original control settings for comparison.</p>
