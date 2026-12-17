@@ -1,25 +1,42 @@
 <!DOCTYPE html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,nofollow">
 <title>Opilio · Locomotion lab</title>
 <link rel="icon" href="./opilio.svg"><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./display.css">
 </head><body>
 <header>
-<div class="brand"><img width="39" height="39" alt="" src="./opilio.svg"><strong>Opilio</strong><span>14 &nbsp; / &nbsp; Locomotion lab</span></div>
-<div class="tools"><div id="status">Starting</div><button id="bench" class="solid" data-icon="grid">Presets</button><button id="record" data-icon="trace">Run log</button><button id="rate">1×</button><button id="play">Pause</button><button id="reset" data-icon="reset" title="Restore all eight legs" aria-label="Restore all eight legs"></button><button id="help" data-icon="help" title="Model and controls" aria-label="Model and controls"></button></div>
-</header>
-<main>
-<div id="stage">
-<div id="views" class="seg float"><button data-view="orbit" data-icon="orbit">Orbit</button><button data-view="side" data-icon="side">Side</button><button data-view="top" data-icon="top">Top</button><button data-view="belly" data-icon="cam">Belly 360°</button></div>
-<div id="filters" class="seg float" role="group" aria-label="Scene overlays">
-<button id="ids" aria-pressed="false">Leg IDs</button><button id="lines" aria-pressed="true">Support</button><button id="route" aria-pressed="true">Route</button><button id="heading" aria-pressed="true">Heading</button><button id="minimap" aria-pressed="true">Minimap</button>
+<div class="brand"><img width="36" height="36" alt="" src="./opilio.svg"><strong>Opilio</strong><span>Locomotion lab &nbsp; / &nbsp; 15</span></div>
+<div id="status" role="status">Starting</div>
+<div class="tools">
+<button id="more" data-icon="more" aria-label="More tools" aria-expanded="false" aria-controls="toolsPop" title="More tools"></button>
+<div id="toolsPop" class="pop">
+<button id="bench" data-icon="grid">Presets</button><button id="record" data-icon="trace">Run log</button>
+<button id="rate" title="Change playback speed" aria-label="Playback speed 1×">1×</button>
+<button id="reset" data-icon="reset" title="Restore all eight legs" aria-label="Restore all eight legs"><span>Reset</span></button>
+<button id="help" data-icon="help" title="Model and controls" aria-label="Model and controls"><span>Help</span></button>
 </div>
+<button id="brake" class="text" data-icon="brake" title="Brake the walker">Brake</button>
+<button id="play" class="solid text" aria-label="Pause simulation">Pause</button>
+</div>
+</header>
+<main id="workspace">
+<div id="stage" role="region" aria-label="3D walking simulation">
+<button id="viewButton" class="float text menuToggle" aria-expanded="false" aria-controls="views" data-icon="orbit"><span id="viewLabel">Orbit</span></button>
+<button id="layerButton" class="float text menuToggle" aria-expanded="false" aria-controls="layers" data-icon="layers"><span id="layerLabel">World</span></button>
+<button id="focus" class="float" data-icon="expand" aria-pressed="false" aria-label="Expand scene" title="Expand scene"></button>
+<div id="views" role="group" aria-label="Camera" class="seg float pop"><button data-view="orbit" data-icon="orbit">Orbit</button><button data-view="side" data-icon="side">Side</button><button data-view="top" data-icon="top">Top</button><button data-view="belly" data-icon="cam">Belly 360°</button></div>
+<div id="layers" class="pop">
 <div id="sensing" class="float">
 <div class="seg" role="group" aria-label="Perception view"><button data-layer="world" aria-pressed="true" title="Show the physical scene">World</button><button data-layer="cloud" aria-pressed="false" title="Latest range returns">Sensed</button><button data-layer="map" aria-pressed="false" title="Accumulated elevation and obstacles">Map</button></div>
 <select id="sensor" aria-label="Sensor feed" title="Change sensors and rebuild the map from new observations"><option value="fusion">LiDAR + depth</option><option value="lidar">LiDAR only</option><option value="depth">Depth only</option></select>
 </div>
-<div class="hud float" id="hud"><div class="row"><h3 id="navState">Scanning</h3><span id="planCount"></span></div><div id="survey"></div><div id="footstate"></div><div id="motion"></div><button id="return" hidden>Turn back</button></div>
-<div class="float" id="end" hidden><b></b><div></div><p id="rescue" hidden><button id="stand" title="Use the remaining legs to brace and rise">Self-right</button><button id="lift" title="Apply a simulated overhead lift, then lower onto the feet">Assisted lift</button></p>
+<div id="filters" class="seg float" role="group" aria-label="Scene overlays">
+<button id="ids" aria-pressed="false">Leg IDs</button><button id="lines" aria-pressed="true">Support</button><button id="route" aria-pressed="true">Route</button><button id="heading" aria-pressed="true">Heading</button><button id="minimap" aria-pressed="true">Minimap</button>
+</div>
+</div>
+<div class="hud float" id="hud"><div class="row"><h3 id="navState" role="status">Scanning</h3><span id="planCount"></span></div><div id="survey"></div><div id="footstate"></div><div id="motion"></div><button id="return" hidden>Turn back</button></div>
+<div class="float" id="end" role="region" aria-label="Run stopped" hidden><b></b><div></div><p id="rescue" hidden><button id="stand" title="Use the remaining legs to brace and rise">Self-right</button><button id="lift" title="Apply a simulated overhead lift, then lower onto the feet">Assisted lift</button></p>
 <p><button id="coast">Let settle</button><button id="repeat">Restart</button></p></div>
 </div>
 <footer>
@@ -29,8 +46,15 @@
 <div title="Accumulated time at one or more motor torque limits"><label>Clipping</label><b id="clip">0</b><small>s</small></div>
 <div title="Smallest measured angle remaining to any joint stop during this run"><label>Joint margin</label><b id="margin">0</b><small>°</small></div>
 </footer>
-<aside>
-<section>
+<aside id="deck" aria-label="Walker controls">
+<nav id="panes" aria-label="Control panels">
+<button data-pane="drivePanel" aria-controls="drivePanel" aria-pressed="true" data-icon="steer">Drive</button>
+<button data-pane="setupPanel" aria-controls="setupPanel" aria-pressed="false" data-icon="settings">Setup</button>
+<button data-pane="legPanel" aria-controls="legPanel" aria-pressed="false" data-icon="legs">Legs</button>
+<button data-pane="dataPanel" aria-controls="dataPanel" aria-pressed="false" data-icon="bars">Data</button>
+</nav>
+<div id="panelBody">
+<section id="setupPanel" aria-label="Course and gait">
 <div class="row"><h1>Gait lab</h1><span id="mass" class="mono"></span></div>
 <div class="pair"><label>Course<select id="course"></select></label><label>Gait<select id="mode"></select></label></div>
 <div class="row setupTitle"><span id="layoutLabel">Starting legs</span><small>Restarts walker</small></div>
@@ -42,36 +66,47 @@
 </div>
 <div id="stepNote" hidden><b id="stepLabel"></b><span id="stepStats"></span><div class="legend"><span>Ground</span><span>Raised</span></div></div>
 </section>
-<section>
-<div class="row"><h2>Motion</h2><button id="opt" class="minor" data-icon="spark">Find low effort</button></div>
+<section id="drivePanel" data-open="true" aria-label="Motion">
+<div class="row driveTitle"><h2>Motion</h2><button id="opt" class="minor" data-icon="spark">Find low effort</button></div>
 <div class="steer">
-<div id="compass" title="Drag to change world travel direction"><svg viewBox="-61 -61 122 122"><circle r="57" fill="white" stroke="#cad4d0"/><g id="ticks"></g><g id="face"><path d="M0 -43 8 -17 0 -22 -8 -17Z" fill="#007468" stroke="#007468"/></g><g id="aim"><path d="M0 -11 V-48" stroke="#e65417" stroke-width="3"/><circle cy="-48" r="7" fill="#e65417" stroke="white" stroke-width="2"/></g><circle r="12" fill="#1c302e"/><path d="M-4 -4h8v8h-8z" fill="white"/></svg><button id="stop" aria-label="Brake" title="Brake"></button></div>
+<div id="compass" title="Drag to steer · press the center to brake"><svg aria-hidden="true" viewBox="-61 -61 122 122"><circle r="57" fill="white" stroke="#cad4d0"/><g id="ticks"></g><g id="face"><path d="M0 -43 8 -17 0 -22 -8 -17Z" fill="#007468" stroke="#007468"/></g><g id="aim"><path d="M0 -11 V-48" stroke="#e65417" stroke-width="3"/><circle cy="-48" r="7" fill="#e65417" stroke="white" stroke-width="2"/></g></svg><button id="stop" aria-label="Brake" title="Brake"><span></span></button></div>
 <div class="controls">
-<div class="row"><label for="speed">Request</label><b class="meter" id="speedV"></b></div>
+<div class="row"><label for="speed">Target speed</label><b class="meter" id="speedV"></b></div>
 <input type="range" id="speed" min="0" max="5.6" step=".01" value="2.4">
-<div class="row"><label for="dir" class="orange">Travel</label><span id="dirV" class="mono"></span></div>
+<div class="row"><label for="dir" class="orange">Heading</label><span id="dirV" class="mono"></span></div>
 <input id="dir" type="range" min="-180" max="180" value="0" step="1">
 <div class="row"><label for="yaw" class="teal">Body yaw</label><span class="mono" id="yawV"></span></div>
 <input id="yaw" type="range" min="-180" max="180" step=".5" value="0">
 </div></div>
 <div class="row controlLine"><label class="check"><input id="auto" type="checkbox" checked>Auto yaw</label><span id="target" class="mono"></span></div>
 <div class="row controlLine"><label class="check" title="Use the sensed map to steer and slow down"><input id="avoid" type="checkbox" checked>Avoid obstacles</label><span id="limit" class="mono"></span></div>
+<button id="quickSetup" data-icon="settings" title="Open course and gait settings"><span id="quickName">Course and gait</span></button>
 </section>
-<section>
+<section id="legPanel" aria-label="Leg controls">
 <div class="row"><h2>Legs</h2><span class="mono" id="mask"></span></div>
+<p class="legHint">Select a leg to detach it. Loads in kN.</p>
 <div id="legs"></div>
 <div class="buttons wide"><button id="drop">Detach random</button><button id="setup">Edit layout</button></div>
 <label class="check" id="adapt"><input id="recover" type="checkbox" checked>Adapt gait on loss</label>
 </section>
-<section>
+<section id="dataPanel" aria-label="Telemetry">
 <div class="row"><h2 id="chartName">Contact MPC</h2><div class="seg" id="timeline"><button id="forecast" aria-pressed="true">Plan</button><button id="history" aria-pressed="false">Actual</button></div></div>
 <div id="chart"></div>
 <div class="row mono"><span id="planLabel"></span><span id="span"></span></div>
+<div id="metrics" class="card">
+<div><small>Mean speed</small><b data-value="vel"></b> m/s</div>
+<div><small>Travel</small><b data-value="travel"></b> m</div>
+<div><small>Work / m</small><b data-value="work"></b> kJ/m</div>
+<div><small>Clipping</small><b data-value="clip"></b> s</div>
+<div><small>Joint margin</small><b data-value="margin"></b>°</div>
+<div><small>Mass</small><b data-value="mass"></b></div>
+</div>
 </section>
+</div>
 </aside>
 </main>
-<dialog id="trials">
-<div class="row"><h2>Driving presets</h2><button data-close data-icon="close" aria-label="Close"></button></div>
+<dialog id="trials" aria-labelledby="trialsTitle">
+<div class="row"><h2 id="trialsTitle">Driving presets</h2><button data-close data-icon="close" aria-label="Close"></button></div>
 <div id="demos"></div>
 <p class="note">All presets start on your selected course. Drops and turns start after 2.50 seconds. Turn presets hold a fixed direction without avoidance. Choose Millbrook · narrow under Course for the braking test.</p>
 <div class="row"><a download href="./navigation.csv">Navigation CSV</a><a download href="./turns.csv">Turn and loss CSV</a></div>
@@ -82,8 +117,8 @@
 <div id="details" class="card"></div>
 <div class="row"><a download href="./quadrupeds.csv">Trot CSV</a><a download href="./catches.csv">Loss CSV</a><button class="solid" id="try">Run selected</button></div>
 </dialog>
-<dialog id="layout">
-<div class="row"><h2>Attachment layout</h2><button data-close data-icon="close" aria-label="Close"></button></div>
+<dialog id="layout" aria-labelledby="layoutTitle">
+<div class="row"><h2 id="layoutTitle">Attachment layout</h2><button data-close data-icon="close" aria-label="Close"></button></div>
 <p>Choose the legs to keep. The upper end of the diagram faces forward in the body frame.</p>
 <div class="ring"><svg id="sockets" viewBox="-110 -110 220 220"></svg></div>
 <div class="row"><span id="code"></span><input type="number" min="0" max="255" id="num" aria-label="Layout mask"><button id="all">All</button><button id="none">None</button></div>
@@ -91,17 +126,17 @@
 <div class="buttons wide"><button id="prune">Release now</button><button class="solid" id="start">Start on selection</button></div>
 <p class="note">Release now keeps momentum and drops the unselected legs. A fresh start clears debris and can restore legs.</p>
 </dialog>
-<dialog id="tuner">
-<div class="row"><h2>Find low effort</h2><button data-close data-icon="close" aria-label="Close"></button></div>
+<dialog id="tuner" aria-labelledby="tunerTitle">
+<div class="row"><h2 id="tunerTitle">Find low effort</h2><button data-close data-icon="close" aria-label="Close"></button></div>
 <p>Test starting angles and gaits on this course for six simulated seconds each. The search uses your current leg set, travel direction and requested speed. Set a request of 1.5 m/s or less to compare both balanced tripod gaits. These short benchmarks hold the direction fixed and disable avoidance. A tripod result starts a steerable drive with avoidance enabled.</p>
 <label>Assumed recovery of braking work <span id="creditV">0%</span><input id="credit" type="range" max="75" value="0" step="5"></label>
 <p class="note">This is an energy sensitivity estimate. The model has no electrical system. Scores favor lower adjusted work per metre, less clipping, tracking speed and staying on course.</p>
 <div class="row"><span class="mono" id="progress">Ready</span><button class="solid" id="search">Run search</button></div>
 <div id="results"></div><p class="note">Select a result to start a new run at that heading. Results marked Tracking missed the speed, travel or drift test. A joint stop or a fault also disqualifies a candidate.</p>
 </dialog>
-<dialog id="log"><div class="row"><h2>Run log</h2><button data-close data-icon="close" aria-label="Close"></button></div>
+<dialog id="log" aria-labelledby="logTitle"><div class="row"><h2 id="logTitle">Run log</h2><button data-close data-icon="close" aria-label="Close"></button></div>
 <div id="readout" class="card"></div><h3>Actual forward speed</h3><svg id="graph" viewBox="0 0 560 135"></svg><p class="note" id="traceLabel"></p><div class="row"><a href="./runs.csv" download>Course and speed tests · CSV</a><button id="download" class="solid">Save trace</button></div></dialog>
-<dialog id="guide"><div class="row"><h2>Using Opilio</h2><button data-close data-icon="close" aria-label="Close"></button></div>
+<dialog id="guide" aria-labelledby="guideTitle"><div class="row"><h2 id="guideTitle">Using Opilio</h2><button data-close data-icon="close" aria-label="Close"></button></div>
 <h3>Choose a starting layout</h3>
 <p>Select 8, 6, 4 or 3 under Starting legs. Each starts a fresh walker with Auto yaw, keeping the course, requested direction and sensor feed. Eight and six legs start with Long stride, four with Diagonal trot and three with Short bound. Choose Tripod stride from Gait for longer steps. Roof crossing starts suitable layouts with Step over. To change gait without restarting, use the Gait menu.</p>
 <p>Tripod stride alternates the supporting feet on a balanced three-leg layout. Short bound pushes off with all three feet together. Both respond to WASD, the compass and the speed control. Tripod stride uses a narrower stance near obstacles. For a repeatable start from rest, open Presets and choose Three legs · tripod stride. Other three-leg arrangements can try Short bound. Use Edit layout to select individual sockets.</p>
@@ -121,7 +156,7 @@
 <h3>Slow walking</h3>
 <p>Classic pairs, ripple, wave and crawl use scheduled, overlapping support and compliant joint feedback. Motors still hold the body up. The plan shows a support sequence in these modes. Changing between walking and running first brakes to settle the old gait. The live map and detached legs stay in place. Select a faster gait to use predictive force optimization.</p>
 <h3>Control and inspect</h3>
-<p>Orbit by dragging, scroll to zoom. Press P to pause and period to step 20 ms. Space brakes. X releases a random leg. Leg buttons release individual limbs and display loads in kN. R restores all eight. Presets restart the walker on the current course. A change of course starts the chosen layout at the origin. Drive for as long as you like. The walker brakes near the edge of a scene. Steer back into the map or choose Turn back to continue.</p>
+<p>Drag the scene to orbit. Pinch or scroll to zoom. Press the active camera again to reset its view. Expand the scene for more room. On smaller screens, open the camera or the current sensor view at the top of the scene to change views and overlays. Use Drive to steer, Setup to choose a course and starting legs, Legs to detach limbs and Data to inspect contacts. Brake slows the walker to a stop. Resume restores the last requested speed. Pause freezes the simulation. Press P to pause and period to step 20 ms. Space brakes. X releases a random leg. Leg buttons release individual limbs and display loads in kN. R restores all eight. Presets restart the walker on the current course. A change of course starts the chosen layout at the origin. Drive for as long as you like. The walker brakes near the edge of a scene. Steer back into the map or choose Turn back to continue.</p>
 <p>With adaptation on, four survivors switch to trot and three try a short bound. Fewer than three brake. The teal line joins two loaded feet. The orange marker is the projected center of mass.</p>
 <h3>What the tests measure</h3>
 <p>The model integrates torque-driven links and loose legs at 500 Hz. Run and Gallop are available on every course. The physical world drives contact and simulated range returns. The controller uses a sensed elevation map for walking. Benchmark replays retain their original control settings for comparison.</p>
@@ -129,5 +164,5 @@
 <p>Work is the sum of positive hinge work. Braking work may be dissipated. The model omits motor speed curves, power limits, batteries and thermal behavior.</p>
 <p>Atlas passes require eight seconds without a fault, at least 8 m forward, at most 2 m final sideways drift, at least 1.2 m/s over the last two seconds, no measured joint overrun and three alternations of loaded diagonal pairs in those seconds. Each pair must hold for at least 20 ms above 50 N per foot.</p>
 <div class="row"><a download href="./solver-check.txt">Solver checks</a><a href="./licenses.txt" target="_blank">Licenses</a></div></dialog>
-<div id="load"><img src="./opilio.svg" width="60" alt=""><strong>Opilio</strong><span>Preparing the dynamics engine…</span></div>
+<div id="load" role="status"><img src="./opilio.svg" width="60" alt=""><strong>Opilio</strong><span>Preparing the dynamics engine…</span></div>
 <script type="module" src="./app.js"></script></body></html>
