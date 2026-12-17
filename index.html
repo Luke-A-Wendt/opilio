@@ -6,7 +6,7 @@
 <link rel="icon" href="./opilio.svg"><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./display.css">
 </head><body>
 <header>
-<div class="brand"><img width="36" height="36" alt="" src="./opilio.svg"><strong>Opilio</strong><span>Locomotion lab &nbsp; / &nbsp; 15</span></div>
+<div class="brand"><img width="36" height="36" alt="" src="./opilio.svg"><strong>Opilio</strong><span>Locomotion lab &nbsp; / &nbsp; 17</span></div>
 <div id="status" role="status">Starting</div>
 <div class="tools">
 <button id="more" data-icon="more" aria-label="More tools" aria-expanded="false" aria-controls="toolsPop" title="More tools"></button>
@@ -67,19 +67,60 @@
 <div id="stepNote" hidden><b id="stepLabel"></b><span id="stepStats"></span><div class="legend"><span>Ground</span><span>Raised</span></div></div>
 </section>
 <section id="drivePanel" data-open="true" aria-label="Motion">
-<div class="row driveTitle"><h2>Motion</h2><button id="opt" class="minor" data-icon="spark">Find low effort</button></div>
+<div class="row driveTitle"><h2>Motion</h2><button class="solid" id="maxPace">Max pace</button><button id="opt" class="minor" data-icon="spark">Find low effort</button></div>
 <div class="steer">
-<div id="compass" title="Drag to steer · press the center to brake"><svg aria-hidden="true" viewBox="-61 -61 122 122"><circle r="57" fill="white" stroke="#cad4d0"/><g id="ticks"></g><g id="face"><path d="M0 -43 8 -17 0 -22 -8 -17Z" fill="#007468" stroke="#007468"/></g><g id="aim"><path d="M0 -11 V-48" stroke="#e65417" stroke-width="3"/><circle cy="-48" r="7" fill="#e65417" stroke="white" stroke-width="2"/></g></svg><button id="stop" aria-label="Brake" title="Brake"><span></span></button></div>
+<div class="dialGroup">
+<div id="compass" role="group" aria-label="Direction dial. Zero points up, positive turns left. Choose Heading or Yaw below, then tap or drag.">
+<svg viewBox="-90 -90 180 180" aria-hidden="true">
+<defs>
+ <linearGradient id="dialBezel" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#dce8e4"/><stop offset="1" stop-color="#a7bcb9"/></linearGradient>
+ <radialGradient id="dialField" cy=".38" r=".68"><stop stop-color="#254b4a"/><stop offset=".75" stop-color="#153534"/><stop offset="1" stop-color="#0d2727"/></radialGradient>
+</defs>
+<circle r="88" fill="url(#dialBezel)"/>
+<circle r="84.5" fill="url(#dialField)" stroke="#0d2627" stroke-width="1.4"/>
+<circle r="81.5" stroke="#70918c" stroke-opacity=".48" fill="none"/>
+<g id="ticks" stroke-linecap="round"></g>
+<g fill="#effbf8" font-weight="600" text-anchor="middle" font-family="DM,sans-serif" font-size="13">
+ <text y="-55">0</text><text x="-59" y="4.5">90</text><text x="59" y="4.5">−90</text><text y="64">180</text>
+</g>
+<circle r="46" fill="#102d2e" stroke="#3b5d5a" stroke-width="1.3"/>
+<path id="yawArc" fill="none" stroke="#62e8c8" stroke-opacity=".8" stroke-linecap="round" stroke-width="2.6"/>
+<g id="yawMark" opacity="0"><path d="M0 -52 5 -46 0 -40 -5 -46Z" fill="#112e2e" stroke="#7ff6d9" stroke-width="2"/></g>
+<g id="face"><path fill="#70f3d2" d="M0 -46 12 -27 0 -31 -12 -27Z"/><path fill="#18bfa3" d="M0 -46 0 -31 12 -27Z"/><path d="M-4 36h8" stroke="#55c3ad" stroke-width="3" stroke-linecap="round"/></g>
+<g id="aim">
+ <path d="M-12 -82Q0 -86 12 -82L9 -74 0 -66 -9 -74Z" stroke="#142e2e" stroke-width="2" fill="#ff823f" stroke-linejoin="round"/>
+ <path d="M-4 -78 0 -74 4 -78" fill="none" stroke="#fff9ed" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<path id="dialPreview" d="M-13 -85Q0 -88 13 -85" stroke-width="3" stroke-linecap="round" fill="none" opacity="0"/>
+</svg>
+<button id="stop" aria-label="Brake" title="Brake"><span></span></button>
+</div>
+<div class="dialChoice" role="group" aria-label="Drag the dial to change">
+<button id="pickHeading" aria-pressed="true" aria-label="Set travel heading with dial">Heading</button>
+<button id="pickYaw" aria-pressed="false" aria-label="Set body yaw with dial">Yaw</button>
+</div>
+</div>
 <div class="controls">
-<div class="row"><label for="speed">Target speed</label><b class="meter" id="speedV"></b></div>
-<input type="range" id="speed" min="0" max="5.6" step=".01" value="2.4">
+<div class="controlStrip">
+<div class="row"><label for="speed">Speed cap</label><b class="meter" id="speedV"></b></div>
+<input type="range" id="speed" min="0" max="5.6" step=".01" value="3.2" aria-keyshortcuts="W S">
+<div class="hints" aria-hidden="true"><kbd id="keyW">W</kbd> Faster <kbd id="keyS">S</kbd> Slower</div>
+</div>
+<div class="controlStrip">
 <div class="row"><label for="dir" class="orange">Heading</label><span id="dirV" class="mono"></span></div>
-<input id="dir" type="range" min="-180" max="180" value="0" step="1">
+<input id="dir" type="range" min="-180" max="180" value="0" step=".5" aria-keyshortcuts="A D">
+<div class="hints" aria-hidden="true"><kbd id="keyA">A</kbd> Left <kbd id="keyD">D</kbd> Right</div>
+</div>
+<div class="controlStrip">
 <div class="row"><label for="yaw" class="teal">Body yaw</label><span class="mono" id="yawV"></span></div>
-<input id="yaw" type="range" min="-180" max="180" step=".5" value="0">
+<input id="yaw" type="range" min="-180" max="180" step=".5" value="0" aria-keyshortcuts="Q E">
+<div class="hints" aria-hidden="true"><kbd id="keyQ">Q</kbd> Left <kbd id="keyE">E</kbd> Right</div>
+</div>
 </div></div>
 <div class="row controlLine"><label class="check"><input id="auto" type="checkbox" checked>Auto yaw</label><span id="target" class="mono"></span></div>
 <div class="row controlLine"><label class="check" title="Use the sensed map to steer and slow down"><input id="avoid" type="checkbox" checked>Avoid obstacles</label><span id="limit" class="mono"></span></div>
+<div class="row controlLine"><label class="check" title="Match the gait to speed, remaining legs and sensed footholds. Choosing a gait manually turns this off."><input id="adaptive" type="checkbox" checked>Auto gait</label><span id="gaitState" class="mono"></span></div>
+<div class="row controlLine" id="lookLine"><label class="check" title="Follow the camera’s horizontal direction in Orbit or Belly 360°. Manual steering releases it."><input id="follow" type="checkbox">Camera steering</label><span id="lookState" class="mono">Off</span></div>
 <button id="quickSetup" data-icon="settings" title="Open course and gait settings"><span id="quickName">Course and gait</span></button>
 </section>
 <section id="legPanel" aria-label="Leg controls">
@@ -135,11 +176,11 @@
 <div id="results"></div><p class="note">Select a result to start a new run at that heading. Results marked Tracking missed the speed, travel or drift test. A joint stop or a fault also disqualifies a candidate.</p>
 </dialog>
 <dialog id="log" aria-labelledby="logTitle"><div class="row"><h2 id="logTitle">Run log</h2><button data-close data-icon="close" aria-label="Close"></button></div>
-<div id="readout" class="card"></div><h3>Actual forward speed</h3><svg id="graph" viewBox="0 0 560 135"></svg><p class="note" id="traceLabel"></p><div class="row"><a href="./runs.csv" download>Course and speed tests · CSV</a><button id="download" class="solid">Save trace</button></div></dialog>
+<div id="readout" class="card"></div><h3>Forward speed</h3><svg id="graph" viewBox="0 0 560 135"></svg><p class="note" id="traceLabel"></p><div class="row"><div class="testLinks"><a href="./governor.csv" download>Speed and loss tests · CSV</a><a href="./runs.csv" download>Earlier course tests · CSV</a></div><button id="download" class="solid">Save trace</button></div></dialog>
 <dialog id="guide" aria-labelledby="guideTitle"><div class="row"><h2 id="guideTitle">Using Opilio</h2><button data-close data-icon="close" aria-label="Close"></button></div>
 <h3>Choose a starting layout</h3>
 <p>Select 8, 6, 4 or 3 under Starting legs. Each starts a fresh walker with Auto yaw, keeping the course, requested direction and sensor feed. Eight and six legs start with Long stride, four with Diagonal trot and three with Short bound. Choose Tripod stride from Gait for longer steps. Roof crossing starts suitable layouts with Step over. To change gait without restarting, use the Gait menu.</p>
-<p>Tripod stride alternates the supporting feet on a balanced three-leg layout. Short bound pushes off with all three feet together. Both respond to WASD, the compass and the speed control. Tripod stride uses a narrower stance near obstacles. For a repeatable start from rest, open Presets and choose Three legs · tripod stride. Other three-leg arrangements can try Short bound. Use Edit layout to select individual sockets.</p>
+<p>Tripod stride alternates the supporting feet on a balanced three-leg layout. Short bound pushes off with all three feet together. Use A and D to steer, W and S to change speed and Q and E to rotate the body. Tripod stride uses a narrower stance near obstacles. For a repeatable start from rest, open Presets and choose Three legs · tripod stride. Other three-leg arrangements can try Short bound. Use Edit layout to select individual sockets.</p>
 <h3>See what the robot knows</h3>
 <p>World shows the scenery. Sensed shows the latest range returns. Map shows accumulated terrain. Change between them at any time. Changing the sensor feed clears the old measurements so that each experiment starts with a fresh map. Expand the minimap to inspect the route and track.</p>
 <p>Teal traces the route through surveyed terrain. Orange dashes show the requested direction. The planner scans for a way around obstacles and tries to rejoin the requested line. It brakes if the detected corridor is too narrow. Turn off Avoid obstacles to steer directly. Hiding Route only affects the drawing.</p>
@@ -150,9 +191,17 @@
 <p>Choose Roof crossing with eight legs to drive over stones, a car and a flat roof reached by terraces. On other courses select Step over for alternating groups of four or Careful climb for opposite pairs. Six or seven legs use the slower pairs when the remaining supports surround the body. With fewer than six, select a ground gait instead.</p>
 <p>Keep Avoid obstacles on for routing. A climb can use measured, solid tops with a rise or drop up to 1.53 m per step. A high roof needs intermediate levels. Route shows each leg’s next swing. Mint diamonds mark ground and gold diamonds mark raised landings. A blocked route or an unsafe step causes braking. Steer onto another line if the walker holds. Return to ground before switching to running.</p>
 <h3>Recover after a fall</h3>
-<p>Self-right braces with the remaining legs, then pushes up. Assisted lift applies a simulated overhead force and leveling torque before lowering the walker. Both require at least three legs. A bad landing, blocked leg or overturned body can prevent recovery. Let settle releases the motors for three seconds. Recovery keeps the map and debris and leaves the walker stopped. Use WASD or increase speed to resume.</p>
+<p>Self-right braces with the remaining legs, then pushes up. Assisted lift applies a simulated overhead force and leveling torque before lowering the walker. Both require at least three legs. A bad landing, blocked leg or overturned body can prevent recovery. Let settle releases the motors for three seconds. Recovery keeps the map and debris and leaves the walker stopped. Press W or increase speed to resume.</p>
+<h3>Adjust speed</h3>
+<p>Max pace requests the fastest available speed for this layout and gait setting. With Auto gait on, the standard eight and six can shift into Run at up to 4.2 m/s on clear ground. Drag Speed cap down for a slower drive. The walker slows for turns, obstacles and lost supports, then builds speed again. The readout beneath Avoid obstacles shows the active limit and the reason for it. Open the run log to compare requested, governed and measured speed.</p>
+<p>Catch means the remaining feet are taking the load. Knees and Foot gap flag predicted crowding. Torque, Tilt and Joint indicate reduced control margin. Ramp means the walker is accelerating again. After a corner loss leaves an uneven tripod, Brace brings it to a stop. Choose a new heading, then press Resume to try moving again. These limits apply to the motion command. Momentum can carry the body faster, and a severe loss can still cause a fall.</p>
 <h3>Steer in the world frame</h3>
-<p>Drag the orange travel marker or use WASD. Teal shows body yaw. Zero degrees is +X. Positive angles turn left. Auto yaw ranks hip orientation and foot spread by joint clearance, support and an effort estimate. Drag Body yaw for manual control. The robot turns by stepping. In an assisted turn, watch the alignment and speed limit before it accelerates. The best heading depends on the surviving sockets. The speed limit bounds the command, while the footer reports measured velocity. Unbalanced layouts can still fall.</p>
+<p>Hold A to turn left or D to turn right. W raises the requested speed to the permitted maximum. S lowers it to zero. Q turns the body left and E turns it right. Tap any of these keys for a small correction. Space brakes.</p>
+<p>Choose Heading or Yaw below the dial, then tap the rim or drag. Drag farther from the center for precision. Shift-drag adjusts yaw. Orange marks the travel command and teal shows the measured body angle. A diamond and arc show the yaw still to turn. Zero points along +X. Positive angles turn left. Press the center to brake or resume.</p>
+<p>Adjusting yaw takes over from Auto yaw. Check Auto yaw again to let the walker align its hips for the available support and joint clearance. A body turn takes several steps. Unbalanced layouts can still fall.</p>
+<p>In Orbit or Belly 360°, turn on Camera steering to aim by dragging the view. The walker follows the horizontal direction of the camera. Speed and braking stay independent. Steering by hand releases camera control. Side and Top suspend it.</p>
+<h3>Automatic gait changes</h3>
+<p>Auto gait selects a walking or running pattern as speed and support change. With Avoid obstacles enabled, the walker can brake for measured steps, climb across suitable surfaces and resume cruising once the rear feet are clear. A missing or unsafe foothold can still require a detour or a stop. Choose a specific gait in Setup to drive it manually.</p>
 <h3>Slow walking</h3>
 <p>Classic pairs, ripple, wave and crawl use scheduled, overlapping support and compliant joint feedback. Motors still hold the body up. The plan shows a support sequence in these modes. Changing between walking and running first brakes to settle the old gait. The live map and detached legs stay in place. Select a faster gait to use predictive force optimization.</p>
 <h3>Control and inspect</h3>

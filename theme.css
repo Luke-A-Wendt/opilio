@@ -433,3 +433,59 @@ dialog .card b{display:block;margin-top:3px}
  #setupPanel #course,#setupPanel #mode{font-size:.9375rem}
  #panelBody #quickName{font-size:.8125rem}
 }
+
+.testLinks{display:grid;gap:6px;font-size:.8125rem}
+.driveTitle{gap:6px}
+.driveTitle h2{margin-right:auto}
+#maxPace{font-size:.8125rem;height:30px}
+@media(max-width:1000px),(pointer:coarse){
+ #drivePanel .driveTitle button{width:auto;flex:1;justify-content:center}
+}
+
+/* Flight controls. The two needles are legible even at a shared bearing. */
+#panelBody #drivePanel .steer{gap:12px}
+#drivePanel .dialGroup{flex:0 0 44%;min-width:0;max-width:166px;display:grid;gap:6px}
+#panelBody #drivePanel #compass{width:100%;min-width:0;max-width:none;aspect-ratio:1;cursor:grab;border-radius:50%}
+#compass svg{pointer-events:none;filter:drop-shadow(0 2px 2px #13343130)}
+#compass[data-dragging=true]{cursor:grabbing!important}
+#compass[data-axis=heading] #aim,#compass[data-axis=yaw] #face{filter:drop-shadow(0 0 3px #cdffff40)}
+#drivePanel #compass #stop{width:clamp(44px,31%,50px);height:auto;aspect-ratio:1;min-height:0;background:linear-gradient(#fff,#dae7e5);border:1px solid #fff;box-shadow:0 2px 5px #051815bd,0 0 0 2px #193f3e}
+#drivePanel #stop span{background:#163332}
+#drivePanel #compass #stop:hover:enabled{background:#ffe5d5}
+#drivePanel #compass #stop[data-resume=true]{background:#7de7cd;border-color:#b3ffed}
+#drivePanel #stop[data-resume=true] span{background:none;border-left-color:#0d4038}
+#drivePanel .dialChoice{display:grid;grid-template-columns:1.45fr 1fr;gap:2px;padding:2px;background:#e8eeec;border-radius:9px}
+#panelBody .dialChoice button{height:29px;min-width:0;padding:0 2px;font-size:.8125rem;line-height:1;border:1px solid transparent;border-radius:7px;color:#435c58;background:transparent}
+#panelBody .dialChoice button:hover{background:#f7f9f8}
+#panelBody .dialChoice #pickHeading[aria-pressed=true]{color:#9f3709;background:#fff5ed;border-color:#efc2a4}
+#panelBody .dialChoice #pickYaw[aria-pressed=true]{color:#005747;background:#e1fff5;border-color:#8acdbf}
+#drivePanel .controls{display:grid;gap:9px}
+#drivePanel .controls .row{white-space:nowrap;gap:2px}
+#drivePanel .controlStrip{min-width:0}
+#drivePanel .controlStrip input{display:block;margin:0;height:23px}
+#drivePanel .controlStrip #dir{--teal:var(--orange)}
+#drivePanel .hints{display:flex;align-items:center;color:var(--muted);gap:4px;font-size:.71875rem;line-height:1}
+.hints kbd{font: .6875rem Mono,monospace;text-align:center;min-width:17px;line-height:15px;background:#f6f8f7;border:1px solid #d1dcd8;border-bottom-width:2px;border-radius:4px;color:#3c5451}
+.hints kbd+kbd{margin-left:6px}
+.hints kbd[data-held=true]{color:white;background:#146d60;border-color:#095748}
+#drivePanel .controlLine .mono{text-align:right}
+#drivePanel #gaitState,#lookLine:has(:checked) #lookState{color:var(--teal)}
+#drivePanel .steer+.controlLine{border-top:1px solid var(--edge);padding-top:5px;margin-top:9px}
+@media(max-width:999px),(pointer:coarse){
+ #drivePanel .hints{display:none}
+ #drivePanel .controlStrip input{height:32px}
+ #drivePanel .controls{gap:6px}
+ #drivePanel .controlLine .mono{text-align:left}
+ #drivePanel .steer+.controlLine{border-top:0;padding-top:0;margin-top:0}
+}
+@media(max-width:380px){
+ #panelBody #drivePanel .steer{gap:8px}
+ #drivePanel .controls label,#drivePanel .controls .mono,#drivePanel .controls .meter,#panelBody .dialChoice button{font-size:.75rem}
+ #drivePanel .dialGroup{flex-basis:43%}
+}
+#drivePanel .dialGroup,#drivePanel .controls{grid-template-columns:minmax(0,1fr)}
+@container (max-width:301px){
+ #panelBody #drivePanel .steer{gap:8px}
+ #panelBody #drivePanel .controls :is(label,.meter,.mono),#panelBody .dialChoice button{font-size:.75rem}
+ #drivePanel .dialGroup{flex-basis:43%}
+}
