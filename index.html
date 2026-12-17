@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Opilio · Locomotion lab</title>
+<link rel="icon" href="./opilio.svg"><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./display.css">
+</head><body>
+<header>
+<div class="brand"><img width="39" height="39" alt="" src="./opilio.svg"><strong>Opilio</strong><span>14 &nbsp; / &nbsp; Locomotion lab</span></div>
+<div class="tools"><div id="status">Starting</div><button id="bench" class="solid" data-icon="grid">Presets</button><button id="record" data-icon="trace">Run log</button><button id="rate">1×</button><button id="play">Pause</button><button id="reset" data-icon="reset" title="Restore all eight legs" aria-label="Restore all eight legs"></button><button id="help" data-icon="help" title="Model and controls" aria-label="Model and controls"></button></div>
+</header>
+<main>
+<div id="stage">
+<div id="views" class="seg float"><button data-view="orbit" data-icon="orbit">Orbit</button><button data-view="side" data-icon="side">Side</button><button data-view="top" data-icon="top">Top</button><button data-view="belly" data-icon="cam">Belly 360°</button></div>
+<div id="filters" class="seg float" role="group" aria-label="Scene overlays">
+<button id="ids" aria-pressed="false">Leg IDs</button><button id="lines" aria-pressed="true">Support</button><button id="route" aria-pressed="true">Route</button><button id="heading" aria-pressed="true">Heading</button><button id="minimap" aria-pressed="true">Minimap</button>
+</div>
+<div id="sensing" class="float">
+<div class="seg" role="group" aria-label="Perception view"><button data-layer="world" aria-pressed="true" title="Show the physical scene">World</button><button data-layer="cloud" aria-pressed="false" title="Latest range returns">Sensed</button><button data-layer="map" aria-pressed="false" title="Accumulated elevation and obstacles">Map</button></div>
+<select id="sensor" aria-label="Sensor feed" title="Change sensors and rebuild the map from new observations"><option value="fusion">LiDAR + depth</option><option value="lidar">LiDAR only</option><option value="depth">Depth only</option></select>
+</div>
+<div class="hud float" id="hud"><div class="row"><h3 id="navState">Scanning</h3><span id="planCount"></span></div><div id="survey"></div><div id="footstate"></div><div id="motion"></div><button id="return" hidden>Turn back</button></div>
+<div class="float" id="end" hidden><b></b><div></div><p id="rescue" hidden><button id="stand" title="Use the remaining legs to brace and rise">Self-right</button><button id="lift" title="Apply a simulated overhead lift, then lower onto the feet">Assisted lift</button></p>
+<p><button id="coast">Let settle</button><button id="repeat">Restart</button></p></div>
+</div>
+<footer>
+<div><label>Speed · 1 s</label><b id="vel">0</b><small>m/s</small></div>
+<div><label>Travel</label><b id="travel">0</b><small>m</small></div>
+<div title="Positive motor work per metre of horizontal travel"><label>Work / m</label><b id="work">0</b><small>kJ/m</small></div>
+<div title="Accumulated time at one or more motor torque limits"><label>Clipping</label><b id="clip">0</b><small>s</small></div>
+<div title="Smallest measured angle remaining to any joint stop during this run"><label>Joint margin</label><b id="margin">0</b><small>°</small></div>
+</footer>
+<aside>
+<section>
+<div class="row"><h1>Gait lab</h1><span id="mass" class="mono"></span></div>
+<div class="pair"><label>Course<select id="course"></select></label><label>Gait<select id="mode"></select></label></div>
+<div class="row setupTitle"><span id="layoutLabel">Starting legs</span><small>Restarts walker</small></div>
+<div class="buttons wide" id="starters" role="group" aria-labelledby="layoutLabel">
+<button id="eight" aria-label="Start with eight legs" title="Start with all eight legs">8</button>
+<button id="six" aria-label="Start with six legs" title="Start with six legs">6</button>
+<button id="four" aria-label="Start with four legs" title="Start with a diagonal trot">4</button>
+<button id="three" aria-label="Start with three legs" title="Start with a steerable short bound">3</button>
+</div>
+<div id="stepNote" hidden><b id="stepLabel"></b><span id="stepStats"></span><div class="legend"><span>Ground</span><span>Raised</span></div></div>
+</section>
+<section>
+<div class="row"><h2>Motion</h2><button id="opt" class="minor" data-icon="spark">Find low effort</button></div>
+<div class="steer">
+<div id="compass" title="Drag to change world travel direction"><svg viewBox="-61 -61 122 122"><circle r="57" fill="white" stroke="#cad4d0"/><g id="ticks"></g><g id="face"><path d="M0 -43 8 -17 0 -22 -8 -17Z" fill="#007468" stroke="#007468"/></g><g id="aim"><path d="M0 -11 V-48" stroke="#e65417" stroke-width="3"/><circle cy="-48" r="7" fill="#e65417" stroke="white" stroke-width="2"/></g><circle r="12" fill="#1c302e"/><path d="M-4 -4h8v8h-8z" fill="white"/></svg><button id="stop" aria-label="Brake" title="Brake"></button></div>
+<div class="controls">
+<div class="row"><label for="speed">Request</label><b class="meter" id="speedV"></b></div>
+<input type="range" id="speed" min="0" max="5.6" step=".01" value="2.4">
+<div class="row"><label for="dir" class="orange">Travel</label><span id="dirV" class="mono"></span></div>
+<input id="dir" type="range" min="-180" max="180" value="0" step="1">
+<div class="row"><label for="yaw" class="teal">Body yaw</label><span class="mono" id="yawV"></span></div>
+<input id="yaw" type="range" min="-180" max="180" step=".5" value="0">
+</div></div>
+<div class="row controlLine"><label class="check"><input id="auto" type="checkbox" checked>Auto yaw</label><span id="target" class="mono"></span></div>
+<div class="row controlLine"><label class="check" title="Use the sensed map to steer and slow down"><input id="avoid" type="checkbox" checked>Avoid obstacles</label><span id="limit" class="mono"></span></div>
+</section>
+<section>
+<div class="row"><h2>Legs</h2><span class="mono" id="mask"></span></div>
+<div id="legs"></div>
+<div class="buttons wide"><button id="drop">Detach random</button><button id="setup">Edit layout</button></div>
+<label class="check" id="adapt"><input id="recover" type="checkbox" checked>Adapt gait on loss</label>
+</section>
+<section>
+<div class="row"><h2 id="chartName">Contact MPC</h2><div class="seg" id="timeline"><button id="forecast" aria-pressed="true">Plan</button><button id="history" aria-pressed="false">Actual</button></div></div>
+<div id="chart"></div>
+<div class="row mono"><span id="planLabel"></span><span id="span"></span></div>
+</section>
+</aside>
+</main>
+<dialog id="trials">
+<div class="row"><h2>Driving presets</h2><button data-close data-icon="close" aria-label="Close"></button></div>
+<div id="demos"></div>
+<p class="note">All presets start on your selected course. Drops and turns start after 2.50 seconds. Turn presets hold a fixed direction without avoidance. Choose Millbrook · narrow under Course for the braking test.</p>
+<div class="row"><a download href="./navigation.csv">Navigation CSV</a><a download href="./turns.csv">Turn and loss CSV</a></div>
+<h3>Quadruped atlas</h3>
+<p>Choose any four hips. Compare starting yaw at 2.4 m/s or drop to that layout after 2.50 s of running. The saved scores cover eight seconds with the original track controller. You can keep driving past that point. Live yaw assistance and navigation are disabled for these comparisons.</p>
+<div class="row"><div class="seg" id="comparison"><button data-strategy="search" aria-pressed="true">Auto yaw</button><button data-strategy="locked" aria-pressed="false">Fixed 0°</button><button data-strategy="loss">After loss</button></div><span class="mono" id="passed"></span></div>
+<div id="matrix"></div>
+<div id="details" class="card"></div>
+<div class="row"><a download href="./quadrupeds.csv">Trot CSV</a><a download href="./catches.csv">Loss CSV</a><button class="solid" id="try">Run selected</button></div>
+</dialog>
+<dialog id="layout">
+<div class="row"><h2>Attachment layout</h2><button data-close data-icon="close" aria-label="Close"></button></div>
+<p>Choose the legs to keep. The upper end of the diagram faces forward in the body frame.</p>
+<div class="ring"><svg id="sockets" viewBox="-110 -110 220 220"></svg></div>
+<div class="row"><span id="code"></span><input type="number" min="0" max="255" id="num" aria-label="Layout mask"><button id="all">All</button><button id="none">None</button></div>
+<p id="predict"></p>
+<div class="buttons wide"><button id="prune">Release now</button><button class="solid" id="start">Start on selection</button></div>
+<p class="note">Release now keeps momentum and drops the unselected legs. A fresh start clears debris and can restore legs.</p>
+</dialog>
+<dialog id="tuner">
+<div class="row"><h2>Find low effort</h2><button data-close data-icon="close" aria-label="Close"></button></div>
+<p>Test starting angles and gaits on this course for six simulated seconds each. The search uses your current leg set, travel direction and requested speed. Set a request of 1.5 m/s or less to compare both balanced tripod gaits. These short benchmarks hold the direction fixed and disable avoidance. A tripod result starts a steerable drive with avoidance enabled.</p>
+<label>Assumed recovery of braking work <span id="creditV">0%</span><input id="credit" type="range" max="75" value="0" step="5"></label>
+<p class="note">This is an energy sensitivity estimate. The model has no electrical system. Scores favor lower adjusted work per metre, less clipping, tracking speed and staying on course.</p>
+<div class="row"><span class="mono" id="progress">Ready</span><button class="solid" id="search">Run search</button></div>
+<div id="results"></div><p class="note">Select a result to start a new run at that heading. Results marked Tracking missed the speed, travel or drift test. A joint stop or a fault also disqualifies a candidate.</p>
+</dialog>
+<dialog id="log"><div class="row"><h2>Run log</h2><button data-close data-icon="close" aria-label="Close"></button></div>
+<div id="readout" class="card"></div><h3>Actual forward speed</h3><svg id="graph" viewBox="0 0 560 135"></svg><p class="note" id="traceLabel"></p><div class="row"><a href="./runs.csv" download>Course and speed tests · CSV</a><button id="download" class="solid">Save trace</button></div></dialog>
+<dialog id="guide"><div class="row"><h2>Using Opilio</h2><button data-close data-icon="close" aria-label="Close"></button></div>
+<h3>Choose a starting layout</h3>
+<p>Select 8, 6, 4 or 3 under Starting legs. Each starts a fresh walker with Auto yaw, keeping the course, requested direction and sensor feed. Eight and six legs start with Long stride, four with Diagonal trot and three with Short bound. Choose Tripod stride from Gait for longer steps. Roof crossing starts suitable layouts with Step over. To change gait without restarting, use the Gait menu.</p>
+<p>Tripod stride alternates the supporting feet on a balanced three-leg layout. Short bound pushes off with all three feet together. Both respond to WASD, the compass and the speed control. Tripod stride uses a narrower stance near obstacles. For a repeatable start from rest, open Presets and choose Three legs · tripod stride. Other three-leg arrangements can try Short bound. Use Edit layout to select individual sockets.</p>
+<h3>See what the robot knows</h3>
+<p>World shows the scenery. Sensed shows the latest range returns. Map shows accumulated terrain. Change between them at any time. Changing the sensor feed clears the old measurements so that each experiment starts with a fresh map. Expand the minimap to inspect the route and track.</p>
+<p>Teal traces the route through surveyed terrain. Orange dashes show the requested direction. The planner scans for a way around obstacles and tries to rejoin the requested line. It brakes if the detected corridor is too narrow. Turn off Avoid obstacles to steer directly. Hiding Route only affects the drawing.</p>
+<h3>Leg clearance</h3>
+<p>The walker checks the predicted paths of the hip, joints, links and pads against the 3D survey. Leg detour means a projected collision changed the route. Leg blocked means you should steer away or turn back. Even with Avoid obstacles off, the walker can brake for leg clearance. A forbidden contact stops the simulation and identifies the affected part.</p>
+<p>Only the bottom of a pad may bear weight. On objects, the sensor must confirm a flat top with room around the contact. Trees, people and loose limbs never count as support. A newly detached leg can still strike the walker as it falls. Resting debris is an obstacle.</p>
+<h3>Walk over obstacles</h3>
+<p>Choose Roof crossing with eight legs to drive over stones, a car and a flat roof reached by terraces. On other courses select Step over for alternating groups of four or Careful climb for opposite pairs. Six or seven legs use the slower pairs when the remaining supports surround the body. With fewer than six, select a ground gait instead.</p>
+<p>Keep Avoid obstacles on for routing. A climb can use measured, solid tops with a rise or drop up to 1.53 m per step. A high roof needs intermediate levels. Route shows each leg’s next swing. Mint diamonds mark ground and gold diamonds mark raised landings. A blocked route or an unsafe step causes braking. Steer onto another line if the walker holds. Return to ground before switching to running.</p>
+<h3>Recover after a fall</h3>
+<p>Self-right braces with the remaining legs, then pushes up. Assisted lift applies a simulated overhead force and leveling torque before lowering the walker. Both require at least three legs. A bad landing, blocked leg or overturned body can prevent recovery. Let settle releases the motors for three seconds. Recovery keeps the map and debris and leaves the walker stopped. Use WASD or increase speed to resume.</p>
+<h3>Steer in the world frame</h3>
+<p>Drag the orange travel marker or use WASD. Teal shows body yaw. Zero degrees is +X. Positive angles turn left. Auto yaw ranks hip orientation and foot spread by joint clearance, support and an effort estimate. Drag Body yaw for manual control. The robot turns by stepping. In an assisted turn, watch the alignment and speed limit before it accelerates. The best heading depends on the surviving sockets. The speed limit bounds the command, while the footer reports measured velocity. Unbalanced layouts can still fall.</p>
+<h3>Slow walking</h3>
+<p>Classic pairs, ripple, wave and crawl use scheduled, overlapping support and compliant joint feedback. Motors still hold the body up. The plan shows a support sequence in these modes. Changing between walking and running first brakes to settle the old gait. The live map and detached legs stay in place. Select a faster gait to use predictive force optimization.</p>
+<h3>Control and inspect</h3>
+<p>Orbit by dragging, scroll to zoom. Press P to pause and period to step 20 ms. Space brakes. X releases a random leg. Leg buttons release individual limbs and display loads in kN. R restores all eight. Presets restart the walker on the current course. A change of course starts the chosen layout at the origin. Drive for as long as you like. The walker brakes near the edge of a scene. Steer back into the map or choose Turn back to continue.</p>
+<p>With adaptation on, four survivors switch to trot and three try a short bound. Fewer than three brake. The teal line joins two loaded feet. The orange marker is the projected center of mass.</p>
+<h3>What the tests measure</h3>
+<p>The model integrates torque-driven links and loose legs at 500 Hz. Run and Gallop are available on every course. The physical world drives contact and simulated range returns. The controller uses a sensed elevation map for walking. Benchmark replays retain their original control settings for comparison.</p>
+<p>The solver compares a finite set of contact plans and landing offsets using a six-coordinate variational predictor. Each plan estimates ground forces over 12 intervals. Actual shows recent contact samples. Clipping measures time at any motor torque limit. Joint margin records the smallest measured angle to a stop. A negative margin reports a physical overrun.</p>
+<p>Work is the sum of positive hinge work. Braking work may be dissipated. The model omits motor speed curves, power limits, batteries and thermal behavior.</p>
+<p>Atlas passes require eight seconds without a fault, at least 8 m forward, at most 2 m final sideways drift, at least 1.2 m/s over the last two seconds, no measured joint overrun and three alternations of loaded diagonal pairs in those seconds. Each pair must hold for at least 20 ms above 50 N per foot.</p>
+<div class="row"><a download href="./solver-check.txt">Solver checks</a><a href="./licenses.txt" target="_blank">Licenses</a></div></dialog>
+<div id="load"><img src="./opilio.svg" width="60" alt=""><strong>Opilio</strong><span>Preparing the dynamics engine…</span></div>
+<script type="module" src="./app.js"></script></body></html>
