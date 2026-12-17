@@ -1,1 +1,0 @@
-![model](../.readme/notes/16456760452015686.png)

@@ -1,0 +1,56 @@
+/* Kept separate from the orbit canvas and its pointer capture. */
+#surveyMap {
+ position:absolute; right:var(--inset); bottom:var(--inset); z-index:1;
+ width:clamp(162px,min(22%,29dvh),223px);
+ display:grid; grid-template-rows:minmax(0,1fr) 27px;
+ background:#0c202a; border:1px solid #d0f6ee96; border-radius:12px;
+ box-shadow:0 4px 17px #0821283d; overflow:hidden; color:#e0f4f0;
+}
+#surveyMap .plot {position:relative; aspect-ratio:1.07; width:100%; overflow:hidden}
+#stage #surveyMap canvas {display:block; position:absolute; inset:0; width:100%; height:100%; z-index:0; cursor:default; touch-action:manipulation}
+#surveyMap button {
+ position:absolute; right:7px; top:7px; z-index:1; border:0; border-radius:6px;
+ width:35px; height:35px; padding:0; background:#f0fbf7ef; color:#17333d;
+}
+#surveyMap button:hover {background:white}
+#surveyMap button:focus-visible {outline:2px solid #ffab6b;outline-offset:1px}
+#surveyMap svg {width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+#surveyMap .key {
+ display:flex; align-items:center; justify-content:center; gap:12px;
+ font: .75rem DM,sans-serif; border-top:1px solid #c5edee29;
+}
+#surveyMap .key span {display:inline-flex; align-items:center; gap:5px; white-space:nowrap}
+#surveyMap .key span:before {content:''; width:15px; height:0; border-top:3px solid #53f2d2}
+#surveyMap .key .requested:before {border-top:2px dashed #ff9d51}
+#surveyMap .key .barrier:before {width:8px; border-top:8px solid #ffbf80}
+#surveyMap .key .trace:before {border-top:2px solid #c6e9ff}
+#surveyMap .key .observed:before {width:8px; border-top:8px solid #289897}
+#surveyMap .key .landing:before {width:7px; border-top:7px solid #6effe2; transform:rotate(45deg)}
+#surveyMap .key .raised:before {border-color:#ffcc36}
+#surveyMap:not(.crossing) .key .landing {display:none}
+#surveyMap:not(.large) .key .detail {display:none}
+#surveyMap.large {inset:6% 9%; width:auto; z-index:3; grid-template-rows:minmax(0,1fr) auto}
+#surveyMap.large .key {padding:9px 11px; gap:7px 15px; flex-wrap:wrap; font-size:.8125rem}
+#surveyMap.large .plot {aspect-ratio:auto; height:100%}
+#surveyMap.large button {top:12px; right:12px; width:34px; height:34px}
+#stage #surveyMap:not(.large) canvas{cursor:zoom-in}
+#surveyMap.large .key{max-height:min(25cqh,110px);overflow:auto}
+#surveyMap.large{grid-template-rows:minmax(48px,1fr) auto;z-index:5}
+#stage #surveyMap.large button{width:44px;height:44px;top:7px;right:7px}
+@container (max-width:690px) or (max-height:545px){
+ #surveyMap:not(.large){width:clamp(98px,min(28cqw,30cqh),134px);grid-template-rows:auto;border-radius:10px}
+ #surveyMap:not(.large) .key{display:none}
+ #surveyMap:not(.large) button{top:4px;right:4px;width:28px;height:28px}
+ #surveyMap.large{inset:7px}
+}
+@container (max-height:310px) or (max-width:345px){
+ #surveyMap:not(.large){width:clamp(75px,24cqw,90px)}
+ #surveyMap.large .key{font-size:.75rem;gap:4px 11px;padding:5px 9px}
+}
+@media(pointer:coarse){
+ /* The entire thumbnail is a target. Keep its center clear. */
+ #surveyMap:not(.large) button{inset:0;width:100%;height:100%;display:flex;align-items:start;justify-content:end;padding:5px;background:transparent}
+ #surveyMap:not(.large) button svg{padding:5px;border-radius:5px;width:26px;height:26px;background:#f0fbf7ef}
+ #surveyMap:not(.large) button:focus-visible{outline-offset:-3px}
+}
+#surveyMap.noline .key .observed,#surveyMap.noline .key .barrier{display:inline-flex}
