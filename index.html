@@ -32,7 +32,7 @@
 <select id="sensor" aria-label="Sensor feed" title="Change sensors and rebuild the map from new observations"><option value="fusion">LiDAR + depth</option><option value="lidar">LiDAR only</option><option value="depth">Depth only</option></select>
 </div>
 <div id="filters" class="seg float" role="group" aria-label="Scene overlays">
-<button id="ids" aria-pressed="false">Leg IDs</button><button id="lines" aria-pressed="true">Support</button><button id="route" aria-pressed="true">Route</button><button id="heading" aria-pressed="true">Heading</button><button id="minimap" aria-pressed="true">Minimap</button>
+<button id="ids" aria-pressed="false">Leg IDs</button><button id="lines" aria-pressed="false">Support</button><button id="route" aria-pressed="false">Route</button><button id="heading" aria-pressed="true">Heading</button><button id="minimap" aria-pressed="true">Minimap</button>
 </div>
 </div>
 <div class="hud float" id="hud"><div class="row"><h3 id="navState" role="status">Scanning</h3><span id="planCount"></span></div><div id="survey"></div><div id="footstate"></div><div id="motion"></div><button id="return" hidden>Turn back</button></div>
@@ -176,7 +176,7 @@
 <dialog id="trials" aria-labelledby="trialsTitle">
 <div class="row"><h2 id="trialsTitle">Driving presets</h2><button data-close data-icon="close" aria-label="Close"></button></div>
 <div id="demos"></div>
-<p class="note">All presets start on your selected course. Drops and turns start after 2.50 seconds. Turn presets hold a fixed direction without avoidance. Choose Millbrook · narrow under Course for the braking test.</p>
+<p class="note">All presets start on your selected course. Drops and turns start after 2.50 seconds. Turn presets hold a fixed direction without avoidance.</p>
 <div class="row"><a download href="./navigation.csv">Navigation CSV</a><a download href="./turns.csv">Turn and loss CSV</a></div>
 <h3>Quadruped atlas</h3>
 <p>Choose any four hips. Compare starting yaw at 2.4 m/s or drop to that layout after 2.50 s of running. The saved scores cover eight seconds with the original track controller. You can keep driving past that point. Live yaw assistance and navigation are disabled for these comparisons.</p>
@@ -210,7 +210,7 @@
 <p>Tripod stride alternates the supporting feet on a balanced three-leg layout. Short bound pushes off with all three feet together. Use A and D to steer, W and S to change speed and Q and E to rotate the body. Tripod stride uses a narrower stance near obstacles. For a repeatable start from rest, open Presets and choose Three legs · tripod stride. Other three-leg arrangements can try Short bound. Use Edit layout to select individual sockets.</p>
 <h3>See what the robot knows</h3>
 <p>World shows the scenery. Sensed shows the latest range returns. Map shows accumulated terrain. Change between them at any time. Changing the sensor feed clears the old measurements so that each experiment starts with a fresh map. Expand the minimap to inspect the route and track.</p>
-<p>Teal traces the route through surveyed terrain. The short orange arrow beneath the body shows the requested direction. The minimap shows the same heading as an orange dashed line. The planner scans for a way around obstacles and tries to rejoin the requested line. It brakes if the detected corridor is too narrow. Turn off Avoid obstacles to steer directly. Hiding Route only affects the drawing.</p>
+<p>Turn on Route to see the planned path in teal. The short orange arrow beneath the body shows the requested direction. The minimap shows the same heading as an orange dashed line. The planner scans for a way around obstacles and tries to rejoin the requested line. It brakes if the detected corridor is too narrow. Turn off Avoid obstacles to steer directly. Hiding Route only affects the drawing.</p>
 <h3>Leg clearance</h3>
 <p>The walker checks the predicted paths of the hip, joints, links and pads against the 3D survey. Leg detour means a projected collision changed the route. Leg blocked means you should steer away or turn back. Even with Avoid obstacles off, the walker can brake for leg clearance. A forbidden contact stops the simulation and identifies the affected part.</p>
 <p>Only the bottom of a pad may bear weight. On objects, the sensor must confirm a flat top with room around the contact. Trees, people and loose limbs never count as support. A newly detached leg can still strike the walker as it falls. Resting debris is an obstacle.</p>
