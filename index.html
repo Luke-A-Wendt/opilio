@@ -6,7 +6,7 @@
 <link rel="icon" href="./opilio.svg"><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./display.css">
 </head><body>
 <header>
-<div class="brand"><img width="36" height="36" alt="" src="./opilio.svg"><strong>Opilio</strong><span>Locomotion lab &nbsp; / &nbsp; 22</span></div>
+<div class="brand"><img width="36" height="36" alt="" src="./opilio.svg"><strong>Opilio</strong><span>Locomotion lab &nbsp; / &nbsp; 23</span></div>
 <div id="status" role="status">Starting</div>
 <div class="tools">
 <button id="more" data-icon="more" aria-label="More tools" aria-expanded="false" aria-controls="toolsPop" title="More tools"></button>
@@ -102,7 +102,7 @@
 </div>
 <div class="controls">
 <div class="controlStrip">
-<div class="row"><label for="speed">Speed cap</label><b class="meter" id="speedV"></b></div>
+<div class="row"><label for="speed" id="speedLabel">Speed cap</label><b class="meter" id="speedV"></b></div>
 <input type="range" id="speed" min="0" max="5.6" step=".01" value="3.2" aria-keyshortcuts="W S">
 <div class="hints" aria-hidden="true"><kbd id="keyW">W</kbd> Faster <kbd id="keyS">S</kbd> Slower</div>
 </div>
@@ -159,7 +159,7 @@
  <g><circle cx="20" cy="19" r="1.8"/><circle cx="32" cy="19" r="1.8"/>
  <circle cx="17" cy="31" r="1.6"/><circle cx="35" cy="31" r="1.6"/>
  <ellipse cx="26" cy="11" rx="5.5" ry="3.6"/><rect x="24" y="5.5" width="4" height="2" rx=".8"/></g>
-</svg><span>Stand</span>
+</svg><span id="standLabel">Stand</span>
 </button>
 <div class="postureInfo">
  <span>Hip <b id="poseHeight" class="mono">—</b></span>
@@ -254,9 +254,9 @@
 <p>In Drive, choose Low (1.60 m), Medium (3.10 m) or High (4.75 m). Space switches between Low and your last taller stance. The highlighted button shows your selection. Hip shows the measured height as the walker slows, changes height and resumes.</p>
 <p>Auto gait uses Classic pairs at low speed, a diagonal trot for ordinary low travel and Run on clear stretches when the leg layout allows it. During a climb the walker can use Medium for clearance, then return to your chosen height.</p>
 <h3>Stand on two legs</h3>
-<p>From any walking height, choose Stand or press F on clear, level ground. The walker settles at Medium, shifts its weight onto a supporting pair and extends the knees. The lifted legs move to help balance the body. Hip height reaches 5.80 m. In Attachment layout, orange rings mark the two supports. Stand works with four to eight legs, depending on which sockets are occupied.</p>
-<p>Brake before pressing F to balance in place. Press W or Resume to start stepping. Steer with A and D and adjust speed with W and S. The walker may take small steps to settle. When both feet share the load, the inner knees straighten further and the lifted legs move slowly to balance. Body yaw is automatic and leg release is disabled while standing.</p>
-<p>Four-leg setups move one foot at a time during the rise. Allow extra space and time. Choose Low, Medium or High to lower the other legs and take that stance. Tap Stand again or press F to return to your previous stance. Keep Avoid obstacles on for routing. The raised legs tuck in near obstacles. If clearance runs out or the ground becomes too uneven, the walker lowers itself and resumes its usual gait.</p>
+<p>On clear, level ground, choose Stand or press F. In Attachment layout, orange rings mark the two supports. Body yaw is automatic and leg release is disabled during Stand. Press F again to return to the previous stance, or choose Low, Medium or High to land at that height.</p>
+<p><b>Three legs.</b> Try the three-leg preset on Empty plane. The walker shifts its weight over the rear pair, lifts its front leg and balances in place with the hips at 5.41 m. Turn on Support to follow the center of mass. This works with the preset and its seven rotations. Choose Lower or press F to return to three feet. The rise finishes before the front leg lowers. Speed and heading changes take effect after landing. Use Brake to stay stopped or Queue to restore your previous speed.</p>
+<p><b>Four to eight legs.</b> Supported layouts can walk on two feet. The walker settles at Medium, shifts onto the supporting pair and extends its knees to reach a hip height of 5.80 m. Allow extra time with four legs as the feet move one at a time. Brake before pressing F to balance in place. Press W or Resume to start stepping. Steer with A and D and adjust speed with W and S. The raised legs tuck in near obstacles. If clearance runs out or the ground becomes too uneven, the walker lowers itself and resumes its usual gait.</p>
 <h3>Steer in the world frame</h3>
 <p>Hold A to turn left or D to turn right. W raises the requested speed to the permitted maximum. S lowers it to zero. Q turns the body left and E turns it right. Tap any of these keys for a small correction. Press B to brake.</p>
 <p>Choose Heading or Yaw below the dial, then tap the rim or drag. Drag farther from the center for precision. Shift-drag adjusts yaw. Orange marks the travel command and teal shows the measured body angle. A diamond and arc show the yaw still to turn. Zero points along +X. Positive angles turn left. Press the center to brake or resume.</p>
