@@ -75,6 +75,7 @@ dialog::backdrop{background:#10151a73;backdrop-filter:blur(4px)}dialog h2{font-s
 #hud #survey{color:var(--muted);margin-top:5px}
 #hud #footstate{padding-top:7px;margin-top:8px;border-top:1px solid var(--edge)}
 #hud #motion{margin-top:3px}
+#landings:not(:empty){color:var(--blue-ink);font:.75rem/1.35 Mono,monospace;margin-top:4px;max-width:32ch}
 #hud[data-alert=true] h3{color:var(--orange-ink)}
 .controlLine{margin-top:8px}
 #limit{color:var(--blue-ink)}
@@ -96,6 +97,7 @@ dialog::backdrop{background:#10151a73;backdrop-filter:blur(4px)}dialog h2{font-s
 #stepNote .legend{display:flex;gap:10px;font-weight:600;font-size:.8rem}
 .legend span:before{content:"";display:inline-block;width:7px;height:7px;background:var(--blue);transform:rotate(45deg);margin:0 5px 1px 0}
 .legend span+span:before{background:var(--orange)}
+#stepNote.gap .legend span+span:before{background:#313a45;transform:none;border-radius:1px}
 
 
 /* Keep camera, drive and pause in the usable part of the viewport. */
@@ -647,3 +649,10 @@ body:has(#workspace[data-placing=true]) .tools>:not(#pickup){display:none}
  #pickInfo{padding-bottom:0}
  #pickTray button{white-space:nowrap;padding:0 11px}
 }
+
+/* Match the leg presets and keep all five sizes on one touch row. */
+#sizes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:5px}
+#sizes button{min-width:0;height:36px;padding:0;font-size:.9375rem;font-weight:600}
+#sizes button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+#sizeInfo{margin:6px 0 0;font-size:.75rem;line-height:1.35}
+@media(pointer:coarse){#sizes button{min-height:44px}}
