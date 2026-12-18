@@ -1,0 +1,4 @@
+mask,mode,speed_m_s,advance_per_exchange_m,foot_travel_m,single_support_s,com_sway_m,track_m,foot_lift_m,joint_reserve_rad,arm_sweep_deg
+41,strider,0.65350,0.58815,1.17456,0.62600,0.12629,0.73261,0.12707,0.11678,10.61
+41,bound,0.57893,0.52104,1.04035,0.62600,0.12301,0.73227,0.12702,0.14341,10.61
+85,trot,0.47604,0.30466,0.60796,0.41400,0.08338,0.72967,0.08573,0.11757,

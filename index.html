@@ -6,7 +6,7 @@
 <link rel="icon" href="./opilio.svg"><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./display.css">
 </head><body>
 <header>
-<div class="brand"><img width="36" height="36" alt="" src="./opilio.svg"><strong>Opilio</strong><span>Locomotion lab &nbsp; / &nbsp; 25</span></div>
+<div class="brand"><img width="36" height="36" alt="" src="./opilio.svg"><strong>Opilio</strong><span>Locomotion lab <b>v28</b></span></div>
 <div id="status" role="status">Starting</div>
 <div class="tools">
 <button id="more" data-icon="more" aria-label="More tools" aria-expanded="false" aria-controls="toolsPop" title="More tools"></button>
@@ -29,13 +29,17 @@
 <div id="views" role="group" aria-label="Camera" class="seg float pop"><button data-view="orbit" data-icon="orbit">Orbit</button><button data-view="side" data-icon="side">Side</button><button data-view="top" data-icon="top">Top</button><button data-view="belly" data-icon="cam">Belly 360°</button></div>
 <div id="layers" class="pop">
 <div id="sensing" class="float">
-<div class="seg" role="group" aria-label="Perception view"><button data-layer="world" aria-pressed="true" title="Show the physical scene">World</button><button data-layer="cloud" aria-pressed="false" title="Latest range returns">Sensed</button><button data-layer="map" aria-pressed="false" title="Accumulated elevation and obstacles">Map</button></div>
-<select id="sensor" aria-label="Sensor feed" title="Change sensors and rebuild the map from new observations"><option value="fusion">LiDAR + depth</option><option value="lidar">LiDAR only</option><option value="depth">Depth only</option></select>
+<div class="seg" role="group" aria-label="Perception view">
+<button data-layer="world" aria-pressed="true" title="Show the physical scene">World</button>
+<button data-layer="depth" aria-pressed="false" title="Live range from the eight fisheyes">Depth</button>
+<button data-layer="classes" aria-pressed="false" title="Color measured objects by class and show labeled boxes">Classes</button>
+</div>
 </div>
 <div id="filters" class="seg float" role="group" aria-label="Scene overlays">
 <button id="ids" aria-pressed="false">Leg IDs</button><button id="lines" aria-pressed="false">Support</button><button id="route" aria-pressed="false">Route</button><button id="heading" aria-pressed="true">Heading</button><button id="minimap" aria-pressed="true">Minimap</button>
 </div>
 </div>
+<div id="depthKey" hidden aria-label="Depth color scale in metres"><span>0</span><i></i><span>26 m</span></div>
 <div class="hud float" id="hud"><div class="row"><h3 id="navState" role="status">Scanning</h3><span id="planCount"></span></div><div id="survey"></div><div id="footstate"></div><div id="motion"></div><button id="return" hidden>Turn back</button></div>
 <div id="placement" hidden role="group" aria-label="Place the walker">
  <div class="float" id="pickGuide">Tap to place · Drag to pan · Pinch or scroll to zoom</div>
@@ -61,7 +65,7 @@
 </nav>
 <div id="panelBody">
 <section id="setupPanel" aria-label="Course and gait">
-<div class="row"><h1>Gait lab</h1><span id="mass" class="mono"></span></div>
+<div class="row"><h1 data-icon="settings">Setup</h1><span id="mass" class="mono"></span></div>
 <div class="pair"><label>Course<select id="course"></select></label><label>Gait<select id="mode"></select></label></div>
 <div class="row setupTitle"><span id="layoutLabel">Starting legs</span><small>Restarts walker</small></div>
 <div class="buttons wide" id="starters" role="group" aria-labelledby="layoutLabel">
@@ -73,31 +77,30 @@
 <div id="stepNote" hidden><b id="stepLabel"></b><span id="stepStats"></span><div class="legend"><span>Ground</span><span>Raised</span></div></div>
 </section>
 <section id="drivePanel" data-open="true" aria-label="Motion">
-<div class="row driveTitle"><h2>Motion</h2><button class="solid" id="maxPace">Max pace</button><button id="opt" class="minor" data-icon="spark">Find low effort</button></div>
+<div class="row driveTitle"><h2 data-icon="steer">Motion</h2><button class="solid" id="maxPace">Max pace</button><button id="opt" class="minor" data-icon="spark">Find low effort</button></div>
 <div class="steer">
 <div class="dialGroup">
-<div id="compass" role="group" aria-label="Direction dial. Zero points up, positive turns left. Choose Heading or Yaw below, then tap or drag.">
+<div id="compass" role="group" aria-label="Direction dial. Zero points up, positive turns left. Choose Heading or Yaw below, then tap or drag. Use the sliders for keyboard control.">
 <svg viewBox="-90 -90 180 180" aria-hidden="true">
-<defs>
- <linearGradient id="dialBezel" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#dce8e4"/><stop offset="1" stop-color="#a7bcb9"/></linearGradient>
- <radialGradient id="dialField" cy=".38" r=".68"><stop stop-color="#254b4a"/><stop offset=".75" stop-color="#153534"/><stop offset="1" stop-color="#0d2727"/></radialGradient>
-</defs>
-<circle r="88" fill="url(#dialBezel)"/>
-<circle r="84.5" fill="url(#dialField)" stroke="#0d2627" stroke-width="1.4"/>
-<circle r="81.5" stroke="#70918c" stroke-opacity=".48" fill="none"/>
-<g id="ticks" stroke-linecap="round"></g>
-<g fill="#effbf8" font-weight="600" text-anchor="middle" font-family="DM,sans-serif" font-size="13">
- <text y="-55">0</text><text x="-59" y="4.5">90</text><text x="59" y="4.5">−90</text><text y="64">180</text>
-</g>
-<circle r="46" fill="#102d2e" stroke="#3b5d5a" stroke-width="1.3"/>
-<path id="yawArc" fill="none" stroke="#62e8c8" stroke-opacity=".8" stroke-linecap="round" stroke-width="2.6"/>
-<g id="yawMark" opacity="0"><path d="M0 -52 5 -46 0 -40 -5 -46Z" fill="#112e2e" stroke="#7ff6d9" stroke-width="2"/></g>
-<g id="face"><path fill="#70f3d2" d="M0 -46 12 -27 0 -31 -12 -27Z"/><path fill="#18bfa3" d="M0 -46 0 -31 12 -27Z"/><path d="M-4 36h8" stroke="#55c3ad" stroke-width="3" stroke-linecap="round"/></g>
-<g id="aim">
- <path d="M-12 -82Q0 -86 12 -82L9 -74 0 -66 -9 -74Z" stroke="#142e2e" stroke-width="2" fill="#ff823f" stroke-linejoin="round"/>
- <path d="M-4 -78 0 -74 4 -78" fill="none" stroke="#fff9ed" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-</g>
-<path id="dialPreview" d="M-13 -85Q0 -88 13 -85" stroke-width="3" stroke-linecap="round" fill="none" opacity="0"/>
+ <circle r="88" fill="#fff" stroke="#bbc2c8"/>
+ <circle r="82" fill="none" stroke="#171a1d" stroke-width="6" stroke-dasharray="60.4 4.003" transform="rotate(1.4)"/>
+ <g id="ticks"></g>
+ <g fill="#23272b" font-weight="600" text-anchor="middle" font-family="DM,sans-serif" font-size="12.5">
+  <text y="-56">0</text><text x="-60" y="4.5">90</text><text transform="translate(60 0) scale(.81 1)" y="4.5">−90</text><text y="65">180</text>
+ </g>
+ <circle r="45" fill="#f3f5f6" stroke="#d4d9de" stroke-width="7" id="yawTrack"/>
+ <circle r="36" fill="white" stroke="#e1e5e9" stroke-width="1"/>
+ <path id="yawArc" fill="none" stroke="#0073bb" stroke-width="4" opacity="0"/>
+ <g id="face">
+  <path d="M-13 -38Q0 -33 13 -38L0 -49Z" fill="#0073bb" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cy="-41.5" r="2" fill="#fff"/>
+ </g>
+ <g id="yawMark" opacity="0"><path d="M0 -53 4.5 -48.5 0 -44 -4.5 -48.5Z" fill="#fff" stroke="#005f9e" stroke-width="2"/></g>
+ <g id="aim">
+  <path d="M-13 -86 Q0 -89 13 -86 L12 -78 0 -68 -12 -78Z" fill="#f56818" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M0 -84V-76" stroke="white" stroke-width="3"/>
+ </g>
+ <path id="dialPreview" fill="none" stroke-width="3" stroke-linecap="round" opacity="0"/>
 </svg>
 <button id="stop" aria-label="Brake" title="Brake"><span></span></button>
 </div>
@@ -114,12 +117,12 @@
 </div>
 <div class="controlStrip">
 <div class="row"><label for="dir" class="orange">Heading</label><span id="dirV" class="mono"></span></div>
-<input id="dir" type="range" min="-180" max="180" value="0" step=".5" aria-keyshortcuts="A D">
+<input id="dir" type="range" min="-180" max="180" value="0" step=".5" aria-keyshortcuts="A D" dir="rtl" title="Travel heading · left is positive">
 <div class="hints" aria-hidden="true"><kbd id="keyA">A</kbd> Left <kbd id="keyD">D</kbd> Right</div>
 </div>
 <div class="controlStrip">
-<div class="row"><label for="yaw" class="teal">Body yaw</label><span class="mono" id="yawV"></span></div>
-<input id="yaw" type="range" min="-180" max="180" step=".5" value="0" aria-keyshortcuts="Q E">
+<div class="row"><label for="yaw" class="blue">Body yaw</label><span class="mono" id="yawV"></span></div>
+<input id="yaw" type="range" min="-180" max="180" step=".5" value="0" aria-keyshortcuts="Q E" dir="rtl" title="Body yaw · left is positive">
 <div class="hints" aria-hidden="true"><kbd id="keyQ">Q</kbd> Left <kbd id="keyE">E</kbd> Right</div>
 </div>
 </div></div>
@@ -182,14 +185,14 @@
 <button id="quickSetup" data-icon="settings" title="Open course and gait settings"><span id="quickName">Course and gait</span></button>
 </section>
 <section id="legPanel" aria-label="Leg controls">
-<div class="row"><h2>Legs</h2><span class="mono" id="mask"></span></div>
+<div class="row"><h2 data-icon="legs">Legs</h2><span class="mono" id="mask"></span></div>
 <p class="legHint">Select a leg to detach it. Loads in kN.</p>
 <div id="legs"></div>
 <div class="buttons wide"><button id="drop">Detach random</button><button id="setup">Edit layout</button></div>
 <label class="check" id="adapt"><input id="recover" type="checkbox" checked>Adapt gait on loss</label>
 </section>
 <section id="dataPanel" aria-label="Telemetry">
-<div class="row"><h2 id="chartName">Contact MPC</h2><div class="seg" id="timeline"><button id="forecast" aria-pressed="true">Plan</button><button id="history" aria-pressed="false">Actual</button></div></div>
+<div class="row"><h2 data-icon="bars"><span id="chartName">Contact MPC</span></h2><div class="seg" id="timeline"><button id="forecast" aria-pressed="true">Plan</button><button id="history" aria-pressed="false">Actual</button></div></div>
 <div id="chart"></div>
 <div class="row mono"><span id="planLabel"></span><span id="span"></span></div>
 <div id="metrics" class="card">
@@ -238,22 +241,24 @@
 <div id="readout" class="card"></div><h3>Forward speed</h3><svg id="graph" viewBox="0 0 560 135"></svg><p class="note" id="traceLabel"></p><div class="row"><div class="testLinks"><a href="./governor.csv" download>Medium stance tests · CSV</a><a href="./crouch.csv" download>Low stance tests · CSV</a><a href="./high-starts-22.csv" download>High stance tests · CSV</a><a href="./runs.csv" download>Earlier course tests · CSV</a></div><button id="download" class="solid">Save trace</button></div></dialog>
 <dialog id="guide" aria-labelledby="guideTitle"><div class="row"><h2 id="guideTitle">Using Opilio</h2><button data-close data-icon="close" aria-label="Close"></button></div>
 <h3>Choose a starting layout</h3>
-<p>Select 8, 6, 4 or 3 under Starting legs. Each starts a fresh walker with Auto yaw, keeping the course, requested direction and sensor feed. Eight and six legs start with Long stride, four with Diagonal trot and three with Tripod stride. Choose Short bound from Gait for synchronized hops. To change gait without restarting, use the Gait menu.</p>
+<p>Select 8, 6, 4 or 3 under Starting legs. Each starts a fresh walker with Auto yaw, keeping the course and requested direction. Eight and six legs start with Long stride, four with Diagonal trot and three with Tripod stride. Choose Short bound from Gait for synchronized hops. To change gait without restarting, use the Gait menu.</p>
 <p>Select High with Tripod stride to see the body shift over two extended legs before the third lifts. Try Side view or turn on Support to follow the loaded feet and center of mass. Short bound pushes off with all three feet together. Use A and D to steer, W and S to change speed and Q and E to rotate the body. The walker slows to steer and settles on all three feet for changes in height. For a repeatable start from rest, open Presets and choose Three legs · tripod stride. Other three-leg arrangements can try Short bound. Use Edit layout to select individual sockets.</p>
 <h3>Test terrain</h3>
-<p>Start on Empty plane for long runs on a flat gray surface. Steps has 216 stairs, each 16.5 cm high and 32 cm deep. Try Side view to watch each foot clear a riser. On measured stairs, Run and Gallop requests with six or more attached legs use a slower alternating stair walk. On Pavers, look for raised cobblestones and depressions between uneven blocks. Turn on Map to see the terrain the walker has measured.</p>
+<p>Start on Empty plane for long runs on a flat gray surface. Steps has 216 stairs, each 16.5 cm high and 32 cm deep. Try Side view to watch each foot clear a riser. On measured stairs, Run and Gallop requests with six or more attached legs use a slower alternating stair walk. On Pavers, look for raised cobblestones and depressions between uneven blocks. Turn on Minimap to see the terrain the walker has measured.</p>
 <h3>See what the robot knows</h3>
-<p>World shows the scenery. Sensed shows the latest range returns. Map shows accumulated terrain. Change between them at any time. Changing the sensor feed clears the old measurements so that each experiment starts with a fresh map. Expand the minimap to inspect the route and track.</p>
-<p>Turn on Route to see the planned path in teal. The short orange arrow beneath the body shows the requested direction. The minimap shows the same heading as an orange dashed line. The planner scans for a way around obstacles and tries to rejoin the requested line. It brakes if the detected corridor is too narrow. Turn off Avoid obstacles to steer directly. Hiding Route only affects the drawing.</p>
+<p>Eight fisheyes sit between the hip sockets, each aimed 24° down. In World, choose Belly 360° and drag to look around the stitched view. In Orbit, zoom close and drag upward to inspect the underside.</p>
+<p>Depth shows the latest measurements. Warm colors are close and blue is far. Classes groups measured points by object type. Boxes show the class and distance to the nearest visible sample. These are simulated labels on observed surfaces. For cars, people and buildings, try Millbrook.</p>
+<p>The walker keeps building its navigation map as you switch views. Expand the minimap to inspect the surveyed terrain and route.</p>
+<p>Turn on Route to see the planned path in blue. The short orange arrow beneath the body shows the requested direction. On the minimap, the dashed orange line shows the requested heading and the blue pointer shows body yaw. The planner scans for a way around obstacles and tries to rejoin the requested line. It brakes if the detected corridor is too narrow. Turn off Avoid obstacles to steer directly. Hiding Route only affects the drawing.</p>
 <h3>Leg clearance</h3>
 <p>The walker checks the predicted paths of the hip, joints, links and pads against the 3D survey. Leg detour means a projected collision changed the route. Leg blocked means you should steer away or turn back. Even with Avoid obstacles off, the walker can brake for leg clearance. A forbidden contact triggers automatic recovery. Use Pick up if the walker gets stuck.</p>
 <p>Only the bottom of a pad may bear weight. On objects, the sensor must confirm a flat top with room around the contact. Trees, people and loose limbs never count as support. A newly detached leg can still strike the walker as it falls. Resting debris is an obstacle.</p>
 <h3>Walk over obstacles</h3>
 <p>Choose Blocked freeway with eight legs to walk over stopped traffic. Start with Step over and watch the walker look for stable landings on car roofs and pavement. On other courses select Step over for alternating groups of four or Careful climb for opposite pairs. Six or seven legs use the slower pairs when the remaining supports surround the body. With fewer than six, select a ground gait instead.</p>
-<p>Keep Avoid obstacles on for routing. A climb can use measured, solid tops with a rise or drop up to 1.53 m per step. Route shows each leg’s next swing. Mint diamonds mark ground and gold diamonds mark raised landings. A blocked route or an unsafe step causes braking. Steer onto another line if the walker holds. Return to ground before switching to running.</p>
+<p>Keep Avoid obstacles on for routing. A climb can use measured, solid tops with a rise or drop up to 1.53 m per step. Route shows each leg’s next swing. Blue diamonds mark ground and orange diamonds mark raised landings. A blocked route or an unsafe step causes braking. Steer onto another line if the walker holds. Return to ground before switching to running.</p>
 <h3>Recover after a fall</h3>
 <p>After a fall, the motors release and the walker tries to right itself using the attached legs. A blocked leg or overturned body can prevent recovery.</p>
-<p><b>Pick up</b> (G) works even when the walker is stuck. Choose Drop here to set it down nearby or tap another spot first. Drag to pan and pinch or scroll to zoom. The teal feet show the proposed placement. An orange mark shows where you tapped if the walker needs more room. Arrow keys move the target. Enter places the walker and Esc cancels.</p>
+<p><b>Pick up</b> (G) works even when the walker is stuck. Choose Drop here to set it down nearby or tap another spot first. Drag to pan and pinch or scroll to zoom. The blue feet show the proposed placement. An orange mark shows where you tapped if the walker needs more room. Arrow keys move the target. Enter places the walker and Esc cancels.</p>
 <p>The map and loose limbs stay in place. Press W or Resume to drive again. Pick up requires at least three legs. Reset restores all eight and restarts the selected course.</p>
 <h3>Adjust speed</h3>
 <p>Max pace requests the fastest available speed for this layout and gait setting. With Auto gait on, the standard eight and six can shift into Run at up to 4.2 m/s at Medium height. At Low, Run is limited to 4.0 m/s on eight legs and 3.6 m/s on six. Drag Speed cap down for a slower drive. The walker slows for turns, obstacles and lost supports, then builds speed again. The readout beneath Avoid obstacles shows the active limit and the reason for it. Open the run log to compare requested, governed and measured speed.</p>
@@ -263,11 +268,12 @@
 <p>Auto gait uses Classic pairs at low speed, a diagonal trot for ordinary low travel and Run on clear stretches when the leg layout allows it. During a climb the walker can use Medium for clearance, then return to your chosen height.</p>
 <h3>Stand on two legs</h3>
 <p>On clear, level ground, choose Stand or press F. In Attachment layout, orange rings mark the two supports. Body yaw is automatic and leg release is disabled during Stand. Press F again to return to the previous stance, or choose Low, Medium or High to land at that height.</p>
-<p><b>Three legs.</b> Try the three-leg preset on Empty plane. Press F to shift the weight onto the rear pair and lift the front leg. At a 5.41 m hip height, the walker takes alternating steps on the rear pair. The upright speed caps are 0.65 m/s from Tripod stride and 0.58 m/s from Short bound. Turn on Support to see which foot carries the load. Use W and S to adjust speed and A and D to steer. The walker slows for turns. Press B to stop, then W or Resume to move again. Choose Lower or press F to settle and plant the front foot. The preset and its seven rotations support this maneuver.</p>
+<p><b>Three legs.</b> On Empty plane, select 3 and press F. The walker lifts the front leg and steps inward one foot at a time. At full height the hips are 5.41 m up and the feet travel on tracks about 0.73 m apart. The raised leg sways with each weight shift. Try Top view and turn on Support to follow the loaded feet. Track in the Drive panel shows the sideways distance between them.</p>
+<p>Steer with A and D. Use W and S to adjust speed. The upright speed caps are 0.65 m/s from Tripod stride and 0.58 m/s from Short bound. Steps shorten in turns. B stops the walker in the narrow stance. Press W or Resume to move again. Choose Lower or press F to step back out to the original width before the third foot comes down. The preset and its seven rotations support this maneuver.</p>
 <p><b>Four to eight legs.</b> Stand supports all six-, seven- and eight-leg layouts, 40 of 56 five-leg layouts and 30 of 70 four-leg layouts. The walker settles at Medium, shifts onto the supporting pair and extends its knees to reach a hip height of 5.80 m. Allow extra time with four legs as the feet move one at a time. Brake before pressing F to balance in place. Press W or Resume to start stepping. Steer with A and D and adjust speed with W and S. The raised legs tuck in near obstacles. If clearance runs out or the ground becomes too uneven, the walker lowers itself and resumes its usual gait.</p>
 <h3>Steer in the world frame</h3>
 <p>Hold A to turn left or D to turn right. W raises the requested speed to the permitted maximum. S lowers it to zero. Q turns the body left and E turns it right. Tap any of these keys for a small correction. Press B to brake.</p>
-<p>Choose Heading or Yaw below the dial, then tap the rim or drag. Drag farther from the center for precision. Shift-drag adjusts yaw. Orange marks the travel command and teal shows the measured body angle. A diamond and arc show the yaw still to turn. Zero points along +X. Positive angles turn left. Press the center to brake or resume.</p>
+<p>Choose Heading or Yaw below the dial, then tap or drag around the dial. Drag farther from the center for precision. Shift-drag adjusts yaw. The orange tab on the outer ring shows travel direction. The blue pointer on the inner ring shows actual body yaw. The hollow diamond shows the requested yaw, and the blue arc shows the remaining turn. Drag either angle slider to the left for a left turn. Zero points along +X. Positive angles turn left. Press the center to brake or resume.</p>
 <p>Adjusting yaw takes over from Auto yaw. Check Auto yaw again to let the walker align its hips for the available support and joint clearance. A body turn takes several steps. With three adjacent legs, sharp turns at High can tip the walker. The three-leg preset spreads the supports more evenly.</p>
 <p>In Orbit or Belly 360°, turn on Camera steering to aim by dragging the view. The walker follows the horizontal direction of the camera. Speed and braking stay independent. Steering by hand releases camera control. Side and Top suspend it.</p>
 <h3>Automatic gait changes</h3>
@@ -276,11 +282,12 @@
 <p>Classic pairs, ripple, wave and crawl use scheduled, overlapping support and compliant joint feedback. Motors still hold the body up. The plan shows a support sequence in these modes. Classic gaits brake before changing patterns. On clear ground the standard six and eight can shift between Long stride, Diagonal trot and Run while moving. The live map and detached legs stay in place. Select a faster gait to use predictive force optimization.</p>
 <h3>Control and inspect</h3>
 <p>Drag the scene to orbit. Pinch or scroll to zoom. Press the active camera again to reset its view. Expand the scene for more room. On smaller screens, open the camera or the current sensor view at the top of the scene to change views and overlays. Use Drive to steer, Setup to choose a course and starting legs, Legs to detach limbs and Data to inspect contacts. Brake slows the walker to a stop. Resume restores the last requested speed. Pause freezes the simulation. Press P to pause and period to step 20 ms. Space switches posture. B brakes. X releases a random leg. Leg buttons release individual limbs and display loads in kN. R restores all eight. Presets restart the walker on the current course. A change of course starts the chosen layout at the origin. Drive for as long as you like. The walker brakes near the edge of a scene. Steer back into the map or choose Turn back to continue.</p>
-<p>With adaptation on, four survivors switch to trot and three try a short bound. Fewer than three brake. The teal line joins two loaded feet. The orange marker is the projected center of mass.</p>
+<p>With adaptation on, four survivors switch to trot and three try a short bound. Fewer than three brake. The blue line joins two loaded feet. The orange marker is the projected center of mass.</p>
 <h3>What the tests measure</h3>
 <p>The model integrates torque-driven links and loose legs at 500 Hz. Run and Gallop are available on every course. The physical world drives contact and simulated range returns. The controller uses a sensed elevation map for walking. Benchmark replays retain their original control settings for comparison.</p>
 <p>The solver compares a finite set of contact plans and landing offsets using a six-coordinate variational predictor. Each plan estimates ground forces over 12 intervals. Actual shows recent contact samples. Clipping measures time at any motor torque limit. Joint margin records the smallest measured angle to a stop. A negative margin reports a physical overrun.</p>
 <p>Work is the sum of positive hinge work. Braking work may be dissipated. The model omits motor speed curves, power limits, batteries and thermal behavior.</p>
+<p>Compare <a download href="./tripod-reach-26.csv">upright strides (CSV)</a> on Empty plane. Each row averages 12 steps after the walker reaches cruising speed. Foot travel measures one foot from lift to landing. Track measures sideways spacing at touchdown.</p>
 <p><a download href="./ground-25.csv">Straight walking results (CSV)</a> cover 219 leg layouts at each of the three heights. These tests start on level ground with Short bound on three legs, Diagonal trot on four and Long stride on five or more.</p>
 <p>Atlas passes require eight seconds without a fault, at least 8 m forward, at most 2 m final sideways drift, at least 1.2 m/s over the last two seconds, no measured joint overrun and three alternations of loaded diagonal pairs in those seconds. Each pair must hold for at least 20 ms above 50 N per foot.</p>
 <div class="row"><a download href="./solver-check.txt">Solver checks</a><a href="./licenses.txt" target="_blank">Licenses</a></div></dialog>
