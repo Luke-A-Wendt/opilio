@@ -470,10 +470,21 @@ dialog .card b{display:block;margin-top:3px}
 .hints kbd[data-held=true]{color:white;background:#146d60;border-color:#095748}
 #drivePanel .controlLine .mono{text-align:right}
 #drivePanel #gaitState,#lookLine:has(:checked) #lookState{color:var(--teal)}
-/* Keep each posture in the same row, even in the narrow Drive panel. */
-#drivePanel .posture{grid-column:1/-1;width:100%;max-width:490px;margin:10px auto 4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+/* Leave room for full course names in the landscape phone panel. */
+@container (max-width:320px){
+ #setupPanel .pair{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+ #setupPanel .pair label{display:grid;grid-template-columns:4.25rem minmax(0,1fr);align-items:center}
+ #setupPanel .pair select{margin-top:0}
+}
+/* Walking heights share a baseline. Stand is a separate two-leg maneuver. */
+#drivePanel .posture{grid-column:1/-1;width:100%;max-width:490px;margin:10px auto 4px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:6px 17px}
+.stanceChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;position:relative}
+.stanceChoices::after{content:"";position:absolute;inset:7px -9px 7px auto;width:1px;background:var(--edge)}
 #panelBody .posture button{flex-direction:column;gap:3px;min-width:0;height:auto;min-height:62px;padding:6px 2px;line-height:1.15;color:#374e4b}
 #panelBody .posture button[aria-pressed=true]{color:#005d50;border-color:#328572;background:#e2f6ee;box-shadow:inset 0 0 0 1px #328572}
+#panelBody .posture #wheelie:enabled[aria-pressed=false]{color:#285550;border-color:#aecac4;background:#f1f8f6}
+#panelBody .posture #wheelie:enabled[aria-pressed=false]:hover{border-color:var(--teal);background:#e8f4f1}
+#panelBody .posture #wheelie[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal);box-shadow:none}
 .posture svg{width:44px;height:29px;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
 .posture svg g{fill:currentColor;stroke:none}
 .postureInfo{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;min-height:26px;border-bottom:1px solid var(--edge);padding:0 1px 7px;font-size:.8125rem;color:var(--muted);line-height:1.3}
@@ -505,6 +516,9 @@ dialog .card b{display:block;margin-top:3px}
  #drivePanel .dialGroup{flex-basis:43%}
 }
 @container (max-width:301px){
+ #drivePanel .posture{column-gap:13px}
+ .stanceChoices{gap:4px}
+ .stanceChoices::after{right:-7px}
  #panelBody .posture button{font-size:.8125rem}
  .postureInfo{font-size:.75rem;gap:4px}
 }

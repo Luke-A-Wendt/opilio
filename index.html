@@ -6,7 +6,7 @@
 <link rel="icon" href="./opilio.svg"><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./display.css">
 </head><body>
 <header>
-<div class="brand"><img width="36" height="36" alt="" src="./opilio.svg"><strong>Opilio</strong><span>Locomotion lab &nbsp; / &nbsp; 20</span></div>
+<div class="brand"><img width="36" height="36" alt="" src="./opilio.svg"><strong>Opilio</strong><span>Locomotion lab &nbsp; / &nbsp; 22</span></div>
 <div id="status" role="status">Starting</div>
 <div class="tools">
 <button id="more" data-icon="more" aria-label="More tools" aria-expanded="false" aria-controls="toolsPop" title="More tools"></button>
@@ -62,7 +62,7 @@
 <button id="eight" aria-label="Start with eight legs" title="Start with all eight legs">8</button>
 <button id="six" aria-label="Start with six legs" title="Start with six legs">6</button>
 <button id="four" aria-label="Start with four legs" title="Start with a diagonal trot">4</button>
-<button id="three" aria-label="Start with three legs" title="Start with a steerable short bound">3</button>
+<button id="three" aria-label="Start with three legs" title="Start with a tall, swinging tripod stride">3</button>
 </div>
 <div id="stepNote" hidden><b id="stepLabel"></b><span id="stepStats"></span><div class="legend"><span>Ground</span><span>Raised</span></div></div>
 </section>
@@ -117,8 +117,9 @@
 <div class="hints" aria-hidden="true"><kbd id="keyQ">Q</kbd> Left <kbd id="keyE">E</kbd> Right</div>
 </div>
 </div></div>
-<div class="posture" role="group" aria-label="Body posture" aria-keyshortcuts="Space">
-<button id="poseLow" type="button" aria-pressed="false" title="Crouch closer to the ground (Space)">
+<div class="posture">
+<div class="stanceChoices" role="group" aria-label="Walking height" aria-keyshortcuts="Space">
+<button id="poseLow" type="button" aria-pressed="false" title="Low stance · 1.60 m (Space)">
 <svg viewBox="0 0 52 34" aria-hidden="true">
  <path d="M2 31h48" opacity=".22"/>
  <path d="M11 31l1-12 7-7 5 11m17 8-1-12-7-7-5 11" opacity=".48"/>
@@ -126,18 +127,29 @@
  <g><circle cx="15" cy="8" r="1.8"/><circle cx="37" cy="8" r="1.8"/>
  <circle cx="2" cy="31" r="1.6"/><circle cx="50" cy="31" r="1.6"/>
  <ellipse cx="26" cy="23" rx="5.5" ry="3.6"/><rect x="24" y="17.5" width="4" height="2" rx=".8"/></g>
-</svg><span>Crouch</span>
+</svg><span>Low</span>
 </button>
-<button id="poseTall" type="button" aria-pressed="true" title="Use normal walking height (Space)">
+<button id="poseTall" type="button" aria-pressed="true" title="Medium stance · 3.10 m">
 <svg viewBox="0 0 52 34" aria-hidden="true">
  <path d="M2 31h48" opacity=".22"/>
- <path d="M13 31l1-16 6-9 4 6m15 19-1-16-6-9-4 6" opacity=".48"/>
- <path d="M5 31l2-18 8-10 8 9m24 19-2-18-8-10-8 9"/>
- <g><circle cx="15" cy="3" r="1.8"/><circle cx="37" cy="3" r="1.8"/>
+ <path d="M13 31 14 17 20 10 24 15.5M39 31 38 17 32 10 28 15.5" opacity=".48"/>
+ <path d="M5 31 6 15 15 6 23 15.5M47 31 46 15 37 6 29 15.5"/>
+ <g><circle cx="15" cy="6" r="1.8"/><circle cx="37" cy="6" r="1.8"/>
  <circle cx="5" cy="31" r="1.6"/><circle cx="47" cy="31" r="1.6"/>
- <ellipse cx="26" cy="12" rx="5.5" ry="3.6"/><rect x="24" y="6.5" width="4" height="2" rx=".8"/></g>
-</svg><span>Normal</span>
+ <ellipse cx="26" cy="15.5" rx="5.5" ry="3.6"/><rect x="24" y="10" width="4" height="2" rx=".8"/></g>
+</svg><span>Medium</span>
 </button>
+<button id="poseHigh" type="button" aria-pressed="false" title="High stance · 4.75 m">
+<svg viewBox="0 0 52 34" aria-hidden="true">
+ <path d="M2 31h48" opacity=".22"/>
+ <path d="M16 31 16 19 19 12 24 7M36 31 36 19 33 12 28 7" opacity=".48"/>
+ <path d="M8 31 8 18 13 11 23 7M44 31 44 18 39 11 29 7"/>
+ <g><circle cx="13" cy="11" r="1.8"/><circle cx="39" cy="11" r="1.8"/>
+ <circle cx="8" cy="31" r="1.6"/><circle cx="44" cy="31" r="1.6"/>
+ <ellipse cx="26" cy="7" rx="5.5" ry="3.6"/><rect x="24" y="1.5" width="4" height="2" rx=".8"/></g>
+</svg><span>High</span>
+</button>
+</div>
 <button id="wheelie" type="button" aria-pressed="false" aria-keyshortcuts="F" aria-describedby="wheelieStatus" title="Stand on two legs or lower the other legs (F)">
 <svg viewBox="0 0 52 34" aria-hidden="true">
  <path d="M2 31h48" opacity=".22"/>
@@ -153,7 +165,7 @@
  <span>Hip <b id="poseHeight" class="mono">—</b></span>
  <span id="poseStatus" role="status"></span>
  <span id="wheelieStatus" role="status"></span>
- <span class="hints" aria-hidden="true"><kbd>Space</kbd> Toggle <kbd>F</kbd> Stand</span>
+ <span class="hints" aria-hidden="true"><kbd>Space</kbd> Low <kbd>F</kbd> Stand</span>
  <span class="hints lowerHint" aria-hidden="true"><kbd>F</kbd> Lower</span>
 </div>
 </div>
@@ -217,11 +229,13 @@
 <div id="results"></div><p class="note">Select a result to start a new run at that heading. Results marked Tracking missed the speed, travel or drift test. A joint stop or a fault also disqualifies a candidate.</p>
 </dialog>
 <dialog id="log" aria-labelledby="logTitle"><div class="row"><h2 id="logTitle">Run log</h2><button data-close data-icon="close" aria-label="Close"></button></div>
-<div id="readout" class="card"></div><h3>Forward speed</h3><svg id="graph" viewBox="0 0 560 135"></svg><p class="note" id="traceLabel"></p><div class="row"><div class="testLinks"><a href="./governor.csv" download>Normal speed and loss tests · CSV</a><a href="./crouch.csv" download>Crouched speed and loss tests · CSV</a><a href="./runs.csv" download>Earlier course tests · CSV</a></div><button id="download" class="solid">Save trace</button></div></dialog>
+<div id="readout" class="card"></div><h3>Forward speed</h3><svg id="graph" viewBox="0 0 560 135"></svg><p class="note" id="traceLabel"></p><div class="row"><div class="testLinks"><a href="./governor.csv" download>Medium stance tests · CSV</a><a href="./crouch.csv" download>Low stance tests · CSV</a><a href="./high-starts-22.csv" download>High stance tests · CSV</a><a href="./runs.csv" download>Earlier course tests · CSV</a></div><button id="download" class="solid">Save trace</button></div></dialog>
 <dialog id="guide" aria-labelledby="guideTitle"><div class="row"><h2 id="guideTitle">Using Opilio</h2><button data-close data-icon="close" aria-label="Close"></button></div>
 <h3>Choose a starting layout</h3>
-<p>Select 8, 6, 4 or 3 under Starting legs. Each starts a fresh walker with Auto yaw, keeping the course, requested direction and sensor feed. Eight and six legs start with Long stride, four with Diagonal trot and three with Short bound. Choose Tripod stride from Gait for longer steps. Roof crossing starts suitable layouts with Step over. To change gait without restarting, use the Gait menu.</p>
-<p>Tripod stride alternates the supporting feet on a balanced three-leg layout. Short bound pushes off with all three feet together. Use A and D to steer, W and S to change speed and Q and E to rotate the body. Tripod stride uses a narrower stance near obstacles. For a repeatable start from rest, open Presets and choose Three legs · tripod stride. Other three-leg arrangements can try Short bound. Use Edit layout to select individual sockets.</p>
+<p>Select 8, 6, 4 or 3 under Starting legs. Each starts a fresh walker with Auto yaw, keeping the course, requested direction and sensor feed. Eight and six legs start with Long stride, four with Diagonal trot and three with Tripod stride. Choose Short bound from Gait for synchronized hops. To change gait without restarting, use the Gait menu.</p>
+<p>Select High with Tripod stride to see the body shift over two extended legs before the third lifts. Try Side view or turn on Support to follow the loaded feet and center of mass. Short bound pushes off with all three feet together. Use A and D to steer, W and S to change speed and Q and E to rotate the body. The walker slows to steer and settles on all three feet for changes in height. For a repeatable start from rest, open Presets and choose Three legs · tripod stride. Other three-leg arrangements can try Short bound. Use Edit layout to select individual sockets.</p>
+<h3>Test terrain</h3>
+<p>Choose Empty plane for long runs on a flat gray surface. Steps has 216 stairs, each 16.5 cm high and 32 cm deep. Try Side view to watch each foot clear a riser. On Pavers, look for raised cobblestones and depressions between uneven blocks. Turn on Map to see the terrain the walker has measured.</p>
 <h3>See what the robot knows</h3>
 <p>World shows the scenery. Sensed shows the latest range returns. Map shows accumulated terrain. Change between them at any time. Changing the sensor feed clears the old measurements so that each experiment starts with a fresh map. Expand the minimap to inspect the route and track.</p>
 <p>Turn on Route to see the planned path in teal. The short orange arrow beneath the body shows the requested direction. The minimap shows the same heading as an orange dashed line. The planner scans for a way around obstacles and tries to rejoin the requested line. It brakes if the detected corridor is too narrow. Turn off Avoid obstacles to steer directly. Hiding Route only affects the drawing.</p>
@@ -229,24 +243,24 @@
 <p>The walker checks the predicted paths of the hip, joints, links and pads against the 3D survey. Leg detour means a projected collision changed the route. Leg blocked means you should steer away or turn back. Even with Avoid obstacles off, the walker can brake for leg clearance. A forbidden contact stops the simulation and identifies the affected part.</p>
 <p>Only the bottom of a pad may bear weight. On objects, the sensor must confirm a flat top with room around the contact. Trees, people and loose limbs never count as support. A newly detached leg can still strike the walker as it falls. Resting debris is an obstacle.</p>
 <h3>Walk over obstacles</h3>
-<p>Choose Roof crossing with eight legs to drive over stones, a car and a flat roof reached by terraces. On other courses select Step over for alternating groups of four or Careful climb for opposite pairs. Six or seven legs use the slower pairs when the remaining supports surround the body. With fewer than six, select a ground gait instead.</p>
-<p>Keep Avoid obstacles on for routing. A climb can use measured, solid tops with a rise or drop up to 1.53 m per step. A high roof needs intermediate levels. Route shows each leg’s next swing. Mint diamonds mark ground and gold diamonds mark raised landings. A blocked route or an unsafe step causes braking. Steer onto another line if the walker holds. Return to ground before switching to running.</p>
+<p>Choose Blocked freeway with eight legs to walk over stopped traffic. Start with Step over and watch the walker look for stable landings on car roofs and pavement. On other courses select Step over for alternating groups of four or Careful climb for opposite pairs. Six or seven legs use the slower pairs when the remaining supports surround the body. With fewer than six, select a ground gait instead.</p>
+<p>Keep Avoid obstacles on for routing. A climb can use measured, solid tops with a rise or drop up to 1.53 m per step. Route shows each leg’s next swing. Mint diamonds mark ground and gold diamonds mark raised landings. A blocked route or an unsafe step causes braking. Steer onto another line if the walker holds. Return to ground before switching to running.</p>
 <h3>Recover after a fall</h3>
 <p>Self-right braces with the remaining legs, then pushes up. Assisted lift applies a simulated overhead force and leveling torque before lowering the walker. Both require at least three legs. A bad landing, blocked leg or overturned body can prevent recovery. Let settle releases the motors for three seconds. Recovery keeps the map and debris and leaves the walker stopped. Press W or increase speed to resume.</p>
 <h3>Adjust speed</h3>
-<p>Max pace requests the fastest available speed for this layout and gait setting. With Auto gait on, the standard eight and six can shift into Run at up to 4.2 m/s at normal height. Crouched Run is limited to 4.0 m/s on eight legs and 3.6 m/s on six. Drag Speed cap down for a slower drive. The walker slows for turns, obstacles and lost supports, then builds speed again. The readout beneath Avoid obstacles shows the active limit and the reason for it. Open the run log to compare requested, governed and measured speed.</p>
+<p>Max pace requests the fastest available speed for this layout and gait setting. With Auto gait on, the standard eight and six can shift into Run at up to 4.2 m/s at Medium height. At Low, Run is limited to 4.0 m/s on eight legs and 3.6 m/s on six. Drag Speed cap down for a slower drive. The walker slows for turns, obstacles and lost supports, then builds speed again. The readout beneath Avoid obstacles shows the active limit and the reason for it. Open the run log to compare requested, governed and measured speed.</p>
 <p>Catch means the remaining feet are taking the load. Knees and Foot gap flag predicted crowding. Torque, Tilt and Joint indicate reduced control margin. Ramp means the walker is accelerating again. After a corner loss leaves an uneven tripod, Brace brings it to a stop. Choose a new heading, then press Resume to try moving again. These limits apply to the motion command. Momentum can carry the body faster, and a severe loss can still cause a fall.</p>
-<h3>Crouch and Normal</h3>
-<p>Press Space to switch between Crouch and Normal, or choose a posture in Drive. The highlighted button shows your selection. Hip shows the measured height as the walker slows, changes height and picks up speed again.</p>
-<p>Auto gait uses Classic pairs at low speed, a diagonal trot for ordinary crouched travel and Run on clear stretches when the leg layout allows it. If a climb needs a better view or more clearance, the walker returns to normal height and crouches again after clearing the obstacle.</p>
+<h3>Walking height</h3>
+<p>In Drive, choose Low (1.60 m), Medium (3.10 m) or High (4.75 m). Space switches between Low and your last taller stance. The highlighted button shows your selection. Hip shows the measured height as the walker slows, changes height and resumes.</p>
+<p>Auto gait uses Classic pairs at low speed, a diagonal trot for ordinary low travel and Run on clear stretches when the leg layout allows it. During a climb the walker can use Medium for clearance, then return to your chosen height.</p>
 <h3>Stand on two legs</h3>
-<p>Choose Stand or press F on a clear, level stretch of ground. The walker slows, shifts its weight onto a supporting pair and extends the knees. The lifted legs move to help balance the body. Hip height reaches 5.80 m. In Attachment layout, orange rings mark the two supports. Stand works with four to eight legs, depending on which sockets are occupied.</p>
+<p>From any walking height, choose Stand or press F on clear, level ground. The walker settles at Medium, shifts its weight onto a supporting pair and extends the knees. The lifted legs move to help balance the body. Hip height reaches 5.80 m. In Attachment layout, orange rings mark the two supports. Stand works with four to eight legs, depending on which sockets are occupied.</p>
 <p>Brake before pressing F to balance in place. Press W or Resume to start stepping. Steer with A and D and adjust speed with W and S. The walker may take small steps to settle. When both feet share the load, the inner knees straighten further and the lifted legs move slowly to balance. Body yaw is automatic and leg release is disabled while standing.</p>
-<p>Four-leg setups move one foot at a time during the rise. Allow extra space and time. Choose Normal or Crouch to lower the other legs into that posture. You can also tap Stand again or press F. Keep Avoid obstacles on for routing. The raised legs tuck in near obstacles. If clearance runs out or the ground becomes too uneven, the walker lowers itself and resumes its usual gait.</p>
+<p>Four-leg setups move one foot at a time during the rise. Allow extra space and time. Choose Low, Medium or High to lower the other legs and take that stance. Tap Stand again or press F to return to your previous stance. Keep Avoid obstacles on for routing. The raised legs tuck in near obstacles. If clearance runs out or the ground becomes too uneven, the walker lowers itself and resumes its usual gait.</p>
 <h3>Steer in the world frame</h3>
 <p>Hold A to turn left or D to turn right. W raises the requested speed to the permitted maximum. S lowers it to zero. Q turns the body left and E turns it right. Tap any of these keys for a small correction. Press B to brake.</p>
 <p>Choose Heading or Yaw below the dial, then tap the rim or drag. Drag farther from the center for precision. Shift-drag adjusts yaw. Orange marks the travel command and teal shows the measured body angle. A diamond and arc show the yaw still to turn. Zero points along +X. Positive angles turn left. Press the center to brake or resume.</p>
-<p>Adjusting yaw takes over from Auto yaw. Check Auto yaw again to let the walker align its hips for the available support and joint clearance. A body turn takes several steps. Unbalanced layouts can still fall.</p>
+<p>Adjusting yaw takes over from Auto yaw. Check Auto yaw again to let the walker align its hips for the available support and joint clearance. A body turn takes several steps. With three adjacent legs, sharp turns at High can tip the walker. The three-leg preset spreads the supports more evenly.</p>
 <p>In Orbit or Belly 360°, turn on Camera steering to aim by dragging the view. The walker follows the horizontal direction of the camera. Speed and braking stay independent. Steering by hand releases camera control. Side and Top suspend it.</p>
 <h3>Automatic gait changes</h3>
 <p>Auto gait selects a walking or running pattern as speed and support change. With Avoid obstacles enabled, the walker can brake for measured steps, climb across suitable surfaces and resume cruising once the rear feet are clear. A missing or unsafe foothold can still require a detour or a stop. Choose a specific gait in Setup to drive it manually.</p>
