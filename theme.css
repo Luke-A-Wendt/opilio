@@ -38,8 +38,8 @@ section{border-bottom:1px solid var(--edge);padding:14px 0}section:last-child{bo
 .pair,.wide{gap:7px;margin-top:10px}.pair{align-items:flex-end}.pair label,.wide button{flex:1;min-width:0}.pair label{font-size:.875rem}.pair label:first-child{flex:1.1}
 select{appearance:none;width:100%;display:block;margin-top:5px;padding:0 22px 0 8px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' stroke='%23171a1d' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 4px center/16px 16px}
 .wide button{font-size:.85rem;padding:0 6px}.wide button[aria-pressed=true]{background:var(--light);color:var(--ink);border-color:var(--line)}
-.steer{justify-content:space-between;margin:11px 0 5px;gap:14px}#compass{position:relative;width:41%;flex-shrink:0;cursor:crosshair;touch-action:none}#compass svg{width:100%;display:block}#compass button{position:absolute;border:0;background:transparent;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%}
-.controls{flex:1;min-width:0}.controls label,.check{font-size:.875rem;font-weight:600}.meter,.controls .mono{font-size:.8125rem;color:var(--ink)}
+.steer{margin:11px 0 5px}
+.check{font-size:.875rem;font-weight:600}
 input[type=range]{width:100%;height:22px;cursor:pointer}.orange,#status.alert{color:var(--orange-ink)}.blue,a{color:var(--blue-ink)}input[type=checkbox]{height:16px;width:16px;accent-color:var(--ink);margin:0;cursor:pointer}#adapt{margin-top:10px}
 #legs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 #legs button{height:36px;gap:5px;font-size:.85rem;position:relative;overflow:hidden;padding:0 3px}#legs button small{font:.75rem Mono,monospace}#legs button.live{color:var(--ink);background:var(--light);border-color:var(--edge)}#legs button:hover:enabled{color:var(--orange-ink);border-color:#d96628;background:#ffefe2}#legs i{display:block;position:absolute;left:0;bottom:0;height:3px;background:var(--blue)}#legs button.off{background:#e8ecef;text-decoration:line-through}
@@ -74,7 +74,7 @@ dialog::backdrop{background:#10151a73;backdrop-filter:blur(4px)}dialog h2{font-s
 #hud[data-alert=true] #navState{color:var(--orange-ink)}
 .controlLine{margin-top:8px}
 #limit{color:var(--blue-ink)}
-#target,#limit{text-align:right}
+#limit{text-align:right}
 .setupTitle{margin-top:10px;font-size:.875rem}
 .setupTitle small{font-size:.8rem;color:var(--muted)}
 #starters{gap:6px;flex-wrap:nowrap;margin-top:5px}
@@ -142,35 +142,22 @@ footer small{color:var(--muted)}
 #rate{font-family:Mono,monospace;font-size:.8125rem;padding:0 7px;min-width:50px}
 #panelBody{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:0 var(--pad) 6px}
 section{padding:13px 0}
-#compass{max-width:155px;user-select:none;-webkit-user-select:none}
-#compass #stop{display:grid;place-items:center;padding:0}
-#stop span{width:12px;height:12px;border-radius:2px;background:white}
-#stop[data-resume=true] span{width:0;height:0;border:7px solid transparent;border-left:11px solid white;margin-right:-9px;background:transparent}
-#speedV{color:var(--ink)}
 .controlLine{min-height:26px;gap:4px;margin-top:4px}
 .check{flex:none;min-height:26px;cursor:pointer}
 .legHint{font-size:.8125rem;margin:5px 0 8px;color:var(--muted)}
 #legs button{height:38px}
 #timeline button{min-height:30px}
 #chart{gap:3px;line-height:15px}
-#target,#limit{letter-spacing:-.025em}
+#limit{letter-spacing:-.025em}
 footer label{font-size:.8125rem;letter-spacing:.01em}
 footer b{font-variant-numeric:tabular-nums}
 footer>div{padding:0 0 0 clamp(10px,1.25vw,21px);overflow:hidden;text-overflow:ellipsis}
 footer>div:first-child b{color:var(--ink)}
-/* Signed angles start at the center and increase to the left. Keeping
-   the actual native inputs preserves drag, keyboard and touch behavior. */
 input[type=range]{
  display:block;appearance:none;background:transparent;margin:1px 0 3px;
  --accent:var(--ink);--rest:#dce0e4;
  --rail:linear-gradient(to right,var(--accent) var(--fill,0%),var(--rest) var(--fill,0%));
  touch-action:pan-y;accent-color:var(--accent);
-}
-#dir{--accent:var(--orange)}
-#dir{
- --low:min(50%,var(--fill,50%));--high:max(50%,var(--fill,50%));
- --rail:linear-gradient(to left,var(--rest) var(--low),var(--accent) var(--low) var(--high),var(--rest) var(--high));
- background:linear-gradient(#818991,#818991) center/1px 11px no-repeat;
 }
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:1px;background:var(--rail)}
 input[type=range]::-moz-range-track{height:4px;border-radius:1px;background:var(--rail)}
@@ -237,7 +224,6 @@ input[type=range]:active::-moz-range-thumb{cursor:grabbing;box-shadow:0 0 0 2px 
  .tools button,#help,#reset,button#more{height:44px}
  #more,#help,#reset{min-width:44px}
  #toolsPop{gap:5px;margin-right:0;padding-right:7px}
- #compass{width:42%;max-width:155px}
  main{grid-template-columns:minmax(0,1fr) clamp(315px,37vw,390px)}
  footer label{font-size:.75rem;letter-spacing:0;text-transform:none}
  footer small{font-size:.75rem;margin-left:3px}
@@ -250,11 +236,10 @@ input[type=range]:active::-moz-range-thumb{cursor:grabbing;box-shadow:0 0 0 2px 
  #panelBody section{max-width:600px;margin:auto;padding:12px 0 6px}
  #panelBody section:not([data-open=true]){display:none}
  #drivePanel .driveTitle h2{display:none}
- #panelBody .steer{margin:0 auto 4px;gap:16px;width:100%;justify-content:space-between}
  #panelBody .row.controlLine{min-height:40px;margin-top:0}
  #panelBody input[type=range]{height:31px;margin:0 0 2px}
  #panelBody select,#num{height:44px;font-size:1rem}
- #panelBody button:not(#stop),#legs button,#starters button,#timeline button,#panelBody .check{min-height:44px}
+ #panelBody button,#legs button,#starters button,#timeline button,#panelBody .check{min-height:44px}
  #panelBody #opt{width:100%}
  #panelBody #metrics{display:grid;grid-template-columns:1fr 1fr;font-size:.8125rem;color:var(--muted)}
  #metrics b{color:var(--ink)}
@@ -303,7 +288,6 @@ input[type=range]:active::-moz-range-thumb{cursor:grabbing;box-shadow:0 0 0 2px 
  #status:before{margin-right:5px;vertical-align:1px}
  #panes button .glyph{width:16px;height:16px}
  #panes button{gap:4px}
- #panelBody .steer{gap:13px}
 }
 @media(max-width:372px){
  .brand strong{font-size:1.125rem}
@@ -319,7 +303,6 @@ input[type=range]:active::-moz-range-thumb{cursor:grabbing;box-shadow:0 0 0 2px 
 @media(max-width:335px){
  #status{margin-left:0}
 
- #panelBody .steer{gap:10px}
 }
 @media(min-width:560px) and (orientation:landscape) and (max-height:580px){
  :root{--strip:0px;--bar:51px;--pad:12px}
@@ -332,40 +315,27 @@ input[type=range]:active::-moz-range-thumb{cursor:grabbing;box-shadow:0 0 0 2px 
 @media(min-width:560px) and (orientation:landscape) and (max-width:900px),(min-width:560px) and (max-height:580px){
  #panes button .glyph{display:none}
  #panes{padding:0}
- #panelBody .steer{gap:10px}
 }
 @media(max-height:710px) and (max-width:559px){
  :root{--strip:48px;--bar:51px}
  #panes button{height:44px}
  #panelBody section{padding-top:8px}
  #panelBody input[type=range]{height:27px}
- #panelBody #drivePanel .dialGroup{max-width:122px;gap:4px}
- #panelBody #drivePanel .controls{gap:2px}
- #panelBody #drivePanel .controlStrip input{height:29px}
  #panelBody #drivePanel{padding-top:6px}
-}
-@media(max-height:610px) and (max-width:559px){
- #panelBody #drivePanel .dialGroup{max-width:106px}
 }
 @media(max-height:525px) and (max-width:559px){
  main{grid-template-rows:minmax(0,1fr) 0 clamp(132px,40dvh,195px)}
  footer{display:none}
 }
 @container (max-width:301px){
- #drivePanel .steer{gap:9px}
- #drivePanel .controls .row{gap:2px}
  #drivePanel .controlLine .check{font-size:.8125rem;gap:5px;flex-shrink:1;max-width:100%}
  #drivePanel .controlLine input{flex:none}
- #drivePanel .controls label,#drivePanel .meter,#drivePanel .controls .mono,#drivePanel .controlLine .mono{font-size:.8125rem}
- #drivePanel #compass{width:38%;min-width:101px}
+ #drivePanel .controlLine .mono{font-size:.8125rem}
  #legs button{flex-direction:column;gap:0}
  #setupPanel select{font-size:.875rem}
  #dataPanel #timeline button{padding:0 6px}
  #panelBody #dataPanel #chartName{font-size:.9375rem}
  #panelBody #dataPanel h2 .glyph{display:none}
-}
-@container (min-width:455px){
- #drivePanel .steer{max-width:490px}
 }
 
 /* Keep close actions reachable on short phones and respect the local
@@ -425,7 +395,7 @@ dialog .card b{display:block;margin-top:3px}
 
 /* A wide tablet has room for every group and still needs touch targets. */
 @media(pointer:coarse) and (min-width:1000px) and (orientation:landscape){
- #panelBody button:not(#stop),#panelBody select,#panelBody .check,.tools button,button#help,button#reset{min-height:44px}
+ #panelBody button,#panelBody select,#panelBody .check,.tools button,button#help,button#reset{min-height:44px}
  #panelBody select{font-size:1rem}
  #panelBody input[type=range]{min-height:32px}
  #help,#reset{min-width:44px}
@@ -452,28 +422,45 @@ dialog .card b{display:block;margin-top:3px}
  #drivePanel .driveTitle button{width:auto;flex:1;justify-content:center}
 }
 
-/* Heading dial with measured yaw and an independent center brake. */
-#panelBody #drivePanel .steer{gap:12px}
-#drivePanel .dialGroup{flex:0 0 44%;min-width:0;max-width:166px;display:grid;gap:7px}
-#panelBody #drivePanel #compass{width:100%;min-width:0;max-width:none;aspect-ratio:1;cursor:grab;border-radius:50%}
-#compass svg{pointer-events:none;filter:drop-shadow(0 1px 1px #151b201f);overflow:visible}
-#compass[data-dragging=true]{cursor:grabbing!important}
-#drivePanel #compass #stop{
- width:30%;height:auto;aspect-ratio:1;min-height:0;
- background:var(--ink);border:2px solid #fff;box-shadow:0 0 0 1px #aeb6bd,0 2px 3px #12192020
+/* Signed bearings share a dial. Both arrows stay visible when aligned. */
+#panelBody #drivePanel .steer{
+ display:grid;grid-template-columns:minmax(0,min(57%,204px)) 44px minmax(0,1fr);
+ gap:6px;align-items:stretch;justify-content:center;max-width:380px;margin-inline:auto
 }
-/* Keep the touch target large without covering the yaw pointer. */
-#drivePanel #compass #stop::before{content:"";position:absolute;width:max(100%,44px);aspect-ratio:1;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
-#drivePanel #compass #stop:hover:enabled{background:var(--orange-ink)}
-#drivePanel #compass #stop:active:enabled{box-shadow:0 0 0 2px var(--orange)}
-#drivePanel #compass #stop[data-resume=true]{background:var(--blue)}
-#drivePanel .controls{display:grid;gap:9px}
-#drivePanel .controls .row{white-space:nowrap;gap:2px}
-#drivePanel .controlStrip{min-width:0}
-#drivePanel .controlStrip input{display:block;margin:0;height:23px}
-#drivePanel .controlStrip .row label{letter-spacing:-.015em}
-#drivePanel .controlStrip label.orange{color:var(--orange-ink)}
-#drivePanel .controlStrip label.blue{color:var(--blue-ink)}
+#compass{position:relative;aspect-ratio:1;width:100%;min-width:0;border-radius:50%;cursor:grab;
+ user-select:none;-webkit-user-select:none;touch-action:none;align-self:center}
+#compass svg{display:block;width:100%;pointer-events:none;overflow:visible}
+#compass:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#compass[data-dragging=true]{cursor:grabbing}
+#compass[data-steerable=false]{cursor:default;touch-action:pan-y}
+#drivePanel .turnHints{grid-column:1;justify-self:center}
+#drivePanel .turnHints #keyD{margin-left:8px}
+.speedColumn{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:7px 0}
+.speedReading{margin-block:auto;line-height:1.25}
+.speedReading label{display:block;color:var(--muted);font-weight:600;font-size:.875rem}
+#speedV{display:block;color:var(--ink);margin-top:4px;letter-spacing:-.035em;
+ font-size:1.0625rem;font-variant-numeric:tabular-nums}
+.speedRail{position:relative;min-width:0;min-height:0;margin-block:6px}
+/* Use one native vertical slider. Larger values and the dark fill both
+   travel upward. The rail has a 44px hit area, including the small ticks. */
+.speedRail:before{
+ content:"";position:absolute;inset:8px auto 8px 5px;width:7px;pointer-events:none;
+ background:linear-gradient(var(--line),var(--line)) 0 100%/100% 1px no-repeat,
+  repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 10%)
+}
+#panelBody #speed{
+ position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;
+ writing-mode:vertical-lr;direction:rtl;touch-action:none;
+ --rail:linear-gradient(to top,var(--ink) var(--fill,0%),var(--rest) var(--fill,0%))
+}
+#speed::-webkit-slider-runnable-track{width:5px;height:100%;border-radius:4px}
+#speed::-moz-range-track{width:5px;height:100%;border-radius:4px}
+#speed::-webkit-slider-thumb{margin:0 0 0 -9.5px;width:24px;height:15px;border-radius:4px}
+#speed::-moz-range-thumb{width:24px;height:15px;border-radius:4px}
+@container (max-width:332px){
+ #panelBody #drivePanel .steer{grid-template-columns:minmax(0,1fr) 44px min(31%,88px);gap:4px}
+ #speedV{font-size:1rem}
+}
 #drivePanel .hints,.postureInfo .hints{display:flex;align-items:center;color:var(--muted);gap:4px;font-size:.75rem;line-height:1}
 .hints kbd,.posture kbd{font: .75rem Mono,monospace;text-align:center;min-width:17px;line-height:15px;background:#f7f8f9;border:1px solid var(--edge);border-bottom-width:2px;border-radius:4px;color:var(--muted)}
 .hints kbd+kbd{margin-left:6px}
@@ -501,22 +488,8 @@ dialog .card b{display:block;margin-top:3px}
 #wheelie[aria-pressed=false]~.postureInfo #wheelieStatus:not(:empty)::before{content:"Stand · "}
 @media(max-width:999px),(pointer:coarse){
  #drivePanel .hints,.postureInfo .hints{display:none}
- #drivePanel .controlStrip input{height:32px}
- #drivePanel .controls{gap:6px}
  #drivePanel .controlLine .mono{text-align:left}
- #drivePanel .dialGroup{max-width:144px}
  #panelBody .posture button{padding-block:5px;min-height:58px}
-}
-@media(max-width:380px){
- #panelBody #drivePanel .steer{gap:8px}
- #drivePanel .controls label,#drivePanel .controls .mono,#drivePanel .controls .meter{font-size:.75rem}
- #drivePanel .dialGroup{flex-basis:43%}
-}
-#drivePanel .dialGroup,#drivePanel .controls{grid-template-columns:minmax(0,1fr)}
-@container (max-width:301px){
- #panelBody #drivePanel .steer{gap:8px}
- #panelBody #drivePanel .controls :is(label,.meter,.mono){font-size:.75rem}
- #drivePanel .dialGroup{flex-basis:43%}
 }
 @container (max-width:301px){
  #setupPanel .posture{column-gap:13px}
@@ -531,7 +504,7 @@ dialog .card b{display:block;margin-top:3px}
 #pickup[aria-pressed=true],#pickup:hover:enabled{background:#ebf5fb;color:var(--blue-ink);border-color:var(--blue)}
 #pickup[data-help=true]{background:#fff0e4;color:var(--orange-ink);border-color:#e4b697}
 #workspace[data-placing=true]{grid-template-columns:100%;grid-template-rows:100%}
-#workspace[data-placing=true] :is(aside,footer,#hud,.id,#surveyMap,#viewMenu,#focus,.menuToggle){display:none!important}
+#workspace[data-placing=true] :is(aside,footer,#hud,.id,#surveyMap,#fps,#viewMenu,#focus,.menuToggle){display:none!important}
 #workspace[data-placing=true] #stage>canvas:not(:active){cursor:crosshair}
 body:has(#workspace[data-placing=true]) .tools>:not(#pickup){display:none}
 #pickGuide,#pickTray{left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 18px);text-align:center;font-weight:600}
@@ -663,10 +636,6 @@ body:has(#workspace[data-placing=true]) .tools>:not(#pickup){display:none}
 #driveOptions{display:none;padding:0 0 10px;border-bottom:1px solid var(--edge)}
 #driveOptions[data-open=true]{display:block}
 #driveOptions #adapt{display:flex;margin-top:4px}
-#drivePanel .yawReadout{font-size:.875rem;font-weight:600;color:var(--blue-ink)}
-#drivePanel #yawV{color:inherit}
-#panelBody #drivePanel #compass[data-steerable=false]{cursor:default;touch-action:pan-y}
-#drivePanel .autoReadout{font-size:.8125rem;font-weight:600;gap:6px;margin-top:9px}
 #sizeInfo{color:var(--muted)}
 .loadBar{width:min(195px,60vw);height:3px;border-radius:3px;background:var(--light);overflow:hidden;margin:8px 0}
 .loadBar:before{content:"";display:block;height:100%;width:45%;background:var(--blue);animation:starting 1.25s ease-in-out infinite alternate}
@@ -749,4 +718,17 @@ body:has(#workspace[data-placing=true]) .tools>:not(#pickup){display:none}
 }
 @media(max-height:525px) and (max-width:559px){
  main{grid-template-rows:minmax(0,1fr) 0 clamp(152px,44dvh,220px)}
+}
+
+/* Read-only and outside the maximize target. The text does not take
+   pointer events or resize the scene as the number changes. */
+#stage #fps{
+ top:calc(var(--inset) + var(--toggle) / 2);right:calc(var(--inset) + var(--toggle) + 8px);
+ transform:translateY(-50%);padding:4px 7px;border-radius:4px;
+ font-size:.75rem;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums;
+ background:#ffffffe8;color:#363f46;pointer-events:none;user-select:none;
+ box-shadow:0 1px 3px #171a1d14,0 0 0 1px #171a1d14
+}
+@container (max-width:285px){
+ #stage #fps{right:calc(var(--inset) + var(--toggle) + 5px);padding:4px}
 }

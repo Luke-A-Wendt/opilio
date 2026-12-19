@@ -3,10 +3,13 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,nofollow">
 <title>Opilio · Locomotion lab</title>
+<link rel="preload" href="./engine.wasm" as="fetch" crossorigin>
+<link rel="modulepreload" href="./app.js">
 <link rel="icon" href="./opilio.svg"><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./display.css">
+<link rel="modulepreload" href="./common-4OVXTDHH.js">
 </head><body>
 <header>
-<div class="brand"><strong>Opilio</strong><span>Locomotion lab <b>v41</b></span></div>
+<div class="brand"><strong>Opilio</strong><span>Locomotion lab <b>v43</b></span></div>
 <div id="status" role="status">Starting</div>
 <div class="tools">
 <button id="more" data-icon="more" aria-label="More tools" aria-expanded="false" aria-controls="toolsPop" title="More tools"></button>
@@ -24,6 +27,7 @@
 <main id="workspace">
 <div id="stage" role="region" aria-label="3D walking simulation">
 <button id="viewButton" class="float text menuToggle" aria-expanded="false" aria-controls="viewMenu" data-icon="view">View</button>
+<span id="fps" class="float mono" aria-live="off" title="Rendered frames per second, averaged over the last second">— fps</span>
 <button id="focus" class="float" data-icon="expand" aria-pressed="false" aria-label="Expand scene" title="Expand scene"></button>
 <div id="viewMenu" class="pop" role="group" aria-label="View options">
 <div class="viewTitle">Camera<span id="viewLabel">Orbit</span></div>
@@ -170,52 +174,43 @@
 <div class="gaitRow"><label for="mode">Gait</label><select id="mode"></select>
 <button id="configToggle" data-icon="settings" aria-expanded="false" aria-controls="driveOptions">Config</button></div>
 <div id="driveOptions">
-<div class="row controlLine" id="lookLine"><label class="check" title="Steer by rotating the camera in Orbit or Belly 360°"><input id="follow" type="checkbox" checked>Camera steering</label><span id="lookState" class="mono">0°</span></div>
+<div class="row controlLine" id="lookLine"><label class="check" title="Steer by rotating the camera in Orbit or Belly 360°"><input id="follow" type="checkbox" checked>Camera steering</label><span id="lookState" class="mono">On</span></div>
 <div class="row controlLine"><label class="check" title="Use the sensed map to steer and slow down"><input id="avoid" type="checkbox" checked>Avoid obstacles</label><span id="limit" class="mono"></span></div>
 <div class="row controlLine"><label class="check" title="Match the gait to speed, remaining legs and sensed footholds. Choosing a gait manually turns this off."><input id="adaptive" type="checkbox" checked>Auto gait</label><span id="gaitState" class="mono"></span></div>
 <label class="check" id="adapt"><input id="recover" type="checkbox" checked>Adapt gait on loss</label>
 </div>
 <div class="steer">
-<div class="dialGroup">
-<div id="compass" role="group" aria-label="Heading dial. Orange shows travel direction. Blue shows automatic body yaw. Press the center to brake or resume.">
+<div id="compass" role="slider" aria-label="Travel heading" tabindex="0" aria-keyshortcuts="A D" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0">
 <svg viewBox="-90 -90 180 180" aria-hidden="true">
- <circle r="88" fill="#fff" stroke="#bbc2c8"/>
- <circle r="82" fill="none" stroke="#171a1d" stroke-width="6" stroke-dasharray="60.4 4.003" transform="rotate(1.4)"/>
+ <circle r="88" fill="#fff" stroke="#c6ccd1"/>
+ <circle r="82" fill="none" stroke="#171a1d" stroke-width="5.5" stroke-dasharray="60.4 4.003" transform="rotate(1.4)"/>
  <g id="ticks"></g>
- <g fill="#23272b" font-weight="600" text-anchor="middle" font-family="DM,sans-serif" font-size="12.5">
-  <text y="-56">0</text><text x="-60" y="4.5">90</text><text transform="translate(60 0) scale(.81 1)" y="4.5">−90</text><text y="65">180</text>
+ <g fill="#23272b" font-weight="600" text-anchor="middle" font-family="DM,sans-serif" font-size="12">
+  <text y="-56.5">0</text><text x="-61" y="4">90</text><text transform="translate(61 0) scale(.84 1)" y="4">−90</text><text y="65">180</text>
  </g>
- <circle r="45" fill="#f3f5f6" stroke="#d4d9de" stroke-width="7" id="yawTrack"/>
- <circle r="36" fill="white" stroke="#e1e5e9" stroke-width="1"/>
- <path id="yawArc" fill="none" stroke="#0073bb" stroke-width="4" opacity="0"/>
+ <circle r="50" fill="#f3f5f6" stroke="#ccd2d7"/>
+ <circle r="28" fill="#fff" stroke="#d6dce0"/>
  <defs>
-  <g id="dialArrow" transform="scale(.82 .7)">
-   <path d="M0 -9 12 6 0 4 -12 6Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
-   <circle r="2" fill="#fff"/>
+  <g id="dialArrow">
+   <path d="M0 -10.5 13 9.5 0 5.5 -13 9.5Z" stroke="#fff" stroke-width="1.65" stroke-linejoin="round"/>
+   <circle r="2.15" fill="#fff"/>
   </g>
  </defs>
- <g id="face" fill="#0073bb"><use href="#dialArrow" y="-32.5"/></g>
- <g id="yawMark" opacity="0"><path d="M0 -53 4.5 -48.5 0 -44 -4.5 -48.5Z" fill="#fff" stroke="#005f9e" stroke-width="2"/></g>
- <g id="aim" fill="#f56818"><use href="#dialArrow" y="-44"/></g>
- <path id="dialPreview" fill="none" stroke-width="3" stroke-linecap="round" opacity="0"/>
+ <g id="face" fill="#0073bb"><use href="#dialArrow" y="-15.5"/></g>
+ <g id="aim" fill="#f56818"><use href="#dialArrow" y="-39"/></g>
+ <path id="dialPreview" d="M-8 -88Q0 -89 8 -88" fill="none" stroke="#f56818" stroke-width="3" stroke-linecap="round" opacity="0"/>
 </svg>
-<button id="stop" aria-label="Brake" title="Brake"><span></span></button>
 </div>
+<div class="speedRail">
+ <input type="range" id="speed" min="0" max="5.6" step=".01" value="4.2" aria-orientation="vertical" aria-keyshortcuts="W S">
 </div>
-<div class="controls">
-<div class="controlStrip">
-<div class="row"><label for="speed" id="speedLabel">Target speed</label><b class="meter" id="speedV"></b></div>
-<input type="range" id="speed" min="0" max="5.6" step=".01" value="4.2" aria-keyshortcuts="W S">
-<div class="hints" aria-hidden="true"><kbd id="keyW">W</kbd> Faster <kbd id="keyS">S</kbd> Slower</div>
+<div class="speedColumn">
+ <div class="hints" aria-hidden="true"><kbd id="keyW">W</kbd> Faster</div>
+ <div class="speedReading"><label for="speed" id="speedLabel">Target speed</label><b id="speedV"></b></div>
+ <div class="hints" aria-hidden="true"><kbd id="keyS">S</kbd> Slower</div>
 </div>
-<div class="controlStrip">
-<div class="row"><label for="dir" class="orange">Heading</label><span id="dirV" class="mono"></span></div>
-<input id="dir" type="range" min="-180" max="180" value="0" step=".5" aria-keyshortcuts="A D" dir="rtl" title="Travel heading · left is positive">
-<div class="hints" aria-hidden="true"><kbd id="keyA">A</kbd> Left <kbd id="keyD">D</kbd> Right</div>
+<div class="hints turnHints" aria-hidden="true"><kbd id="keyA">A</kbd> Left <kbd id="keyD">D</kbd> Right</div>
 </div>
-<div class="yawReadout row"><span>Body yaw</span><span class="mono" id="yawV"></span></div>
-</div></div>
-<div class="row autoReadout"><span id="steerHint">Automatic yaw</span><span id="target" class="mono"></span></div>
 <div id="sizeInfo" class="mono" aria-live="polite" title="Rise is the planner limit per step. Foot width, reach and support can reduce it."></div>
 </section>
 <section id="legPanel" aria-label="Leg controls">
@@ -279,7 +274,7 @@
 <p>Live readings and downloaded traces use physical units at the selected scale. Robot dimensions, timings, limits and archival tests quoted below refer to 1×.</p>
 <h3>Choose a starting layout</h3>
 <p>Select 8, 6, 4 or 3 under Starting legs. Each starts a fresh walker with automatic yaw, keeping the test chamber and requested direction. On open ground at Medium, Max pace and Auto gait take the eight- and six-leg layouts into Run. Four legs use Diagonal trot and three use Tripod stride. Choose Short bound from Gait for synchronized hops. To change gait without restarting, use the Gait menu.</p>
-<p>Select High with Tripod stride to see the body shift over two extended legs before the third lifts. Try Side view or turn on Support to follow the loaded feet and center of mass. Short bound pushes off with all three feet together. Use A and D to steer, W and S to change speed and Q and E to rotate the body. The walker slows to steer and settles on all three feet for changes in height. For a repeatable start from rest, open Presets and choose Three legs · tripod stride. Other three-leg arrangements can try Short bound. Use Edit layout to select individual sockets.</p>
+<p>Select High with Tripod stride to see the body shift over two extended legs before the third lifts. Try Side view or turn on Support to follow the loaded feet and center of mass. Short bound pushes off with all three feet together. Use A and D to steer and W and S to change speed. The controller turns the body automatically. The walker slows to steer and settles on all three feet for changes in height. For a repeatable start from rest, open Presets and choose Three legs · tripod stride. Other three-leg arrangements can try Short bound. Use Edit layout to select individual sockets.</p>
 <h3>Test terrain</h3>
 <p><b>00 · Empty plane</b> opens onto a gray horizon with no walls or ceiling. The usable floor is 1,080 m across. <b>01 · Metric grid</b> has one-metre tiles and numbered lines every ten metres. The grid stays the same size as you resize the walker.</p>
 <p>Explore <b>03 · Rock Valley</b> and <b>04 · Alpine Ridge</b> in any direction. The sandstone boulders, granite, pines and rolling slopes stay in place on reset. Turn on Route to see the walker aim for a level patch on a rock, lift a foot over it or detour. Compare the same approach at different scales with Auto gait and Avoid obstacles on.</p>
@@ -292,7 +287,7 @@
 <p>Try the same approach at ½× and 2× with Auto gait and Avoid obstacles on. The flat platforms can support a foot. The walker can pass between, step over or go around striped gates. It cannot plant a foot on them.</p>
 <h3>See what the robot knows</h3>
 <p>Each spherical hip turns and lifts on two controlled axes. At 1×, each leg weighs about 11.16 kg including hollow carbon fiber tubes, joints and foot. Mass and inertia are design estimates. Eight 128 mm fisheyes point 43° down from the inner ring. Each lens covers 228°. In World, choose Belly 360° and drag to look around the stitched view. In Orbit, zoom close and drag upward to inspect the underside.</p>
-<p>Depth shows the latest measurements. Warm colors are close and blue is far. Classes groups measured points by object type. Boxes show the class and distance to the nearest visible sample. These are simulated labels on observed surfaces. For cars, people and buildings, try Millbrook.</p>
+<p>The walker uses depth measurements for routing, footholds and leg clearance in every view. Depth shows the latest scan. On slower devices the display may draw fewer points to keep motion smooth. Warm colors are close and blue is far. Classes groups measured points by object type. Boxes show the class and distance to the nearest visible sample. These are simulated labels on observed surfaces. For cars, people and buildings, try Millbrook.</p>
 <p><b>Voxels</b> combines depth scans into a 3D map. Blue cubes mark ground, amber marks solid objects and pink marks loose limbs. Brighter cubes indicate stronger evidence. The key shows the edge length of each cube and the total number of occupied cells. The map survives view changes, recovery and pickup. Resetting or starting a new session clears it. The view draws nearby cells first. Very old regions expire at the memory limit. Empty space can be clear or still unseen.</p>
 <p>The walker keeps building its navigation map as you switch views. Expand the minimap to inspect the surveyed terrain and route.</p>
 <p>Turn on Route to see the planned path in blue. The short orange arrow beneath the body shows the requested direction. On the minimap, the dashed orange line shows the requested heading and the blue pointer shows body yaw. The planner scans for a way around obstacles and tries to rejoin the requested line. It brakes if the detected corridor is too narrow. Turn off Avoid obstacles to steer directly. Hiding Route only affects the drawing.</p>
@@ -321,8 +316,8 @@
 <p><b>Four to eight legs.</b> Stand supports all six-, seven- and eight-leg layouts, 40 of 56 five-leg layouts and 30 of 70 four-leg layouts. The walker settles at Medium, shifts onto the supporting pair and extends its knees to reach a hip height of 5.80 m. Allow extra time with four legs as the feet move one at a time. Brake before selecting Stand to balance in place. Press W or Resume to start stepping. Steer with A and D and adjust speed with W and S. The raised legs tuck in near obstacles. If clearance runs out or the ground becomes too uneven, the walker lowers itself and resumes its usual gait.</p>
 <h3>Steer in the world frame</h3>
 <p>Camera steering starts on. Drag in Orbit or Belly 360° to steer. Side and Top keep your last travel direction. Returning to a steering view resumes camera control. Pinch or scroll to zoom.</p>
-<p>On phones, turn off Camera steering in Config to set the heading by hand. On desktop, using the dial, heading slider or A and D while camera steering is on also turns the camera. Use W and S to change speed, or press B to brake.</p>
-<p>Orange marks the requested travel direction. Blue shows the measured body yaw, with a diamond marking the target during a turn. The controller handles yaw automatically. Press the center of the dial to brake or resume.</p>
+<p>On phones, turn off Camera steering in Config to set the heading by hand. On desktop, using the dial or A and D while camera steering is on also turns the camera. Use W and S to change speed, or press B to brake.</p>
+<p>Orange marks the requested travel direction. Blue shows the actual body yaw, which the controller adjusts automatically. Drag the dial to steer or use the arrow keys while it has focus. Slide up to go faster and down to slow down. Use Brake or Resume in the top bar to stop or restart.</p>
 <p>At Medium height on a clear straight, the controller can choose a faster body orientation based on the surviving legs. Aligning and Straight show the offset relative to travel. Keep Max pace, Auto gait and Avoid obstacles on to use this behavior.</p>
 <h3>Automatic gait changes</h3>
 <p>Auto gait selects a walking or running pattern as speed and support change. With Max pace and Avoid obstacles on, it estimates how long it would take to detour or step across an obstacle. Six or more legs can use the crossing planner. The walker can brake for measured steps, climb across suitable surfaces and resume cruising once the rear feet are clear. When a low obstacle is too narrow to stand on, the planner can lift a foot over it and land on measured ground beyond. It checks the whole leg for clearance. People, trees and loose objects never count as landings. A missing or unsafe foothold can still require a detour or a stop. Choose a specific gait in Setup to drive it manually.</p>
