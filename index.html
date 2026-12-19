@@ -9,7 +9,7 @@
 <link rel="modulepreload" href="./common-4OVXTDHH.js">
 </head><body>
 <header>
-<div class="brand"><strong>Opilio</strong><span>Locomotion lab <b>v43</b></span></div>
+<div class="brand"><strong>Opilio</strong><span>Locomotion lab <b>v45</b></span></div>
 <div id="status" role="status">Starting</div>
 <div class="tools">
 <button id="more" data-icon="more" aria-label="More tools" aria-expanded="false" aria-controls="toolsPop" title="More tools"></button>
@@ -43,7 +43,7 @@
 </div>
 <div class="viewTitle">Overlays</div>
 <div id="filters" class="seg" role="group" aria-label="Scene overlays">
-<button id="ids" aria-pressed="false">Leg IDs</button><button id="lines" aria-pressed="false">Support</button><button id="route" aria-pressed="false">Route</button><button id="heading" aria-pressed="true">Heading</button><button id="minimap" aria-pressed="true">Minimap</button>
+<button id="ids" aria-pressed="false">Leg IDs</button><button id="lines" aria-pressed="false">Support</button><button id="route" aria-pressed="false">Route</button><button id="heading" aria-pressed="false">Heading</button><button id="minimap" aria-pressed="false">Minimap</button>
 </div>
 </div>
 <div id="depthKey" hidden aria-label="Depth color scale in metres"><span>0</span><i></i><span>26 m</span></div>
@@ -52,8 +52,8 @@
  <div id="voxelCount" class="mono"></div>
 </div>
 <div class="hud float" id="hud">
-<button id="hudToggle" aria-expanded="true" aria-controls="hudDetails" title="Minimize live status" aria-label="Minimize live status"><span id="navState" role="status">Scanning</span><span id="planCount"></span></button>
-<div id="hudDetails"><div id="survey"></div><div id="footstate"></div><div id="landings"></div><div id="motion"></div></div>
+<button id="hudToggle" aria-expanded="false" aria-controls="hudDetails" title="Expand live status" aria-label="Expand live status"><span id="navState" role="status">Scanning</span><span id="planCount"></span></button>
+<div id="hudDetails" hidden><div id="survey"></div><div id="footstate"></div><div id="landings"></div><div id="motion"></div></div>
 <button id="return" hidden>Turn back</button>
 </div>
 <div id="placement" hidden role="group" aria-label="Place the walker">
@@ -289,8 +289,8 @@
 <p>Each spherical hip turns and lifts on two controlled axes. At 1×, each leg weighs about 11.16 kg including hollow carbon fiber tubes, joints and foot. Mass and inertia are design estimates. Eight 128 mm fisheyes point 43° down from the inner ring. Each lens covers 228°. In World, choose Belly 360° and drag to look around the stitched view. In Orbit, zoom close and drag upward to inspect the underside.</p>
 <p>The walker uses depth measurements for routing, footholds and leg clearance in every view. Depth shows the latest scan. On slower devices the display may draw fewer points to keep motion smooth. Warm colors are close and blue is far. Classes groups measured points by object type. Boxes show the class and distance to the nearest visible sample. These are simulated labels on observed surfaces. For cars, people and buildings, try Millbrook.</p>
 <p><b>Voxels</b> combines depth scans into a 3D map. Blue cubes mark ground, amber marks solid objects and pink marks loose limbs. Brighter cubes indicate stronger evidence. The key shows the edge length of each cube and the total number of occupied cells. The map survives view changes, recovery and pickup. Resetting or starting a new session clears it. The view draws nearby cells first. Very old regions expire at the memory limit. Empty space can be clear or still unseen.</p>
-<p>The walker keeps building its navigation map as you switch views. Expand the minimap to inspect the surveyed terrain and route.</p>
-<p>Turn on Route to see the planned path in blue. The short orange arrow beneath the body shows the requested direction. On the minimap, the dashed orange line shows the requested heading and the blue pointer shows body yaw. The planner scans for a way around obstacles and tries to rejoin the requested line. It brakes if the detected corridor is too narrow. Turn off Avoid obstacles to steer directly. Hiding Route only affects the drawing.</p>
+<p>The walker keeps building its navigation map as you switch views. Turn on Minimap in View and expand it to inspect the surveyed terrain and route.</p>
+<p>Turn on Route to see the planned path in blue. Turn on Heading to show the short orange arrow beneath the body. It shows the requested direction. On the minimap, the dashed orange line shows the requested heading and the blue pointer shows body yaw. The planner scans for a way around obstacles and tries to rejoin the requested line. It brakes if the detected corridor is too narrow. Turn off Avoid obstacles to steer directly. Hiding Route only affects the drawing.</p>
 <h3>Leg clearance</h3>
 <p>The walker checks the predicted paths of the hip, joints, links and pads against the 3D survey. Leg detour means a projected collision changed the route. Leg blocked means you should steer away or turn back. Even with Avoid obstacles off, the walker can brake for leg clearance. A forbidden contact triggers automatic recovery. Use Pick up if the walker gets stuck.</p>
 <p>Only the bottom of a pad may bear weight. On objects, the sensor must confirm a flat top with room around the contact. Trees, people and loose limbs never count as support. A newly detached leg can still strike the walker as it falls. Resting debris is an obstacle.</p>
