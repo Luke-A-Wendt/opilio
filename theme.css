@@ -24,12 +24,11 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(356px,26vw,408px);gr
 .seg{border-radius:6px;background:var(--light);padding:3px;gap:2px}
 .seg button{height:29px;border:none;background:transparent;padding:0 10px;border-radius:4px;font-size:.875rem}
 .seg button[aria-pressed=true],.seg button[aria-pressed=true]:hover{background:var(--ink);color:white}
-#views,#filters{top:18px;left:18px;padding:4px;background:white}
 #filters button[aria-pressed=true]{background:var(--light);color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
 #filters #heading[aria-pressed=true]{box-shadow:inset 0 -2px var(--orange)}
 #filters #route[aria-pressed=true]{box-shadow:inset 0 -2px var(--blue)}
 #hud{color:var(--ink);background:#fffffff7}
-#hud h3{letter-spacing:-.02em}
+#hud #navState{letter-spacing:-.02em}
 #motion{color:var(--muted)}
 .id{position:absolute;pointer-events:none;transform:translate(-50%,-50%);font:12px Mono,monospace;background:#fff;color:var(--orange-ink);padding:3px 5px;border-radius:3px;box-shadow:0 2px 4px #1232}
 .id.down{background:var(--ink);color:white}
@@ -52,31 +51,27 @@ dialog::backdrop{background:#10151a73;backdrop-filter:blur(4px)}dialog h2{font-s
 #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;text-align:center;background:white;padding:20px}#load strong{font-size:1.8rem;letter-spacing:-.05em}#load span{color:var(--muted)}
 /* Keep the scene and the sensor layers independent from navigation. */
 #stage{container-type:size}
-#filters{top:18px;right:18px;left:auto}
-#sensing{top:68px;left:18px;display:flex;align-items:center;padding:4px;gap:5px;background:#ffffffef}
-#sensing .seg{background:none;padding:0}
-#depthKey{position:absolute;top:calc(var(--popTop) + 49px);left:var(--inset);display:flex;align-items:center;gap:8px;border-radius:5px;color:var(--ink);background:white;box-shadow:var(--float-shadow);font:12px Mono,monospace;padding:6px 10px;pointer-events:none;z-index:1}
+#depthKey{position:absolute;top:var(--popTop);left:var(--inset);display:flex;align-items:center;gap:8px;border-radius:5px;color:var(--ink);background:white;box-shadow:var(--float-shadow);font:12px Mono,monospace;padding:6px 10px;pointer-events:none;z-index:1}
 #depthKey[hidden]{display:none}
 #depthKey i{height:6px;width:146px;border-radius:4px;background:linear-gradient(to right,#fff2ae,#f99759 15.38%,#44e4c5 30.77%,#2496cc 61.54%,#485597)}
 @container (max-width:839px) or (max-height:530px){
  #depthKey{top:var(--popTop);left:auto;right:var(--inset)}
  #depthKey i{width:84px}
- #layers[data-open=true]~#depthKey{display:none}
 }
 #sensing button[aria-pressed=true]{color:white;background:var(--ink)}
 
 
-#hud{min-width:220px;padding:12px 14px}
-#hud h3{margin:0;color:var(--ink)}
-#hud h3:before{content:"";display:inline-block;width:9px;height:9px;background:var(--blue);margin-right:8px;border-radius:50%}
-#hud[data-alert=true] h3:before{background:var(--orange);border-radius:1px;transform:rotate(45deg)}
+#hud{min-width:220px;padding:6px 12px 10px}
+#hud #navState{margin:0;color:var(--ink)}
+#hud #navState:before{content:"";display:inline-block;width:9px;height:9px;background:var(--blue);margin-right:8px;border-radius:50%}
+#hud[data-alert=true] #navState:before{background:var(--orange);border-radius:1px;transform:rotate(45deg)}
 #planCount,#survey,#footstate{font:.75rem Mono,monospace}
 #hud #planCount{color:var(--muted);text-transform:uppercase}
 #hud #survey{color:var(--muted);margin-top:5px}
 #hud #footstate{padding-top:7px;margin-top:8px;border-top:1px solid var(--edge)}
 #hud #motion{margin-top:3px}
 #landings:not(:empty){color:var(--blue-ink);font:.75rem/1.35 Mono,monospace;margin-top:4px;max-width:32ch}
-#hud[data-alert=true] h3{color:var(--orange-ink)}
+#hud[data-alert=true] #navState{color:var(--orange-ink)}
 .controlLine{margin-top:8px}
 #limit{color:var(--blue-ink)}
 #target,#limit{text-align:right}
@@ -136,7 +131,7 @@ footer small{color:var(--muted)}
 #toolsPop{margin-right:6px;padding-right:13px;border-right:1px solid var(--edge)}
 .tools button{height:38px}
 #status{margin-left:auto;margin-right:0;font-size:.8125rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#more,#viewButton,#layerButton,#toolsPop button span,#panes,#quickSetup,#metrics{display:none}
+#more,#toolsPop button span,#panes,#metrics{display:none}
 #help,#reset,button#more{width:38px;padding:0}
 #play{min-width:90px}
 #brake{color:var(--ink);background:white;border-color:var(--line);min-width:88px}
@@ -172,8 +167,7 @@ input[type=range]{
  touch-action:pan-y;accent-color:var(--accent);
 }
 #dir{--accent:var(--orange)}
-#yaw{--accent:var(--blue)}
-#dir,#yaw{
+#dir{
  --low:min(50%,var(--fill,50%));--high:max(50%,var(--fill,50%));
  --rail:linear-gradient(to left,var(--rest) var(--low),var(--accent) var(--low) var(--high),var(--rest) var(--high));
  background:linear-gradient(#818991,#818991) center/1px 11px no-repeat;
@@ -208,11 +202,7 @@ input[type=range]:active::-moz-range-thumb{cursor:grabbing;box-shadow:0 0 0 2px 
 #stage{--inset:16px;--toggle:42px;--popTop:calc(var(--inset) + var(--toggle) + 7px)}
 #stage .id{z-index:0}
 #stage .float{z-index:2}
-#stage #views,#stage #filters,#stage #sensing,#stage .menuToggle,#stage #focus{background:white;box-shadow:var(--float-shadow)}
-#views,#filters,#sensing{padding:4px;gap:2px}
-#views{left:var(--inset);top:var(--inset)}
-#filters{right:calc(var(--inset) + var(--toggle) + 9px);top:var(--inset)}
-#sensing{left:var(--inset);top:var(--popTop)}
+#stage .menuToggle,#stage #focus{background:white;box-shadow:var(--float-shadow)}
 
 #stage .seg button{height:34px;font-size:.875rem}
 #stage #focus,#stage .menuToggle{height:var(--toggle);border:0}
@@ -223,52 +213,6 @@ input[type=range]:active::-moz-range-thumb{cursor:grabbing;box-shadow:0 0 0 2px 
 #hud #return{height:39px;pointer-events:auto}
 #workspace[data-focus=true]{grid-template-columns:100%;grid-template-rows:100%}
 #workspace[data-focus=true] :is(aside,footer){display:none}
-
-@container (max-width:839px) or (max-height:530px){
- #stage .menuToggle#layerButton{display:flex;top:var(--inset);right:calc(var(--inset) + var(--toggle) + 7px)}
- #layers{display:none;position:absolute;top:var(--popTop);right:var(--inset);z-index:8;width:min(325px,100% - 2 * var(--inset));max-height:calc(100% - var(--popTop) - var(--inset));overflow:auto;overscroll-behavior:contain;flex-direction:column;gap:10px;background:white;box-shadow:0 6px 32px #11161b33;padding:10px;border-radius:7px}
- #layers[data-open=true]{display:flex}
- #stage #layers #sensing,#stage #layers #filters{position:static;display:grid;flex:none;padding:0;gap:7px;background:white;box-shadow:none}
- #stage #layers #sensing{grid-template-columns:100%;padding-bottom:10px;border-bottom:1px solid var(--edge)}
- #stage #sensing .seg{background:var(--light);padding:3px}
- #stage #sensing button{flex:1;padding:0 4px;min-height:40px}
-
- #stage #layers #filters{grid-template-columns:1fr 1fr}
- #stage #filters button{min-height:42px;border:1px solid var(--edge);justify-content:start;padding:0 9px}
- #stage #filters button:before{content:'';width:8px;height:8px;border-radius:50%;border:1px solid var(--line)}
- #stage #filters button[aria-pressed=true]:before{background:var(--ink);border-color:var(--ink)}
-}
-@container (max-width:315px){
- #stage #sensing .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@container (max-width:565px) or (max-height:425px){
- #stage .menuToggle#viewButton{display:flex;top:var(--inset);left:var(--inset)}
- #stage #views{display:none;top:var(--popTop);z-index:8;grid-template-columns:1fr 1fr;width:min(310px,100% - 2 * var(--inset));max-height:calc(100% - var(--popTop) - var(--inset));overflow:auto;overscroll-behavior:contain;padding:6px;gap:4px}
- #stage #views[data-open=true]{display:grid}
- #stage #views button{height:44px;justify-content:flex-start;padding:0 9px}
- #stage .menuToggle{padding:0 10px}
-}
-@container (max-width:690px) or (max-height:545px){
- #hud{min-width:0;max-width:calc(100% - 164px);padding:9px 11px;background:#fffffff7}
- #hud h3{font-size:.9375rem}
- #planCount,#motion{display:none}
- #hud #footstate{margin-top:5px;padding-top:5px}
-}
-@container (max-height:420px) or (max-width:500px){
- #hud{max-width:calc(100% - 135px);padding:8px 10px}
- #hud #survey{display:none}
- #hud #footstate{border:0;padding:0;margin-top:3px;line-height:1.35}
- #hud #return{height:42px;margin-top:5px}
-}
-@container (max-height:307px) or (max-width:330px){
- #hud{max-width:calc(100% - 107px);padding:6px 9px}
- #hud:not([data-alert=true]) #footstate{display:none}
- #hud h3{font-size:.875rem}
-}
-@container (max-width:352px){
- #stage .menuToggle{font-size:.8125rem;padding:0 7px;gap:4px}
- #stage .menuToggle .glyph{display:none}
-}
 
 /* Desktop keeps all four groups together. The compact deck switches groups
    without changing simulation state, pausing or recreating the canvas. */
@@ -305,16 +249,7 @@ input[type=range]:active::-moz-range-thumb{cursor:grabbing;box-shadow:0 0 0 2px 
  #panelBody{container-type:inline-size}
  #panelBody section{max-width:600px;margin:auto;padding:12px 0 6px}
  #panelBody section:not([data-open=true]){display:none}
- #drivePanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px}
- #drivePanel>:is(.driveTitle,.steer,#quickSetup){grid-column:1/-1}
- #drivePanel .controlLine{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0}
- #drivePanel .controlLine .check{font-size:.875rem}
- #drivePanel .controlLine .mono{font-size:.75rem;white-space:normal;text-align:left}
- #drivePanel .controlLine label{line-height:1.15}
- #drivePanel .driveTitle{order:4;border-top:1px solid var(--edge);padding-top:9px;margin-top:8px}
  #drivePanel .driveTitle h2{display:none}
- #quickSetup{display:flex;justify-content:start;order:3;color:var(--ink);background:var(--light);border:0;margin-top:9px;overflow:hidden;flex:none}
- #quickName{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
  #panelBody .steer{margin:0 auto 4px;gap:16px;width:100%;justify-content:space-between}
  #panelBody .row.controlLine{min-height:40px;margin-top:0}
  #panelBody input[type=range]{height:31px;margin:0 0 2px}
@@ -324,7 +259,6 @@ input[type=range]:active::-moz-range-thumb{cursor:grabbing;box-shadow:0 0 0 2px 
  #panelBody #metrics{display:grid;grid-template-columns:1fr 1fr;font-size:.8125rem;color:var(--muted)}
  #metrics b{color:var(--ink)}
  #setupPanel h1{font-size:1.19rem}
- #setupPanel .pair{margin-top:8px}
  #setupPanel .setupTitle{margin-top:11px}
  #setupPanel #stepNote{grid-template-columns:1fr}
  #panelBody #chart{line-height:16px}
@@ -348,7 +282,7 @@ input[type=range]:active::-moz-range-thumb{cursor:grabbing;box-shadow:0 0 0 2px 
  #play{min-width:79px}
 }
 @media(max-width:559px),(min-width:560px) and (max-width:1199px) and (orientation:portrait){
- main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--strip) clamp(208px,37dvh,345px)}
+ main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--strip) clamp(316px,38dvh,326px)}
  aside{grid-area:3/1/4/2;border-left:none;border-top:1px solid var(--edge)}
  #panelBody{padding-left:clamp(12px,4vw,32px);padding-right:clamp(12px,4vw,32px)}
  footer>div{padding-left:3vw}
@@ -370,7 +304,6 @@ input[type=range]:active::-moz-range-thumb{cursor:grabbing;box-shadow:0 0 0 2px 
  #panes button .glyph{width:16px;height:16px}
  #panes button{gap:4px}
  #panelBody .steer{gap:13px}
- #hud{max-width:calc(100% - 144px)}
 }
 @media(max-width:372px){
  .brand strong{font-size:1.125rem}
@@ -382,7 +315,6 @@ input[type=range]:active::-moz-range-thumb{cursor:grabbing;box-shadow:0 0 0 2px 
  footer>div{padding-left:7px}
  footer b{font-size:1.075rem}
  footer small{margin-left:2px}
- #hud{max-width:calc(100% - 130px)}
 }
 @media(max-width:335px){
  #status{margin-left:0}
@@ -428,14 +360,12 @@ input[type=range]:active::-moz-range-thumb{cursor:grabbing;box-shadow:0 0 0 2px 
  #drivePanel #compass{width:38%;min-width:101px}
  #legs button{flex-direction:column;gap:0}
  #setupPanel select{font-size:.875rem}
- #setupPanel .pair label:first-child{flex:1}
  #dataPanel #timeline button{padding:0 6px}
  #panelBody #dataPanel #chartName{font-size:.9375rem}
  #panelBody #dataPanel h2 .glyph{display:none}
 }
 @container (min-width:455px){
  #drivePanel .steer{max-width:490px}
- #drivePanel .controlLine{width:min(100%,245px);margin-inline:auto}
 }
 
 /* Keep close actions reachable on short phones and respect the local
@@ -503,15 +433,12 @@ dialog .card b{display:block;margin-top:3px}
 @media(pointer:coarse){
  #stage .seg button{min-height:44px}
  #stage{--toggle:44px}
- #stage #views:not([data-open=true]){min-height:44px}
- #stage #layers #sensing{margin-top:3px}
 }
 @media(max-width:899px) and (max-height:580px){
  .brand strong{font-size:1.21rem}
 }
 @media(max-width:519px){
- #setupPanel #course,#setupPanel #mode{font-size:.9375rem}
- #panelBody #quickName{font-size:.8125rem}
+ #setupPanel #course,#drivePanel #mode{font-size:.9375rem}
 }
 
 .testLinks{display:grid;gap:6px;font-size:.8125rem}
@@ -525,13 +452,12 @@ dialog .card b{display:block;margin-top:3px}
  #drivePanel .driveTitle button{width:auto;flex:1;justify-content:center}
 }
 
-/* Two independent controls around a single brake switch. */
+/* Heading dial with measured yaw and an independent center brake. */
 #panelBody #drivePanel .steer{gap:12px}
 #drivePanel .dialGroup{flex:0 0 44%;min-width:0;max-width:166px;display:grid;gap:7px}
 #panelBody #drivePanel #compass{width:100%;min-width:0;max-width:none;aspect-ratio:1;cursor:grab;border-radius:50%}
 #compass svg{pointer-events:none;filter:drop-shadow(0 1px 1px #151b201f);overflow:visible}
 #compass[data-dragging=true]{cursor:grabbing!important}
-#compass[data-axis=yaw] #yawTrack{stroke:#badff4}
 #drivePanel #compass #stop{
  width:30%;height:auto;aspect-ratio:1;min-height:0;
  background:var(--ink);border:2px solid #fff;box-shadow:0 0 0 1px #aeb6bd,0 2px 3px #12192020
@@ -541,21 +467,6 @@ dialog .card b{display:block;margin-top:3px}
 #drivePanel #compass #stop:hover:enabled{background:var(--orange-ink)}
 #drivePanel #compass #stop:active:enabled{box-shadow:0 0 0 2px var(--orange)}
 #drivePanel #compass #stop[data-resume=true]{background:var(--blue)}
-#drivePanel .dialChoice{
- display:grid;grid-template-columns:1.45fr 1fr;gap:0;padding:2px;
- background:var(--light);border:1px solid var(--edge);border-radius:5px
-}
-#panelBody .dialChoice button{
- height:31px;min-width:0;padding:0 1px;font-size:.875rem;line-height:1;border:0;
- border-radius:3px;color:var(--muted);background:transparent;
-}
-#panelBody .dialChoice button:hover{background:#fff}
-#panelBody .dialChoice #pickHeading{--axis:var(--orange)}
-#panelBody .dialChoice #pickYaw{--axis:var(--blue)}
-#panelBody .dialChoice button[aria-pressed=true]{
- color:var(--ink);background:white;
- box-shadow:0 0 0 1px #cbd1d6,inset 0 -3px var(--axis)
-}
 #drivePanel .controls{display:grid;gap:9px}
 #drivePanel .controls .row{white-space:nowrap;gap:2px}
 #drivePanel .controlStrip{min-width:0}
@@ -563,20 +474,14 @@ dialog .card b{display:block;margin-top:3px}
 #drivePanel .controlStrip .row label{letter-spacing:-.015em}
 #drivePanel .controlStrip label.orange{color:var(--orange-ink)}
 #drivePanel .controlStrip label.blue{color:var(--blue-ink)}
-#drivePanel .hints{display:flex;align-items:center;color:var(--muted);gap:4px;font-size:.75rem;line-height:1}
+#drivePanel .hints,.postureInfo .hints{display:flex;align-items:center;color:var(--muted);gap:4px;font-size:.75rem;line-height:1}
 .hints kbd,.posture kbd{font: .75rem Mono,monospace;text-align:center;min-width:17px;line-height:15px;background:#f7f8f9;border:1px solid var(--edge);border-bottom-width:2px;border-radius:4px;color:var(--muted)}
 .hints kbd+kbd{margin-left:6px}
 .hints kbd[data-held=true]{color:white;background:var(--ink);border-color:var(--ink)}
 #drivePanel .controlLine .mono{text-align:right}
 #drivePanel #gaitState,#lookLine:has(:checked) #lookState{color:var(--ink)}
-/* Leave room for full course names in the landscape phone panel. */
-@container (max-width:320px){
- #setupPanel .pair{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
- #setupPanel .pair label{display:grid;grid-template-columns:4.25rem minmax(0,1fr);align-items:center}
- #setupPanel .pair select{margin-top:0}
-}
 /* Walking heights share a baseline. Stand is a separate two-leg maneuver. */
-#drivePanel .posture{grid-column:1/-1;width:100%;max-width:490px;margin:10px auto 4px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:6px 17px}
+#setupPanel .posture{grid-column:1/-1;width:100%;max-width:none;margin:0;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:6px 17px}
 .stanceChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;position:relative}
 .stanceChoices::after{content:"";position:absolute;inset:7px -9px 7px auto;width:1px;background:var(--edge)}
 #panelBody .posture button{flex-direction:column;gap:3px;min-width:0;height:auto;min-height:62px;padding:6px 2px;line-height:1.15;color:var(--ink)}
@@ -586,36 +491,35 @@ dialog .card b{display:block;margin-top:3px}
 #panelBody .posture #wheelie[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
 .posture svg{width:44px;height:29px;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
 .posture svg g{fill:currentColor;stroke:none}
-.postureInfo{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;min-height:26px;border-bottom:1px solid var(--edge);padding:0 1px 7px;font-size:.8125rem;color:var(--muted);line-height:1.3}
+.postureInfo{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;min-height:20px;padding:0 1px;font-size:.8125rem;color:var(--muted);line-height:1.3}
 .postureInfo>:first-child{white-space:nowrap}
 .postureInfo .mono{color:var(--ink);font-size:.8125rem}
 #poseStatus,#wheelie[aria-pressed=true]~.postureInfo #wheelieStatus{font-weight:600;color:var(--ink)}
 .postureInfo .hints:not(.lowerHint) kbd:first-child{padding:0 4px}
-#drivePanel #wheelieStatus:not(:empty) + .hints,#wheelieStatus:empty,
-#drivePanel #wheelie:is([aria-pressed=false],:disabled)~.postureInfo .lowerHint{display:none}
+#setupPanel #wheelieStatus:not(:empty) + .hints,#wheelieStatus:empty,
+#setupPanel #wheelie:is([aria-pressed=false],:disabled)~.postureInfo .lowerHint{display:none}
 #wheelie[aria-pressed=false]~.postureInfo #wheelieStatus:not(:empty)::before{content:"Stand · "}
 @media(max-width:999px),(pointer:coarse){
- #drivePanel .hints{display:none}
+ #drivePanel .hints,.postureInfo .hints{display:none}
  #drivePanel .controlStrip input{height:32px}
  #drivePanel .controls{gap:6px}
  #drivePanel .controlLine .mono{text-align:left}
  #drivePanel .dialGroup{max-width:144px}
- #drivePanel .posture{margin-top:3px}
  #panelBody .posture button{padding-block:5px;min-height:58px}
 }
 @media(max-width:380px){
  #panelBody #drivePanel .steer{gap:8px}
- #drivePanel .controls label,#drivePanel .controls .mono,#drivePanel .controls .meter,#panelBody .dialChoice button{font-size:.75rem}
+ #drivePanel .controls label,#drivePanel .controls .mono,#drivePanel .controls .meter{font-size:.75rem}
  #drivePanel .dialGroup{flex-basis:43%}
 }
 #drivePanel .dialGroup,#drivePanel .controls{grid-template-columns:minmax(0,1fr)}
 @container (max-width:301px){
  #panelBody #drivePanel .steer{gap:8px}
- #panelBody #drivePanel .controls :is(label,.meter,.mono),#panelBody .dialChoice button{font-size:.75rem}
+ #panelBody #drivePanel .controls :is(label,.meter,.mono){font-size:.75rem}
  #drivePanel .dialGroup{flex-basis:43%}
 }
 @container (max-width:301px){
- #drivePanel .posture{column-gap:13px}
+ #setupPanel .posture{column-gap:13px}
  .stanceChoices{gap:4px}
  .stanceChoices::after{right:-7px}
  #panelBody .posture button{font-size:.8125rem}
@@ -627,7 +531,7 @@ dialog .card b{display:block;margin-top:3px}
 #pickup[aria-pressed=true],#pickup:hover:enabled{background:#ebf5fb;color:var(--blue-ink);border-color:var(--blue)}
 #pickup[data-help=true]{background:#fff0e4;color:var(--orange-ink);border-color:#e4b697}
 #workspace[data-placing=true]{grid-template-columns:100%;grid-template-rows:100%}
-#workspace[data-placing=true] :is(aside,footer,#hud,.id,#surveyMap,#views,#layers,#focus,.menuToggle){display:none!important}
+#workspace[data-placing=true] :is(aside,footer,#hud,.id,#surveyMap,#viewMenu,#focus,.menuToggle){display:none!important}
 #workspace[data-placing=true] #stage>canvas:not(:active){cursor:crosshair}
 body:has(#workspace[data-placing=true]) .tools>:not(#pickup){display:none}
 #pickGuide,#pickTray{left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 18px);text-align:center;font-weight:600}
@@ -636,11 +540,6 @@ body:has(#workspace[data-placing=true]) .tools>:not(#pickup){display:none}
 #pickInfo{font-size:.875rem;color:var(--blue-ink);line-height:1.35;padding:0 5px 8px}
 #pickInfo[data-alert=true]{color:var(--orange-ink)}
 #pickTray button{height:44px;flex:auto;padding:0 18px}
-@media(max-width:1040px){
- #pickup{width:44px;min-width:44px;padding:0}
- #pickup svg{width:20px;height:20px}
- #pickup span{display:none}
-}
 @media(max-width:420px){
  #status{margin-right:auto}
  #brake{padding:0 6px}
@@ -667,3 +566,187 @@ body:has(#workspace[data-placing=true]) .tools>:not(#pickup){display:none}
 #lanes button{min-width:0;padding:0 2px;font-size:.85rem;height:36px;font-weight:600}
 @media(pointer:coarse){#lanes button{min-height:44px}}
 @container (width < 270px){#lanes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* The view palette floats over the scene. Its available height follows
+   the canvas, including during rotation and in the expanded view. */
+#viewButton{left:var(--inset);top:var(--inset);gap:7px;display:flex}
+#viewButton[aria-expanded=true]::after{transform:rotate(225deg);margin-block:3px 0}
+#viewMenu{
+ display:none;position:absolute;z-index:8;top:var(--popTop);left:var(--inset);
+ width:min(364px,100% - 2 * var(--inset));max-height:calc(100% - var(--popTop) - var(--inset));
+ overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+ padding:13px;background:white;border-radius:9px;box-shadow:var(--float-shadow),0 8px 25px #10171d21
+}
+#viewMenu[data-open=true]{display:grid;gap:7px}
+#viewMenu[data-open=true]~:is(#depthKey,#voxelKey){display:none}
+.viewTitle{display:flex;align-items:center;justify-content:space-between;font-size:.875rem;font-weight:700}
+.viewTitle:not(:first-child){margin-top:6px}
+.viewTitle span{font:12px Mono,monospace;color:var(--muted)}
+#viewMenu .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+#viewMenu .seg button{height:40px;min-width:0;padding:0 1px;font-size:.8125rem}
+#viewMenu #views button{flex-direction:column;height:56px;gap:4px}
+#views svg{width:20px;height:20px}
+#viewMenu #filters{grid-template-columns:repeat(3,minmax(0,1fr));padding:0;background:none;gap:5px}
+#viewMenu #filters button{border:1px solid var(--edge);justify-content:start;padding-left:9px}
+#filters button:before{content:"";width:8px;height:8px;flex:none;border-radius:50%;box-shadow:0 0 0 1px #808991}
+#filters button[aria-pressed=true]:before{background:var(--ink);box-shadow:none}
+#filters #heading[aria-pressed=true]:before{background:var(--orange)}
+#filters #route[aria-pressed=true]:before{background:var(--blue)}
+#stage #hud{padding:4px 12px 10px;max-width:min(306px,100% - 258px)}
+#hudToggle{
+ display:flex;gap:12px;width:100%;height:auto;min-height:32px;
+ padding:0;text-align:left;background:none;border:0;pointer-events:auto
+}
+#hudToggle::after{
+ content:"";flex:none;width:14px;height:14px;border-radius:3px;
+ background:linear-gradient(currentColor,currentColor) center / 10px 1.5px no-repeat
+}
+#hudToggle[aria-expanded=false]::after{
+ background:linear-gradient(currentColor,currentColor) center / 10px 1.5px no-repeat,
+            linear-gradient(currentColor,currentColor) center / 1.5px 10px no-repeat
+}
+#hudToggle:hover::after{color:var(--blue)}
+#hud #navState{margin-right:auto;white-space:normal;line-height:1.12;font-size:.9375rem;font-weight:700}
+#hud #planCount{font-size:.6875rem}
+#hud #survey{margin-top:0}
+#stage #hud:has(#hudDetails[hidden]){padding-block:3px;min-width:0}
+#hudToggle[aria-expanded=false] #planCount{display:none}
+#hudDetails{max-height:28cqh;overflow:auto;scrollbar-width:thin;pointer-events:auto;overscroll-behavior:contain}
+#hud #footstate{padding-top:6px;margin-top:6px}
+#hud #motion:empty,#hud #landings:empty{display:none}
+@container (max-width:690px) or (max-height:545px){
+ #stage #hud{min-width:0;max-width:min(238px,100% - 158px);padding:2px 9px 8px}
+ #hudToggle{min-height:34px;gap:5px}
+ #hud #navState{font-size:.875rem}
+ #hud #planCount{display:none}
+ #hudDetails :is(#survey,#motion,#footstate,#landings){font-size:.6875rem;line-height:1.3;overflow-wrap:anywhere}
+ #hud #footstate{padding-top:4px;margin-top:4px}
+ #hud #return{height:42px;margin-top:5px}
+}
+@container (max-height:310px) or (max-width:345px){
+ #stage #hud{max-width:min(212px,100% - 114px);padding:2px 8px 6px}
+ #hudDetails{max-height:21cqh}
+ #hud #footstate{border:0;padding:0;margin-top:2px}
+ #hudToggle{min-height:32px}
+}
+@container (max-width:359px) or (max-height:385px){
+ #viewMenu{padding:9px}
+ #viewMenu[data-open=true]{gap:5px}
+ #viewMenu #views button{height:50px}
+ #viewMenu .seg button{font-size:.75rem}
+ #viewMenu #filters button{gap:5px;padding-left:5px}
+ .viewTitle:not(:first-child){margin-top:3px}
+}
+@container (max-width:304px){
+ #viewMenu .seg,#viewMenu #filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* First screen. Put the current leg count next to the release action,
+   distinct from the starting layout that resets the simulation. */
+.setupHeading{margin-bottom:10px}
+.quickGrid{display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+.chamberRow,.choiceRow,.gaitRow{display:grid;align-items:center;gap:5px 8px;font-size:.875rem;font-weight:600}
+.chamberRow{grid-template-columns:minmax(0,1fr) auto}
+#attached{text-align:center}
+#panelBody :is(.chamberRow,.gaitRow) select{min-width:0;margin:0;height:39px}
+#drop{gap:6px;padding-inline:9px;height:39px}
+#drop .glyph{color:var(--orange-ink);stroke-width:2}
+#drop:hover:enabled{border-color:var(--orange);background:#fff5ee}
+.choiceRow{grid-template-columns:5.6rem minmax(0,1fr)}
+#panelBody .choiceRow .wide{flex-wrap:nowrap;margin:0;gap:4px}
+#panelBody .choiceRow button{padding:0 2px;gap:5px;height:39px}
+#starters svg{width:20px;height:20px}
+#setupPanel .posture{margin-top:1px}
+.gaitRow{grid-template-columns:auto minmax(0,1fr) auto;margin-block:11px}
+#configToggle{height:39px}
+#configToggle[aria-expanded=true]{background:var(--light);border-color:var(--ink)}
+#driveOptions{display:none;padding:0 0 10px;border-bottom:1px solid var(--edge)}
+#driveOptions[data-open=true]{display:block}
+#driveOptions #adapt{display:flex;margin-top:4px}
+#drivePanel .yawReadout{font-size:.875rem;font-weight:600;color:var(--blue-ink)}
+#drivePanel #yawV{color:inherit}
+#panelBody #drivePanel #compass[data-steerable=false]{cursor:default;touch-action:pan-y}
+#drivePanel .autoReadout{font-size:.8125rem;font-weight:600;gap:6px;margin-top:9px}
+#sizeInfo{color:var(--muted)}
+.loadBar{width:min(195px,60vw);height:3px;border-radius:3px;background:var(--light);overflow:hidden;margin:8px 0}
+.loadBar:before{content:"";display:block;height:100%;width:45%;background:var(--blue);animation:starting 1.25s ease-in-out infinite alternate}
+@keyframes starting{from{transform:translateX(-40%)}to{transform:translateX(162%)}}
+@media(prefers-reduced-motion:reduce){.loadBar:before{animation:none;width:100%}}
+
+@media(max-width:999px),(max-height:679px),(max-width:1199px) and (orientation:portrait){
+ #panelBody #setupPanel{padding:8px 0 4px;border:0}
+ #panelBody:has(#setupPanel[data-open=true]){padding-bottom:0}
+ .setupHeading,#configToggle,.postureInfo .hints,#drivePanel .hints{display:none}
+ .quickGrid{gap:7px}
+ .chamberRow{row-gap:4px}
+ #panelBody .choiceRow button,#panelBody #drop,#panelBody :is(.chamberRow,.gaitRow) select{height:44px}
+ #panelBody .posture button{height:58px;min-height:58px;gap:2px;padding:3px 1px}
+ #setupPanel .posture{row-gap:4px}
+ #drivePanel .gaitRow{grid-template-columns:auto minmax(0,1fr)}
+ #panelBody #drivePanel .steer{margin-top:10px}
+ #driveOptions,#driveOptions[data-open=true]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;margin-bottom:10px}
+ #driveOptions .controlLine{flex-direction:column;align-items:start;justify-content:start;gap:0;margin:0}
+ #driveOptions .controlLine .mono{font-size:.75rem;text-align:left;white-space:normal}
+ #driveOptions #adapt{align-self:start;margin:0}
+ #driveOptions .check{min-height:44px;white-space:normal;line-height:1.15;max-width:100%;font-size:.875rem}
+ #panelBody #opt{width:auto;flex:1.4}
+ #panes button{height:44px}
+}
+@container (max-width:320px){
+ .choiceRow{grid-template-columns:5rem minmax(0,1fr);font-size:.8125rem;column-gap:5px}
+ #panelBody #starters button{gap:3px;font-size:.875rem}
+ #starters svg{width:17px;height:17px}
+ #panelBody #drop{font-size:.8125rem;padding-inline:6px;gap:4px}
+ #panelBody .chamberRow{column-gap:5px}
+ #panelBody #course{font-size:.875rem}
+ #driveOptions,#driveOptions[data-open=true]{grid-template-columns:minmax(0,1fr);gap:1px}
+ #driveOptions .row.controlLine{flex-direction:row;align-items:center;justify-content:space-between;gap:6px}
+ #driveOptions .check{font-size:.8125rem;flex-shrink:0}
+}
+@container (max-width:281px){
+ #drop svg{display:none}
+ #panelBody #course{font-size:.8125rem}
+ #starters svg{width:14px;height:14px}
+ .choiceRow{grid-template-columns:4.9rem minmax(0,1fr)}
+}
+@media(max-width:559px){
+ :root{--strip:47px}
+ #status{margin-left:auto;margin-right:0}
+ #pickup{padding-inline:8px}
+ #brake{min-width:68px}
+}
+@media(max-width:435px){
+ #pickup .glyph{display:none}
+ #status{font-size:0;min-width:7px}
+ #status:before{margin-right:0;vertical-align:middle}
+}
+@media(max-width:372px){
+ .tools{margin-left:auto}
+ #status{position:absolute;width:1px;min-width:0;height:1px;clip-path:inset(50%)}
+ #pickup,#brake{padding-inline:6px;font-size:.8125rem}
+ #brake{min-width:56px}
+}
+@media(max-height:710px) and (max-width:559px){
+ :root{--strip:42px}
+ main{grid-template-rows:minmax(0,1fr) var(--strip) clamp(273px,40dvh,280px)}
+}
+@media(max-height:710px) and (max-width:559px),(max-height:365px){
+ #panelBody #setupPanel{padding-block:5px}
+ .quickGrid{gap:5px}
+ #setupPanel .posture{margin:0}
+ #panelBody .posture button{min-height:50px;height:50px;font-size:.8125rem}
+ #panelBody .posture svg{height:25px}
+ #setupPanel .postureInfo:has(#wheelieStatus:empty){display:none}
+ .chamberRow{row-gap:2px;font-size:.8125rem;line-height:16px}
+}
+@media(max-height:610px) and (max-width:559px){
+ main{grid-template-rows:minmax(0,1fr) var(--strip) clamp(260px,45dvh,272px)}
+}
+@media(max-height:610px) and (max-width:559px),(max-height:330px){
+ #panelBody #setupPanel{padding-block:4px}
+ #panelBody .choiceRow button{min-height:40px;height:40px}
+ .quickGrid{gap:4px}
+}
+@media(max-height:525px) and (max-width:559px){
+ main{grid-template-rows:minmax(0,1fr) 0 clamp(152px,44dvh,220px)}
+}

@@ -1,6 +1,6 @@
 /* The voxel legend never captures drag or pinch gestures. */
 #voxelKey {
- position:absolute; z-index:1; pointer-events:none; top:calc(var(--popTop) + 60px);
+ position:absolute; z-index:1; pointer-events:none; top:var(--popTop);
  left:var(--inset); max-width:calc(100% - 2 * var(--inset)); border:1px solid #c8e1f333;
  color:#f6f9fc; background:#0e1e2def; border-radius:6px; padding:8px 11px;
  font-size:.8125rem; font-weight:600; box-shadow:0 2px 8px #0002;
@@ -15,7 +15,6 @@
  #voxelKey{top:var(--popTop);left:auto;right:var(--inset);font-size:.75rem;padding:6px 9px}
  #voxelKey .voxelKinds{gap:10px}
  #voxelCount{font-size:11px;margin-top:2px}
- #layers[data-open=true]~#voxelKey,#views[data-open=true]~#voxelKey{display:none}
 }
 /* Survey instrument, kept separate from the orbit canvas and its pointer capture. */
 #surveyMap {
