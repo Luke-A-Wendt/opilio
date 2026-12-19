@@ -340,7 +340,7 @@ input[type=range]:active::-moz-range-thumb{cursor:grabbing;box-shadow:0 0 0 2px 
  #rate:before{content:'Playback speed';font-weight:400}
  #more[aria-expanded=true]{background:var(--light);color:var(--ink)}
  .tools{gap:5px}
- .brand{gap:4px}.brand img{width:31px;height:31px}.brand strong{font-size:1.32rem}
+ .brand{gap:4px}.brand strong{font-size:1.32rem}
  #brake{padding:0 8px;gap:5px}
  #play{min-width:79px}
 }
@@ -359,7 +359,7 @@ input[type=range]:active::-moz-range-thumb{cursor:grabbing;box-shadow:0 0 0 2px 
 }
 @media(max-width:500px){
  header{padding:0 9px;gap:5px}
- .brand img{width:29px;height:29px}.brand strong{font-size:1.23rem}
+ .brand strong{font-size:1.23rem}
  #play{font-size:0;gap:0;padding:0;width:44px;min-width:44px}
  #play svg,#more svg{width:21px;height:21px}
  #status{font-size:.75rem;letter-spacing:0;text-transform:none}
@@ -375,7 +375,7 @@ input[type=range]:active::-moz-range-thumb{cursor:grabbing;box-shadow:0 0 0 2px 
  #brake{min-width:61px}
  .tools{gap:4px}
  #status{font-size:.75rem}
- .brand img{width:24px;height:24px}
+
  footer>div{padding-left:7px}
  footer b{font-size:1.075rem}
  footer small{margin-left:2px}
@@ -383,7 +383,7 @@ input[type=range]:active::-moz-range-thumb{cursor:grabbing;box-shadow:0 0 0 2px 
 }
 @media(max-width:335px){
  #status{margin-left:0}
- .brand img{display:none}
+
  #panelBody .steer{gap:10px}
 }
 @media(min-width:560px) and (orientation:landscape) and (max-height:580px){
@@ -527,11 +527,12 @@ dialog .card b{display:block;margin-top:3px}
 #compass svg{pointer-events:none;filter:drop-shadow(0 1px 1px #151b201f);overflow:visible}
 #compass[data-dragging=true]{cursor:grabbing!important}
 #compass[data-axis=yaw] #yawTrack{stroke:#badff4}
-#compass[data-axis=yaw] #aim{fill-opacity:.76}
 #drivePanel #compass #stop{
- width:clamp(44px,31%,50px);height:auto;aspect-ratio:1;min-height:0;
+ width:30%;height:auto;aspect-ratio:1;min-height:0;
  background:var(--ink);border:2px solid #fff;box-shadow:0 0 0 1px #aeb6bd,0 2px 3px #12192020
 }
+/* Keep the touch target large without covering the yaw pointer. */
+#drivePanel #compass #stop::before{content:"";position:absolute;width:max(100%,44px);aspect-ratio:1;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
 #drivePanel #compass #stop:hover:enabled{background:var(--orange-ink)}
 #drivePanel #compass #stop:active:enabled{box-shadow:0 0 0 2px var(--orange)}
 #drivePanel #compass #stop[data-resume=true]{background:var(--blue)}
@@ -636,7 +637,6 @@ body:has(#workspace[data-placing=true]) .tools>:not(#pickup){display:none}
  #pickup span{display:none}
 }
 @media(max-width:420px){
- .brand strong{display:none}
  #status{margin-right:auto}
  #brake{padding:0 6px}
 }
@@ -656,3 +656,9 @@ body:has(#workspace[data-placing=true]) .tools>:not(#pickup){display:none}
 #sizes button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
 #sizeInfo{margin:6px 0 0;font-size:.75rem;line-height:1.35}
 @media(pointer:coarse){#sizes button{min-height:44px}}
+
+/* Keep the four lane controls together on small screens. */
+#lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:5px}
+#lanes button{min-width:0;padding:0 2px;font-size:.85rem;height:36px;font-weight:600}
+@media(pointer:coarse){#lanes button{min-height:44px}}
+@container (width < 270px){#lanes{grid-template-columns:repeat(2,minmax(0,1fr))}}

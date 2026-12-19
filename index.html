@@ -6,7 +6,7 @@
 <link rel="icon" href="./opilio.svg"><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./display.css">
 </head><body>
 <header>
-<div class="brand"><img width="36" height="36" alt="" src="./opilio.svg"><strong>Opilio</strong><span>Locomotion lab <b>v35</b></span></div>
+<div class="brand"><strong>Opilio</strong><span>Locomotion lab <b>v36</b></span></div>
 <div id="status" role="status">Starting</div>
 <div class="tools">
 <button id="more" data-icon="more" aria-label="More tools" aria-expanded="false" aria-controls="toolsPop" title="More tools"></button>
@@ -83,6 +83,15 @@
 <button id="quadruple" aria-label="Quadruple scale" aria-pressed="false">4×</button>
 </div>
 <div id="sizeInfo" class="mono" aria-live="polite" title="Rise is the planner limit per step. Foot width, reach and support can reduce it."></div>
+<div id="testLanes" hidden>
+<div class="row setupTitle"><span id="laneLabel">Restart on lane</span><small>Keeps scale and legs</small></div>
+<div class="buttons wide" id="lanes" role="group" aria-labelledby="laneLabel">
+<button id="laneHeight" title="A · Platforms from 0.08 to 5.12 m high">Height</button>
+<button id="laneSpacing" title="B · Low ribs with 8 to 0.5 m clear spacing">Spacing</button>
+<button id="laneWidth" title="C · Gates from 22 to 2 m wide">Width</button>
+<button id="laneField" title="D · Staggered blocks of varying size and height">Field</button>
+</div>
+</div>
 <div id="stepNote" hidden><b id="stepLabel"></b><span id="stepStats"></span><div class="legend"><span id="legendGround">Ground</span><span id="legendRaised">Raised</span></div></div>
 </section>
 <section id="drivePanel" data-open="true" aria-label="Motion">
@@ -100,15 +109,15 @@
  <circle r="45" fill="#f3f5f6" stroke="#d4d9de" stroke-width="7" id="yawTrack"/>
  <circle r="36" fill="white" stroke="#e1e5e9" stroke-width="1"/>
  <path id="yawArc" fill="none" stroke="#0073bb" stroke-width="4" opacity="0"/>
- <g id="face">
-  <path d="M-13 -38Q0 -33 13 -38L0 -49Z" fill="#0073bb" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
-  <circle cy="-41.5" r="2" fill="#fff"/>
- </g>
+ <defs>
+  <g id="dialArrow" transform="scale(.82 .7)">
+   <path d="M0 -9 12 6 0 4 -12 6Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+   <circle r="2" fill="#fff"/>
+  </g>
+ </defs>
+ <g id="face" fill="#0073bb"><use href="#dialArrow" y="-32.5"/></g>
  <g id="yawMark" opacity="0"><path d="M0 -53 4.5 -48.5 0 -44 -4.5 -48.5Z" fill="#fff" stroke="#005f9e" stroke-width="2"/></g>
- <g id="aim">
-  <path d="M-13 -86 Q0 -89 13 -86 L12 -78 0 -68 -12 -78Z" fill="#f56818" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M0 -84V-76" stroke="white" stroke-width="3"/>
- </g>
+ <g id="aim" fill="#f56818"><use href="#dialArrow" y="-44"/></g>
  <path id="dialPreview" fill="none" stroke-width="3" stroke-linecap="round" opacity="0"/>
 </svg>
 <button id="stop" aria-label="Brake" title="Brake"><span></span></button>
@@ -262,6 +271,9 @@
 <h3>07 · Gaps</h3>
 <p>Drive straight ahead for five cracks that widen from 12 cm to 1.25 m, followed by a field of 25 pillars above a six-metre pit. Turn left for broad crevices, right for offset openings or back for scattered holes. Try the same path at a different size.</p>
 <p>Keep Auto gait and Avoid obstacles on. The walker slows near edges, checks the footprint of each pad against observed support and can route around wide openings. Minimap shows measured gaps in charcoal. Turn on Route to see committed landings in blue. The gap limit is a planning estimate. Turns, missing legs or a poor view can still force a stop or a fall. Use Pick up to restart on a clear deck.</p>
+<h3>08 · Obstacles</h3>
+<p>Use <b>Restart on lane</b> in Setup to repeat a test with the current scale and legs. From a heading of 0°, drive straight to test platforms that double in height from 8 cm to 5.12 m. Turn left for pairs of low ribs spaced 8 m to 50 cm apart, right for gates that narrow from 22 m to 2 m, or back for staggered blocks. The measurements stay fixed when you resize the walker.</p>
+<p>Try the same approach at ½× and 2× with Auto gait and Avoid obstacles on. The flat platforms can support a foot. The walker can pass between, step over or go around striped gates. It cannot plant a foot on them.</p>
 <h3>See what the robot knows</h3>
 <p>Each spherical hip turns and lifts on two controlled axes. At 1×, each leg weighs about 11.16 kg including hollow carbon fiber tubes, joints and foot. Mass and inertia are design estimates. Eight 128 mm fisheyes point 43° down from the inner ring. Each lens covers 228°. In World, choose Belly 360° and drag to look around the stitched view. In Orbit, zoom close and drag upward to inspect the underside.</p>
 <p>Depth shows the latest measurements. Warm colors are close and blue is far. Classes groups measured points by object type. Boxes show the class and distance to the nearest visible sample. These are simulated labels on observed surfaces. For cars, people and buildings, try Millbrook.</p>
@@ -292,7 +304,7 @@
 <p><b>Four to eight legs.</b> Stand supports all six-, seven- and eight-leg layouts, 40 of 56 five-leg layouts and 30 of 70 four-leg layouts. The walker settles at Medium, shifts onto the supporting pair and extends its knees to reach a hip height of 5.80 m. Allow extra time with four legs as the feet move one at a time. Brake before pressing F to balance in place. Press W or Resume to start stepping. Steer with A and D and adjust speed with W and S. The raised legs tuck in near obstacles. If clearance runs out or the ground becomes too uneven, the walker lowers itself and resumes its usual gait.</p>
 <h3>Steer in the world frame</h3>
 <p>Hold A to turn left or D to turn right. W raises the requested speed to the permitted maximum. S lowers it to zero. Q turns the body left and E turns it right. Tap any of these keys for a small correction. Press B to brake.</p>
-<p>Choose Heading or Yaw below the dial, then tap or drag around the dial. Drag farther from the center for precision. Shift-drag adjusts yaw. The orange tab on the outer ring shows travel direction. The blue pointer on the inner ring shows actual body yaw. The hollow diamond shows the requested yaw, and the blue arc shows the remaining turn. Drag either angle slider to the left for a left turn. Zero points along +X. Positive angles turn left. Press the center to brake or resume.</p>
+<p>Choose Heading or Yaw below the dial, then tap or drag around the dial. Drag farther from the center for precision. Shift-drag adjusts yaw. The blue arrow just outside the brake points along the body yaw. The orange arrow on the next ring shows travel direction. The hollow diamond shows the requested yaw, and the blue arc shows the remaining turn. Drag either angle slider to the left for a left turn. Zero points along +X. Positive angles turn left. Press the center to brake or resume.</p>
 <p>Adjusting yaw takes over from Auto yaw. Check Auto yaw again to let the walker align its hips for the available support and joint clearance. A body turn takes several steps. With three adjacent legs, sharp turns at High can tip the walker. The three-leg preset spreads the supports more evenly.</p>
 <p>In Orbit or Belly 360°, turn on Camera steering to aim by dragging the view. The walker follows the horizontal direction of the camera. Speed and braking stay independent. Steering by hand releases camera control. Side and Top suspend it.</p>
 <h3>Automatic gait changes</h3>
@@ -310,5 +322,5 @@
 <p><a download href="./ground-25.csv">Straight walking results (CSV)</a> cover 219 leg layouts at each of the three heights. These tests start on level ground with Short bound on three legs, Diagonal trot on four and Long stride on five or more.</p>
 <p>Atlas passes require eight seconds without a fault, at least 8 m forward, at most 2 m final sideways drift, at least 1.2 m/s over the last two seconds, no measured joint overrun and three alternations of loaded diagonal pairs in those seconds. Each pair must hold for at least 20 ms above 50 N per foot.</p>
 <div class="row"><a download href="./solver-check.txt">Solver checks</a><a href="./licenses.txt" target="_blank">Licenses</a></div></dialog>
-<div id="load" role="status"><img src="./opilio.svg" width="60" alt=""><strong>Opilio</strong><span>Preparing the dynamics engine…</span></div>
+<div id="load" role="status"><strong>Opilio</strong><span>Preparing the dynamics engine…</span></div>
 <script type="module" src="./app.js"></script></body></html>
