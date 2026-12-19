@@ -6,7 +6,7 @@
 <link rel="icon" href="./opilio.svg"><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./display.css">
 </head><body>
 <header>
-<div class="brand"><strong>Opilio</strong><span>Locomotion lab <b>v36</b></span></div>
+<div class="brand"><strong>Opilio</strong><span>Locomotion lab <b>v37</b></span></div>
 <div id="status" role="status">Starting</div>
 <div class="tools">
 <button id="more" data-icon="more" aria-label="More tools" aria-expanded="false" aria-controls="toolsPop" title="More tools"></button>
@@ -146,7 +146,7 @@
 </div></div>
 <div class="posture">
 <div class="stanceChoices" role="group" aria-label="Walking height" aria-keyshortcuts="Space">
-<button id="poseLow" type="button" aria-pressed="false" title="Low stance · 1.60 m (Space)">
+<button id="poseLow" type="button" aria-pressed="false" title="Low stance · 1.60 m">
 <svg viewBox="0 0 52 34" aria-hidden="true">
  <path d="M2 31h48" opacity=".22"/>
  <path d="M11 31l1-12 7-7 5 11m17 8-1-12-7-7-5 11" opacity=".48"/>
@@ -192,7 +192,7 @@
  <span>Hip <b id="poseHeight" class="mono">—</b></span>
  <span id="poseStatus" role="status"></span>
  <span id="wheelieStatus" role="status"></span>
- <span class="hints" aria-hidden="true"><kbd>Space</kbd> Low <kbd>F</kbd> Stand</span>
+ <span class="hints" aria-hidden="true"><kbd>Space</kbd> Cycle <kbd>F</kbd> Stand</span>
  <span class="hints lowerHint" aria-hidden="true"><kbd>F</kbd> Lower</span>
 </div>
 </div>
@@ -267,6 +267,7 @@
 <p>Select High with Tripod stride to see the body shift over two extended legs before the third lifts. Try Side view or turn on Support to follow the loaded feet and center of mass. Short bound pushes off with all three feet together. Use A and D to steer, W and S to change speed and Q and E to rotate the body. The walker slows to steer and settles on all three feet for changes in height. For a repeatable start from rest, open Presets and choose Three legs · tripod stride. Other three-leg arrangements can try Short bound. Use Edit layout to select individual sockets.</p>
 <h3>Test terrain</h3>
 <p><b>00 · Empty plane</b> opens onto a gray horizon with no walls or ceiling. The usable floor is 1,080 m across. <b>01 · Metric grid</b> has one-metre tiles and numbered lines every ten metres. The grid stays the same size as you resize the walker.</p>
+<p>Explore <b>03 · Rock Valley</b> and <b>04 · Alpine Ridge</b> in any direction. The sandstone boulders, granite, pines and rolling slopes stay in place on reset. Turn on Route to see the walker aim for a level patch on a rock, lift a foot over it or detour. Compare the same approach at different scales with Auto gait and Avoid obstacles on.</p>
 <p><b>05 · Steps</b> has 216 stairs, each 16.5 cm high and 32 cm deep. Use Side view to watch the feet clear each riser. Run and Gallop requests with six or more legs switch to a slower stair walk. At 2× and 4× the four-leg walker brakes before narrow treads. Extended ½× tripod climbs can still catch a shin.</p>
 <h3>07 · Gaps</h3>
 <p>Drive straight ahead for five cracks that widen from 12 cm to 1.25 m, followed by a field of 25 pillars above a six-metre pit. Turn left for broad crevices, right for offset openings or back for scattered holes. Try the same path at a different size.</p>
@@ -283,7 +284,7 @@
 <p>The walker checks the predicted paths of the hip, joints, links and pads against the 3D survey. Leg detour means a projected collision changed the route. Leg blocked means you should steer away or turn back. Even with Avoid obstacles off, the walker can brake for leg clearance. A forbidden contact triggers automatic recovery. Use Pick up if the walker gets stuck.</p>
 <p>Only the bottom of a pad may bear weight. On objects, the sensor must confirm a flat top with room around the contact. Trees, people and loose limbs never count as support. A newly detached leg can still strike the walker as it falls. Resting debris is an obstacle.</p>
 <h3>Walk over obstacles</h3>
-<p>Try <b>02 · Millbrook</b> at 4× with eight legs, Auto gait and Avoid obstacles on. Drive straight to see the outer feet use house and porch roofs. The blue readout shows which surfaces actually bear weight and their measured elevations. In <b>03 · Rock Valley</b>, look for broad, flat ledges. Try the same line at 1× to see where the walker turns aside.</p>
+<p>Try <b>02 · Millbrook</b> at 4× with eight legs, Auto gait and Avoid obstacles on. Drive straight to see the outer feet use house and porch roofs. The blue readout shows which surfaces actually bear weight and their measured elevations.</p>
 <p>A pad needs an observed landing with room for the whole sole. A shorter obstacle can also pass between the legs or under a lifted foot. The walker treats trees as nonbearing at every size. It checks branches and trunks against the leg path and looks for a detour if the gap is too tight.</p>
 <p>Choose 06 · Traffic with eight legs to walk over stopped traffic. Start with Step over and watch the walker look for stable landings on the hood, roof, trunk or pavement. The contact readout shows loaded surfaces and their measured heights above the road. Sloped glass is excluded. The tall trucks have separate cab and cargo roofs. The walker needs intermediate support to reach them. On other chambers select Step over for alternating groups of four or Careful climb for opposite pairs. Six or seven legs use the slower pairs when the remaining supports surround the body. With fewer than six, select a ground gait instead.</p>
 <p>Keep Avoid obstacles on for routing. At your selected scale the planner considers rises or drops up to <span id="stepHeight">1.530</span> m per step. The top must be wide enough for a pad and reachable without a leg collision. Route shows each leg’s next swing. Blue diamonds mark ground and orange diamonds mark raised landings. A blocked route or an unsafe step causes braking. Steer onto another line if the walker holds. Return to ground before switching to running.</p>
@@ -295,7 +296,7 @@
 <p>Max pace requests the fastest available speed for this layout and gait setting. With Auto gait on, the standard eight and six can shift into Run at up to 4.2 m/s at Medium height. At Low, Run is limited to 4.0 m/s on eight legs and 3.6 m/s on six. Drag Target speed down for a slower drive. The walker slows for turns, obstacles and lost supports, then builds speed again. The readout beneath Avoid obstacles shows the active limit and the reason for it. Open the run log to compare requested, governed and measured speed.</p>
 <p>Catch means the remaining feet are taking the load. Knees and Foot gap flag predicted crowding. Torque, Tilt and Joint indicate reduced control margin. Ramp means the walker is accelerating again. After a corner loss leaves an uneven tripod, Brace brings it to a stop. Choose a new heading, then press Resume to try moving again. These limits apply to the motion command. Momentum can carry the body faster, and a severe loss can still cause a fall.</p>
 <h3>Walking height</h3>
-<p>In Drive, choose Low (1.60 m), Medium (3.10 m) or High (4.75 m). Space switches between Low and your last taller stance. The highlighted button shows your selection. Hip shows the measured height as the walker slows, changes height and resumes.</p>
+<p>In Drive, choose Low (1.60 m), Medium (3.10 m) or High (4.75 m). Press Space to cycle through Low, Medium, High and back to Low. The highlighted button shows your selection. Hip shows the measured height as the walker slows, changes height and resumes.</p>
 <p>Auto gait uses Classic pairs at low speed, a diagonal trot for ordinary low travel and Run on clear stretches when the leg layout allows it. During a climb the walker can use Medium for clearance, then return to your chosen height.</p>
 <h3>Stand on two legs</h3>
 <p>On clear, level ground, choose Stand or press F. In Attachment layout, orange rings mark the two supports. Body yaw is automatic and leg release is disabled during Stand. Press F again to return to the previous stance, or choose Low, Medium or High to land at that height.</p>
