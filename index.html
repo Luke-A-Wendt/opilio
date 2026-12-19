@@ -9,7 +9,7 @@
 <link rel="modulepreload" href="./common-DVG74STY.js">
 </head><body>
 <header>
-<div class="brand"><strong>Opilio</strong><span>Locomotion lab <b>v48</b></span></div>
+<div class="brand"><strong>Opilio</strong><span>Locomotion lab <b>v50</b></span></div>
 <div id="status" role="status">Starting</div>
 <div class="tools">
 <button id="more" data-icon="more" aria-label="More tools" aria-expanded="false" aria-controls="toolsPop" title="More tools"></button>
@@ -27,7 +27,7 @@
 <main id="workspace">
 <div id="stage" role="region" aria-label="3D walking simulation">
 <button id="viewButton" class="float text menuToggle" aria-expanded="false" aria-controls="viewMenu" data-icon="view">View</button>
-<span id="fps" class="float mono" aria-live="off" title="Rendered frames per second, averaged over the last second">— fps</span>
+<span id="fps" hidden class="float mono" aria-live="off" title="Rendered frames per second, averaged over the last second">— fps</span>
 <button id="focus" class="float" data-icon="expand" aria-pressed="false" aria-label="Expand scene" title="Expand scene"></button>
 <div id="viewMenu" class="pop" role="group" aria-label="View options">
 <div class="viewTitle">Camera<span id="viewLabel">Orbit</span></div>
@@ -180,7 +180,7 @@
 <label class="check" id="adapt"><input id="recover" type="checkbox" checked>Adapt gait on loss</label>
 </div>
 <div class="steer">
-<div id="compass" role="slider" aria-label="Travel heading" tabindex="0" aria-keyshortcuts="A D" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0">
+<div id="compass" role="slider" aria-label="Travel heading" tabindex="0" aria-keyshortcuts="A D ArrowLeft ArrowRight" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0">
 <svg viewBox="-90 -90 180 180" aria-hidden="true">
  <circle r="88" fill="#fff" stroke="#c6ccd1"/>
  <circle r="82" fill="none" stroke="#171a1d" stroke-width="5.5" stroke-dasharray="60.4 4.003" transform="rotate(1.4)"/>
@@ -202,7 +202,7 @@
 </svg>
 </div>
 <div class="speedRail">
- <input type="range" id="speed" min="0" max="5.6" step=".01" value="4.2" aria-orientation="vertical" aria-keyshortcuts="W S">
+ <input type="range" id="speed" min="0" max="5.6" step=".01" value="4.2" aria-orientation="vertical" aria-keyshortcuts="W S ArrowUp ArrowDown">
 </div>
 <div class="speedColumn">
  <div class="hints" aria-hidden="true"><kbd id="keyW">W</kbd> Faster</div>
@@ -317,7 +317,7 @@
 <h3>Steer in the world frame</h3>
 <p>Camera steering starts on. Drag in Orbit or Belly 360° to steer. Side and Top keep your last travel direction. Returning to a steering view resumes camera control. Pinch or scroll to zoom.</p>
 <p>On phones, turn off Camera steering in Config to set the heading by hand. On desktop, using the dial or A and D while camera steering is on also turns the camera. Use W and S to change speed, or press B to brake.</p>
-<p>Orange marks the requested travel direction. Blue shows the actual body yaw, which the controller adjusts automatically. Drag the dial to steer or use the arrow keys while it has focus. Slide up to go faster and down to slow down. Use Brake or Resume in the top bar to stop or restart.</p>
+<p>Orange marks the requested travel direction. Blue shows the actual body yaw, which the controller adjusts automatically. Left and Right steer like A and D. Up and Down change target speed like W and S. Slide up to go faster and down to slow down. Use Brake or Resume in the top bar to stop or restart.</p>
 <p>At Medium height on a clear straight, the controller can choose a faster body orientation based on the surviving legs. Aligning and Straight show the offset relative to travel. Keep Max pace, Auto gait and Avoid obstacles on to use this behavior.</p>
 <h3>Automatic gait changes</h3>
 <p>Auto gait selects a walking or running pattern as speed and support change. With Max pace and Avoid obstacles on, it estimates how long it would take to detour or step across an obstacle. Six or more legs can use the crossing planner. The walker can brake for measured steps, climb across suitable surfaces and resume cruising once the rear feet are clear. When a low obstacle is too narrow to stand on, the planner can lift a foot over it and land on measured ground beyond. It checks the whole leg for clearance. People, trees and loose objects never count as landings. A missing or unsafe foothold can still require a detour or a stop. Choose a specific gait in Setup to drive it manually.</p>
