@@ -199,7 +199,7 @@
 <div class="row controlLine"><label class="check"><input id="auto" type="checkbox" checked>Auto yaw</label><span id="target" class="mono"></span></div>
 <div class="row controlLine"><label class="check" title="Use the sensed map to steer and slow down"><input id="avoid" type="checkbox" checked>Avoid obstacles</label><span id="limit" class="mono"></span></div>
 <div class="row controlLine"><label class="check" title="Match the gait to speed, remaining legs and sensed footholds. Choosing a gait manually turns this off."><input id="adaptive" type="checkbox" checked>Auto gait</label><span id="gaitState" class="mono"></span></div>
-<div class="row controlLine" id="lookLine"><label class="check" title="Follow the camera’s horizontal direction in Orbit or Belly 360°. Manual steering releases it."><input id="follow" type="checkbox">Camera steering</label><span id="lookState" class="mono">Off</span></div>
+<div class="row controlLine" id="lookLine"><label class="check" title="Follow the camera’s horizontal direction in Orbit or Belly 360°. Manual steering releases it."><input id="follow" type="checkbox" checked>Camera steering</label><span id="lookState" class="mono">0°</span></div>
 <button id="quickSetup" data-icon="settings" title="Open test chamber and gait settings"><span id="quickName">Test chamber and gait</span></button>
 </section>
 <section id="legPanel" aria-label="Leg controls">
@@ -306,7 +306,7 @@
 <p>Hold A to turn left or D to turn right. W raises the requested speed to the permitted maximum. S lowers it to zero. Q turns the body left and E turns it right. Tap any of these keys for a small correction. Press B to brake.</p>
 <p>Choose Heading or Yaw below the dial, then tap or drag around the dial. Drag farther from the center for precision. Shift-drag adjusts yaw. The blue arrow just outside the brake points along the body yaw. The orange arrow on the next ring shows travel direction. The hollow diamond shows the requested yaw, and the blue arc shows the remaining turn. Drag either angle slider to the left for a left turn. Zero points along +X. Positive angles turn left. Press the center to brake or resume.</p>
 <p>Adjusting yaw takes over from Auto yaw. Check Auto yaw again to let the walker align its hips for the available support and joint clearance. A body turn takes several steps. With three adjacent legs, sharp turns at High can tip the walker. The three-leg preset spreads the supports more evenly.</p>
-<p>In Orbit or Belly 360°, turn on Camera steering to aim by dragging the view. The walker follows the horizontal direction of the camera. Speed and braking stay independent. Steering by hand releases camera control. Side and Top suspend it.</p>
+<p>Camera steering starts on. Drag the view in Orbit or Belly 360° to steer. The walker follows the horizontal direction of the camera. Speed and braking stay independent. Steering by hand releases camera control. Side and Top suspend it.</p>
 <h3>Automatic gait changes</h3>
 <p>Auto gait selects a walking or running pattern as speed and support change. With Avoid obstacles enabled, the walker can brake for measured steps, climb across suitable surfaces and resume cruising once the rear feet are clear. When a low obstacle is too narrow to stand on, the planner can lift a foot over it and land on measured ground beyond. It checks the whole leg for clearance. People, trees and loose objects never count as landings. A missing or unsafe foothold can still require a detour or a stop. Choose a specific gait in Setup to drive it manually.</p>
 <h3>Slow walking</h3>
