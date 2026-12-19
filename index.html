@@ -6,7 +6,7 @@
 <link rel="icon" href="./opilio.svg"><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./display.css">
 </head><body>
 <header>
-<div class="brand"><strong>Opilio</strong><span>Locomotion lab <b>v37</b></span></div>
+<div class="brand"><strong>Opilio</strong><span>Locomotion lab <b>v39</b></span></div>
 <div id="status" role="status">Starting</div>
 <div class="tools">
 <button id="more" data-icon="more" aria-label="More tools" aria-expanded="false" aria-controls="toolsPop" title="More tools"></button>
@@ -33,6 +33,7 @@
 <button data-layer="world" aria-pressed="true" title="Show the physical scene">World</button>
 <button data-layer="depth" aria-pressed="false" title="Live range from the eight fisheyes">Depth</button>
 <button data-layer="classes" aria-pressed="false" title="Color measured objects by class and show labeled boxes">Classes</button>
+<button data-layer="voxels" aria-pressed="false" title="View the accumulated 3D map from depth measurements">Voxels</button>
 </div>
 </div>
 <div id="filters" class="seg float" role="group" aria-label="Scene overlays">
@@ -40,6 +41,10 @@
 </div>
 </div>
 <div id="depthKey" hidden aria-label="Depth color scale in metres"><span>0</span><i></i><span>26 m</span></div>
+<div id="voxelKey" hidden role="group" aria-label="Occupied voxel map">
+ <div class="voxelKinds"><span>Ground</span><span>Solid</span><span>Debris</span></div>
+ <div id="voxelCount" class="mono"></div>
+</div>
 <div class="hud float" id="hud"><div class="row"><h3 id="navState" role="status">Scanning</h3><span id="planCount"></span></div><div id="survey"></div><div id="footstate"></div><div id="landings"></div><div id="motion"></div><button id="return" hidden>Turn back</button></div>
 <div id="placement" hidden role="group" aria-label="Place the walker">
  <div class="float" id="pickGuide">Tap to place · Drag to pan · Pinch or scroll to zoom</div>
@@ -95,7 +100,7 @@
 <div id="stepNote" hidden><b id="stepLabel"></b><span id="stepStats"></span><div class="legend"><span id="legendGround">Ground</span><span id="legendRaised">Raised</span></div></div>
 </section>
 <section id="drivePanel" data-open="true" aria-label="Motion">
-<div class="row driveTitle"><h2 data-icon="steer">Motion</h2><button class="solid" id="maxPace">Max pace</button><button id="opt" class="minor" data-icon="spark">Find low effort</button></div>
+<div class="row driveTitle"><h2 data-icon="steer">Motion</h2><button class="solid" id="maxPace" aria-pressed="true">Max pace</button><button id="opt" class="minor" data-icon="spark">Find low effort</button></div>
 <div class="steer">
 <div class="dialGroup">
 <div id="compass" role="group" aria-label="Direction dial. Zero points up, positive turns left. Choose Heading or Yaw below, then tap or drag. Use the sliders for keyboard control.">
@@ -130,7 +135,7 @@
 <div class="controls">
 <div class="controlStrip">
 <div class="row"><label for="speed" id="speedLabel">Target speed</label><b class="meter" id="speedV"></b></div>
-<input type="range" id="speed" min="0" max="5.6" step=".01" value="3.2" aria-keyshortcuts="W S">
+<input type="range" id="speed" min="0" max="5.6" step=".01" value="4.2" aria-keyshortcuts="W S">
 <div class="hints" aria-hidden="true"><kbd id="keyW">W</kbd> Faster <kbd id="keyS">S</kbd> Slower</div>
 </div>
 <div class="controlStrip">
@@ -177,7 +182,7 @@
 </svg><span>High</span>
 </button>
 </div>
-<button id="wheelie" type="button" aria-pressed="false" aria-keyshortcuts="F" aria-describedby="wheelieStatus" title="Stand on two legs or lower the other legs (F)">
+<button id="wheelie" type="button" aria-pressed="false" aria-describedby="wheelieStatus" title="Stand on two legs or lower the other legs">
 <svg viewBox="0 0 52 34" aria-hidden="true">
  <path d="M2 31h48" opacity=".22"/>
  <path d="M23 11 19 8 18 4 14 1M29 11 33 8 34 4 38 1M22 12 14 14 8 11 2 13M30 12 38 14 44 11 50 13" opacity=".48"/>
@@ -192,8 +197,8 @@
  <span>Hip <b id="poseHeight" class="mono">—</b></span>
  <span id="poseStatus" role="status"></span>
  <span id="wheelieStatus" role="status"></span>
- <span class="hints" aria-hidden="true"><kbd>Space</kbd> Cycle <kbd>F</kbd> Stand</span>
- <span class="hints lowerHint" aria-hidden="true"><kbd>F</kbd> Lower</span>
+ <span class="hints" aria-hidden="true"><kbd>Space</kbd> Cycle stance</span>
+ <span class="hints lowerHint" aria-hidden="true"><kbd>Space</kbd> Low</span>
 </div>
 </div>
 <div class="row controlLine"><label class="check"><input id="auto" type="checkbox" checked>Auto yaw</label><span id="target" class="mono"></span></div>
@@ -259,11 +264,11 @@
 <div id="readout" class="card"></div><h3>Forward speed</h3><svg id="graph" viewBox="0 0 560 135"></svg><p class="note" id="traceLabel"></p><div class="row"><div class="testLinks"><a href="./scale-33.csv" download>Scale and gait tests · CSV</a><a href="./governor.csv" download>Earlier medium tests · CSV</a><a href="./crouch.csv" download>Earlier low tests · CSV</a><a href="./high-starts-22.csv" download>High stance tests · CSV</a><a href="./runs.csv" download>Earlier chamber runs · CSV</a></div><button id="download" class="solid">Save trace</button></div></dialog>
 <dialog id="guide" aria-labelledby="guideTitle"><div class="row"><h2 id="guideTitle">Using Opilio</h2><button data-close data-icon="close" aria-label="Close"></button></div>
 <h3>Choose a robot size</h3>
-<p>Setup → Robot scale restarts the current test chamber with the same attached legs, direction and requested stance. The target speed keeps its proportion to the new walker’s pace. Choose Max pace with Auto gait for the fastest available request. The governor can slow down for turns, leg loss, obstacles and uncertain footing. Speed is a target. Measured velocity varies with the stride and can exceed the target. Losing a support mid-stride can still cause a fall.</p>
+<p>Setup → Robot scale restarts the current test chamber with the same attached legs, direction and requested stance. The target speed keeps its proportion to the new walker’s pace. Max pace and Auto gait start on. The governor can slow down for turns, leg loss, obstacles and uncertain footing. Speed is a target. Measured velocity varies with the stride and can exceed the target. Losing a support mid-stride can still cause a fall.</p>
 <p>At constant gravity, doubling leg length gives about 1.41× the stride time and 1.41× the speed at equivalent effort relative to body weight. Mass scales with volume. The model assumes motors sized to supply the extra leverage and weight. Chamber objects stay the same size. At 4×, Steps uses a wider flight. Larger walkers start farther back when the original start is too tight. A small robot may need a detour where a large one can climb, while large feet need wider landings.</p>
 <p>Live readings and downloaded traces use physical units at the selected scale. Robot dimensions, timings, limits and archival tests quoted below refer to 1×.</p>
 <h3>Choose a starting layout</h3>
-<p>Select 8, 6, 4 or 3 under Starting legs. Each starts a fresh walker with Auto yaw, keeping the test chamber and requested direction. Eight and six legs start with Long stride, four with Diagonal trot and three with Tripod stride. Choose Short bound from Gait for synchronized hops. To change gait without restarting, use the Gait menu.</p>
+<p>Select 8, 6, 4 or 3 under Starting legs. Each starts a fresh walker with Auto yaw, keeping the test chamber and requested direction. On open ground at Medium, Max pace and Auto gait take the eight- and six-leg layouts into Run. Four legs use Diagonal trot and three use Tripod stride. Choose Short bound from Gait for synchronized hops. To change gait without restarting, use the Gait menu.</p>
 <p>Select High with Tripod stride to see the body shift over two extended legs before the third lifts. Try Side view or turn on Support to follow the loaded feet and center of mass. Short bound pushes off with all three feet together. Use A and D to steer, W and S to change speed and Q and E to rotate the body. The walker slows to steer and settles on all three feet for changes in height. For a repeatable start from rest, open Presets and choose Three legs · tripod stride. Other three-leg arrangements can try Short bound. Use Edit layout to select individual sockets.</p>
 <h3>Test terrain</h3>
 <p><b>00 · Empty plane</b> opens onto a gray horizon with no walls or ceiling. The usable floor is 1,080 m across. <b>01 · Metric grid</b> has one-metre tiles and numbered lines every ten metres. The grid stays the same size as you resize the walker.</p>
@@ -278,6 +283,7 @@
 <h3>See what the robot knows</h3>
 <p>Each spherical hip turns and lifts on two controlled axes. At 1×, each leg weighs about 11.16 kg including hollow carbon fiber tubes, joints and foot. Mass and inertia are design estimates. Eight 128 mm fisheyes point 43° down from the inner ring. Each lens covers 228°. In World, choose Belly 360° and drag to look around the stitched view. In Orbit, zoom close and drag upward to inspect the underside.</p>
 <p>Depth shows the latest measurements. Warm colors are close and blue is far. Classes groups measured points by object type. Boxes show the class and distance to the nearest visible sample. These are simulated labels on observed surfaces. For cars, people and buildings, try Millbrook.</p>
+<p><b>Voxels</b> combines depth scans into a 3D map. Blue cubes mark ground, amber marks solid objects and pink marks loose limbs. Brighter cubes indicate stronger evidence. The key shows the edge length of each cube and the total number of occupied cells. The map survives view changes, recovery and pickup. Resetting or starting a new session clears it. The view draws nearby cells first. Very old regions expire at the memory limit. Empty space can be clear or still unseen.</p>
 <p>The walker keeps building its navigation map as you switch views. Expand the minimap to inspect the surveyed terrain and route.</p>
 <p>Turn on Route to see the planned path in blue. The short orange arrow beneath the body shows the requested direction. On the minimap, the dashed orange line shows the requested heading and the blue pointer shows body yaw. The planner scans for a way around obstacles and tries to rejoin the requested line. It brakes if the detected corridor is too narrow. Turn off Avoid obstacles to steer directly. Hiding Route only affects the drawing.</p>
 <h3>Leg clearance</h3>
@@ -289,32 +295,33 @@
 <p>Choose 06 · Traffic with eight legs to walk over stopped traffic. Start with Step over and watch the walker look for stable landings on the hood, roof, trunk or pavement. The contact readout shows loaded surfaces and their measured heights above the road. Sloped glass is excluded. The tall trucks have separate cab and cargo roofs. The walker needs intermediate support to reach them. On other chambers select Step over for alternating groups of four or Careful climb for opposite pairs. Six or seven legs use the slower pairs when the remaining supports surround the body. With fewer than six, select a ground gait instead.</p>
 <p>Keep Avoid obstacles on for routing. At your selected scale the planner considers rises or drops up to <span id="stepHeight">1.530</span> m per step. The top must be wide enough for a pad and reachable without a leg collision. Route shows each leg’s next swing. Blue diamonds mark ground and orange diamonds mark raised landings. A blocked route or an unsafe step causes braking. Steer onto another line if the walker holds. Return to ground before switching to running.</p>
 <h3>Recover after a fall</h3>
-<p>After a fall, the motors release and the walker tries to right itself using the attached legs. A blocked leg or overturned body can prevent recovery.</p>
+<p>After a fall, the motors release and the walker tries to right itself using the attached legs. Once the walker is upright, it checks for steady support, replans from its new position and resumes your earlier speed setting. Press Brake or B to cancel the restart. A blocked leg or overturned body can prevent recovery.</p>
 <p><b>Pick up</b> (G) works even when the walker is stuck. Choose Drop here to set it down nearby or tap another spot first. Drag to pan and pinch or scroll to zoom. The blue feet show the proposed placement. An orange mark shows where you tapped if the walker needs more room. Arrow keys move the target. Enter places the walker and Esc cancels.</p>
-<p>The map and loose limbs stay in place. Press W or Resume to drive again. Pick up requires at least three legs. Reset restores all eight and restarts the selected test chamber.</p>
+<p>The map and loose limbs stay in place. Max pace resumes once the feet settle. If you set the speed manually, use W or Resume to drive again. Pick up requires at least three legs. Reset restores all eight and restarts the selected test chamber.</p>
 <h3>Adjust speed</h3>
-<p>Max pace requests the fastest available speed for this layout and gait setting. With Auto gait on, the standard eight and six can shift into Run at up to 4.2 m/s at Medium height. At Low, Run is limited to 4.0 m/s on eight legs and 3.6 m/s on six. Drag Target speed down for a slower drive. The walker slows for turns, obstacles and lost supports, then builds speed again. The readout beneath Avoid obstacles shows the active limit and the reason for it. Open the run log to compare requested, governed and measured speed.</p>
-<p>Catch means the remaining feet are taking the load. Knees and Foot gap flag predicted crowding. Torque, Tilt and Joint indicate reduced control margin. Ramp means the walker is accelerating again. After a corner loss leaves an uneven tripod, Brace brings it to a stop. Choose a new heading, then press Resume to try moving again. These limits apply to the motion command. Momentum can carry the body faster, and a severe loss can still cause a fall.</p>
+<p><b>Max pace</b> tracks the fastest available speed for the current gait, leg layout and stance. The dark button means it is on. Change speed with W, S or the slider to set a manual target. Select Max pace again to restore automatic speed. With Auto gait on, the standard eight and six can shift into Run at up to 4.2 m/s at Medium height. At Low, Run is limited to 4.0 m/s on eight legs and 3.6 m/s on six. The walker slows for turns, obstacles and lost supports, then builds speed again. The readout beneath Avoid obstacles shows the active limit and the reason for it. Open the run log to compare requested, governed and measured speed.</p>
+<p>Catch means the remaining feet are taking the load. Knees and Foot gap flag predicted crowding. Torque, Tilt and Joint indicate reduced control margin. Ramp means the walker is accelerating again. After a corner loss leaves an uneven tripod, Brace brings it to a stop. Max pace waits for support before trying to move again. With a manual target, steer and press Resume. These limits apply to the motion command. Momentum can carry the body faster, and a severe loss can still cause a fall.</p>
 <h3>Walking height</h3>
-<p>In Drive, choose Low (1.60 m), Medium (3.10 m) or High (4.75 m). Press Space to cycle through Low, Medium, High and back to Low. The highlighted button shows your selection. Hip shows the measured height as the walker slows, changes height and resumes.</p>
+<p>In Drive, choose Low (1.60 m), Medium (3.10 m) or High (4.75 m). Press Space to cycle through Low, Medium, High, Stand and back to Low. Unavailable Stand is skipped. The highlighted button shows your selection. Hip shows the measured height as the walker slows, changes height and resumes.</p>
 <p>Auto gait uses Classic pairs at low speed, a diagonal trot for ordinary low travel and Run on clear stretches when the leg layout allows it. During a climb the walker can use Medium for clearance, then return to your chosen height.</p>
 <h3>Stand on two legs</h3>
-<p>On clear, level ground, choose Stand or press F. In Attachment layout, orange rings mark the two supports. Body yaw is automatic and leg release is disabled during Stand. Press F again to return to the previous stance, or choose Low, Medium or High to land at that height.</p>
-<p><b>Three legs.</b> On Empty plane, select 3 and press F. The walker lifts the front leg and steps inward one foot at a time. At full height the hips are 5.41 m up and the feet travel on tracks about 0.73 m apart. The raised leg sways with each weight shift. Try Top view and turn on Support to follow the loaded feet. Track in the Drive panel shows the sideways distance between them.</p>
-<p>Steer with A and D. Use W and S to adjust speed. The upright speed caps are 0.65 m/s from Tripod stride and 0.58 m/s from Short bound. Steps shorten in turns. B stops the walker in the narrow stance. Press W or Resume to move again. Choose Lower or press F to step back out to the original width before the third foot comes down. The preset and its seven rotations support this maneuver.</p>
-<p><b>Four to eight legs.</b> Stand supports all six-, seven- and eight-leg layouts, 40 of 56 five-leg layouts and 30 of 70 four-leg layouts. The walker settles at Medium, shifts onto the supporting pair and extends its knees to reach a hip height of 5.80 m. Allow extra time with four legs as the feet move one at a time. Brake before pressing F to balance in place. Press W or Resume to start stepping. Steer with A and D and adjust speed with W and S. The raised legs tuck in near obstacles. If clearance runs out or the ground becomes too uneven, the walker lowers itself and resumes its usual gait.</p>
+<p>On clear, level ground, choose Stand or press Space from High. In Attachment layout, orange rings mark the two supports. Body yaw is automatic and leg release is disabled during Stand. Press Space to return to Low, or choose Low, Medium or High to land at that height.</p>
+<p><b>Three legs.</b> On Empty plane, select 3 and choose Stand. The walker lifts the front leg and steps inward one foot at a time. At full height the hips are 5.41 m up and the feet travel on tracks about 0.73 m apart. The raised leg sways with each weight shift. Try Top view and turn on Support to follow the loaded feet. Track in the Drive panel shows the sideways distance between them.</p>
+<p>Steer with A and D. Use W and S to adjust speed. The upright speed caps are 0.65 m/s from Tripod stride and 0.58 m/s from Short bound. Steps shorten in turns. B stops the walker in the narrow stance. Press W or Resume to move again. Choose Lower or press Space to step back out to the original width before the third foot comes down. The preset and its seven rotations support this maneuver.</p>
+<p><b>Four to eight legs.</b> Stand supports all six-, seven- and eight-leg layouts, 40 of 56 five-leg layouts and 30 of 70 four-leg layouts. The walker settles at Medium, shifts onto the supporting pair and extends its knees to reach a hip height of 5.80 m. Allow extra time with four legs as the feet move one at a time. Brake before selecting Stand to balance in place. Press W or Resume to start stepping. Steer with A and D and adjust speed with W and S. The raised legs tuck in near obstacles. If clearance runs out or the ground becomes too uneven, the walker lowers itself and resumes its usual gait.</p>
 <h3>Steer in the world frame</h3>
 <p>Hold A to turn left or D to turn right. W raises the requested speed to the permitted maximum. S lowers it to zero. Q turns the body left and E turns it right. Tap any of these keys for a small correction. Press B to brake.</p>
 <p>Choose Heading or Yaw below the dial, then tap or drag around the dial. Drag farther from the center for precision. Shift-drag adjusts yaw. The blue arrow just outside the brake points along the body yaw. The orange arrow on the next ring shows travel direction. The hollow diamond shows the requested yaw, and the blue arc shows the remaining turn. Drag either angle slider to the left for a left turn. Zero points along +X. Positive angles turn left. Press the center to brake or resume.</p>
 <p>Adjusting yaw takes over from Auto yaw. Check Auto yaw again to let the walker align its hips for the available support and joint clearance. A body turn takes several steps. With three adjacent legs, sharp turns at High can tip the walker. The three-leg preset spreads the supports more evenly.</p>
 <p>Camera steering starts on. Drag the view in Orbit or Belly 360° to steer. The walker follows the horizontal direction of the camera. Speed and braking stay independent. Steering by hand releases camera control. Side and Top suspend it.</p>
 <h3>Automatic gait changes</h3>
-<p>Auto gait selects a walking or running pattern as speed and support change. With Avoid obstacles enabled, the walker can brake for measured steps, climb across suitable surfaces and resume cruising once the rear feet are clear. When a low obstacle is too narrow to stand on, the planner can lift a foot over it and land on measured ground beyond. It checks the whole leg for clearance. People, trees and loose objects never count as landings. A missing or unsafe foothold can still require a detour or a stop. Choose a specific gait in Setup to drive it manually.</p>
+<p>Auto gait selects a walking or running pattern as speed and support change. With Max pace and Avoid obstacles on, it estimates how long it would take to detour or step across an obstacle. Six or more legs can use the crossing planner. The walker can brake for measured steps, climb across suitable surfaces and resume cruising once the rear feet are clear. When a low obstacle is too narrow to stand on, the planner can lift a foot over it and land on measured ground beyond. It checks the whole leg for clearance. People, trees and loose objects never count as landings. A missing or unsafe foothold can still require a detour or a stop. Choose a specific gait in Setup to drive it manually.</p>
 <h3>Slow walking</h3>
 <p>Classic pairs, ripple, wave and crawl use scheduled, overlapping support and compliant joint feedback. Motors still hold the body up. The plan shows a support sequence in these modes. Classic gaits brake before changing patterns. On clear ground the standard six and eight can shift between Long stride, Diagonal trot and Run while moving. The live map and detached legs stay in place. Select a faster gait to use predictive force optimization.</p>
 <h3>Control and inspect</h3>
 <p>Drag the scene to orbit. Pinch or scroll to zoom. Press the active camera again to reset its view. Expand the scene for more room. On smaller screens, open the camera or the current sensor view at the top of the scene to change views and overlays. Use Drive to steer, Setup to choose a test chamber and starting legs, Legs to detach limbs and Data to inspect contacts. Brake slows the walker to a stop. Resume restores the last requested speed. Pause freezes the simulation. Press P to pause and period to step 20 ms. Space switches posture. B brakes. X releases a random leg. Leg buttons release individual limbs and display loads in kN. R restores all eight. Presets restart the walker in the current test chamber. Changing chambers places the chosen layout on its starting pad. Drive for as long as you like. The walker brakes near the edge of a scene. Steer back into the map or choose Turn back to continue.</p>
-<p>With adaptation on, four survivors switch to trot and three try a short bound. Fewer than three brake. The blue line joins two loaded feet. The orange marker is the projected center of mass.</p>
+<p>With <b>Adapt gait on loss</b> on, four surviving legs switch to Diagonal trot. If three remain with one, two and two empty sockets between them, the walker uses Tripod stride in any rotation. It aims for High after catching its weight unless you chose a height. Edit layout uses the same spacing rule. You can still choose Short bound for synchronized hops. Uneven tripods use Short bound and may need to brace. Fewer than three legs brake.</p>
+<p>With Support visible, the blue line joins two loaded feet. The orange marker shows the projected center of mass.</p>
 <h3>What the tests measure</h3>
 <p>The model integrates torque-driven links and loose legs at 500 Hz. Run and Gallop are available in every test chamber. The physical world drives contact and simulated range returns. The controller uses a sensed elevation map for walking. Benchmark replays retain their original control settings for comparison.</p>
 <p>The solver compares a finite set of contact plans and landing offsets using a six-coordinate variational predictor. Each plan estimates ground forces over 12 intervals. Actual shows recent contact samples. Clipping measures time at any motor torque limit. Joint margin records the smallest measured angle to a stop. A negative margin reports a physical overrun.</p>

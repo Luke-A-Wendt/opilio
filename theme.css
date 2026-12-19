@@ -238,6 +238,9 @@ input[type=range]:active::-moz-range-thumb{cursor:grabbing;box-shadow:0 0 0 2px 
  #stage #filters button:before{content:'';width:8px;height:8px;border-radius:50%;border:1px solid var(--line)}
  #stage #filters button[aria-pressed=true]:before{background:var(--ink);border-color:var(--ink)}
 }
+@container (max-width:315px){
+ #stage #sensing .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @container (max-width:565px) or (max-height:425px){
  #stage .menuToggle#viewButton{display:flex;top:var(--inset);left:var(--inset)}
  #stage #views{display:none;top:var(--popTop);z-index:8;grid-template-columns:1fr 1fr;width:min(310px,100% - 2 * var(--inset));max-height:calc(100% - var(--popTop) - var(--inset));overflow:auto;overscroll-behavior:contain;padding:6px;gap:4px}
@@ -516,6 +519,8 @@ dialog .card b{display:block;margin-top:3px}
 .driveTitle h2{margin-right:auto}
 #drivePanel .driveTitle button{padding-inline:8px}
 #maxPace{font-size:.8125rem;height:30px}
+#maxPace[aria-pressed=false]{background:white;color:var(--ink);border-color:var(--line)}
+#maxPace[aria-pressed=false]:hover:enabled{background:var(--light)}
 @media(max-width:1000px),(pointer:coarse){
  #drivePanel .driveTitle button{width:auto;flex:1;justify-content:center}
 }
